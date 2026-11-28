@@ -1,3 +1,10 @@
+## [1.15.1](https://github.com/RexiAI/rexiAI/compare/v1.15.0...v1.15.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* **web:** modernise config timeout and busy-slot sort ([#120](https://github.com/RexiAI/rexiAI/issues/120)) ([193d108](https://github.com/RexiAI/rexiAI/commit/193d10850f5bbe1b693b094782552775977cfa7f))
+
 # [1.15.0](https://github.com/RexiAI/rexiAI/compare/v1.14.0...v1.15.0) (2026-11-24)
 
 
