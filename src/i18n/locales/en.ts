@@ -2,9 +2,9 @@ import type { Dictionary } from '../dictionary'
 
 export const en: Dictionary = {
   head: {
-    title: 'RexiAI: custom apps for plumbers and shops in Miami',
+    title: 'RexiAI: custom apps for your business, in Miami and worldwide',
     description:
-      'Custom apps for plumbers, shops and clinics in Miami: quotes, appointments and orders in one tool your team opens on the phone. In person in Miami, or by video call.',
+      'Custom apps for plumbers, shops and clinics in Miami: quotes, appointments and orders in one tool your team opens on the phone. In person in Miami, or by video call from anywhere in the world.',
     locale: 'en_US',
     alternate: 'es_US',
   },
