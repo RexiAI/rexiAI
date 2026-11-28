@@ -1,8 +1,8 @@
 export const es = {
   head: {
-    title: 'RexiAI: apps a medida para plomeros y tiendas de Miami',
+    title: 'RexiAI: apps a medida para tu negocio, en Miami y en todo el mundo',
     description:
-      'Apps a medida para plomeros, tiendas y clínicas en Miami: presupuestos, citas y pedidos en una herramienta que tu equipo abre desde el móvil. En persona en Miami o por videollamada.',
+      'Apps a medida para plomeros, tiendas y clínicas en Miami: presupuestos, citas y pedidos en una herramienta que tu equipo abre desde el móvil. En persona en Miami o por videollamada desde cualquier parte del mundo.',
     locale: 'es_US',
     alternate: 'en_US',
   },

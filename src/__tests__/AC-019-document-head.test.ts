@@ -14,9 +14,9 @@ import { describe, expect, it } from 'vitest'
 
 import { repoFile } from './landing-harness'
 
-const TITLE = 'RexiAI: apps a medida para plomeros y tiendas de Miami'
+const TITLE = 'RexiAI: apps a medida para tu negocio, en Miami y en todo el mundo'
 const DESCRIPTION =
-  'Apps a medida para plomeros, tiendas y clínicas en Miami: presupuestos, citas y pedidos en una herramienta que tu equipo abre desde el móvil. En persona en Miami o por videollamada.'
+  'Apps a medida para plomeros, tiendas y clínicas en Miami: presupuestos, citas y pedidos en una herramienta que tu equipo abre desde el móvil. En persona en Miami o por videollamada desde cualquier parte del mundo.'
 
 function head(): Document {
   return new DOMParser().parseFromString(repoFile('index.html'), 'text/html')
