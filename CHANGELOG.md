@@ -1,3 +1,10 @@
+## [1.15.2](https://github.com/RexiAI/rexiAI/compare/v1.15.1...v1.15.2) (2026-11-28)
+
+
+### Bug Fixes
+
+* **head:** tab title says custom apps for your business, Miami and worldwide ([#122](https://github.com/RexiAI/rexiAI/issues/122)) ([f6d27f0](https://github.com/RexiAI/rexiAI/commit/f6d27f0d91ffd2d017695977b444b04d8b53c91c))
+
 ## [1.15.1](https://github.com/RexiAI/rexiAI/compare/v1.15.0...v1.15.1) (2026-11-28)
 
 
