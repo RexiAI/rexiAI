@@ -1,3 +1,10 @@
+# [1.16.0](https://github.com/RexiAI/rexiAI/compare/v1.15.2...v1.16.0) (2026-12-10)
+
+
+### Features
+
+* **legal:** add aviso legal page and footer legal name ([#133](https://github.com/RexiAI/rexiAI/issues/133)) ([45c3ff8](https://github.com/RexiAI/rexiAI/commit/45c3ff8aadb2f137c5eb1f73857338355e70796f))
+
 ## [1.15.2](https://github.com/RexiAI/rexiAI/compare/v1.15.1...v1.15.2) (2026-11-28)
 
 
