@@ -189,5 +189,6 @@ export const es = {
   footer: {
     rights: 'Todos los derechos reservados',
     privacy: 'Política de privacidad',
+    legalNotice: 'Aviso legal',
   },
 }
