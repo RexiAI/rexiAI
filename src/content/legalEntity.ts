@@ -42,3 +42,6 @@ export const LEGAL_ENTITY: LegalEntity = {
   address: env(import.meta.env.VITE_LEGAL_ADDRESS, PLACEHOLDER.address),
   email: env(import.meta.env.VITE_LEGAL_EMAIL, DEFAULT_EMAIL),
 }
+
+/** True once the owner has set VITE_LEGAL_NIF; until then `nif` is the visible placeholder. */
+export const hasNif: boolean = Boolean(import.meta.env.VITE_LEGAL_NIF?.trim())

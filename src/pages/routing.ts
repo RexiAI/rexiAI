@@ -22,3 +22,13 @@ export function isCancelPath(): boolean {
   if (typeof window === 'undefined') return false
   return window.location.pathname === '/booking/cancel'
 }
+
+// `/aviso-legal` is the Spanish alias of `/legal`; same defensive pathname read
+// as isPrivacyPath.
+export function isLegalNoticePath(): boolean {
+  if (typeof window === 'undefined') return false
+  const pathname = window.location?.pathname
+  if (typeof pathname !== 'string') return false
+  const path = pathname.replace(/\/+$/, '')
+  return path === '/legal' || path === '/aviso-legal'
+}

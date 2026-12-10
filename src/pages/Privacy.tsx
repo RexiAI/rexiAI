@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
-import { LanguageSwitcher } from '../components/LanguageSwitcher'
+import { Footer } from '../components/Footer'
+import { LegalPageNav } from '../components/LegalPageNav'
 import { SkipLink } from '../components/SkipLink'
 import { privacy, type PrivacySection } from '../content/privacy'
 import { useI18n } from '../i18n/I18nContext'
@@ -52,7 +53,7 @@ function SectionView({ section }: { section: PrivacySection }) {
 }
 
 export function Privacy() {
-  const { locale, dict } = useI18n()
+  const { locale } = useI18n()
   const doc = privacy[locale]
 
   useEffect(() => {
@@ -65,15 +66,7 @@ export function Privacy() {
   return (
     <div className="privacy">
       <SkipLink />
-      <nav className="nav">
-        <div className="nav-links">
-          <a href="/" className="nav-brand">
-            <img className="nav-brand__logo" src="/logo.png" alt="" />
-            RexiAI
-          </a>
-        </div>
-        <LanguageSwitcher />
-      </nav>
+      <LegalPageNav />
 
       <main id="main" className="privacy__main">
         <h1 className="privacy__title">{doc.title}</h1>
@@ -91,12 +84,7 @@ export function Privacy() {
         </a>
       </main>
 
-      <footer className="footer">
-        <span>RexiAI</span>
-        <span>
-          © {new Date().getFullYear()} RexiAI. {dict.footer.rights}.
-        </span>
-      </footer>
+      <Footer />
     </div>
   )
 }

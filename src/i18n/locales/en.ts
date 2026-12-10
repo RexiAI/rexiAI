@@ -190,5 +190,6 @@ export const en: Dictionary = {
   footer: {
     rights: 'All rights reserved',
     privacy: 'Privacy policy',
+    legalNotice: 'Legal notice',
   },
 }
