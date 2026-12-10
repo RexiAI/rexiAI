@@ -1,9 +1,25 @@
 import react from '@vitejs/plugin-react'
+import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
+
+import { injectLegalName } from './vite.legal-html.ts'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'legal-name-html',
+      transformIndexHtml: {
+        order: 'pre',
+        handler: (html, ctx) =>
+          injectLegalName(html, {
+            ...loadEnv(ctx.server?.config.mode ?? 'production', process.cwd(), 'VITE_'),
+            ...process.env,
+          }),
+      },
+    },
+  ],
   server: {
     proxy: {
       // Local dev: forward /api/* to scripts/dev-api-server.mjs (run it on :3000
