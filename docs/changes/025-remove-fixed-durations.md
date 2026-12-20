@@ -1,3 +1,149 @@
+# 025-remove-fixed-durations
+
+> Spec pipeline archive. Original source: `specs/025-remove-fixed-durations/` (deleted by this script).
+> Archived: 2026-12-20
+
+## Original ask
+
+# 025 — Remove Fixed Delivery Timelines & Unify 48h Proposal Turnaround
+
+## Goal
+
+Remove all fixed delivery duration promises (`2 semanas`, `4-6 semanas`, `2 weeks`, `4-6 weeks`, `10 días laborables`, `10 business days`) from the landing page so RexiAI does not promise unverified delivery timelines before scoping each client's environment (Microsoft 365, Google Workspace, hybrid, or ERP). Keep turnaround speed strictly on what RexiAI controls (the 30-minute technical call and a unified 48-hour closed-scope proposal turnaround).
+
+## Requirements (CMO-validated)
+
+1. **Remove all fixed delivery timelines across ES & EN (`src/i18n/locales/es.ts`, `src/i18n/locales/en.ts`):**
+   - Remove `10 días laborables` / `10 business days` from `hero.subtext` and `services.capabilities[0].deliverable`.
+   - Remove `2 semanas` / `4-6 semanas` / `2 weeks` / `4-6 weeks` from `pricing.diagnostic` and `pricing.implementation` (`tag` and `figure`).
+   - Replace with concrete closed-scope operating mode copy:
+     - **ES:**
+       - `hero.subtext`: `Especialistas en Microsoft 365 y Purview; también auditamos Google Workspace, entornos híbridos y ERP. Diagnosticamos brechas DLP, implantamos controles reales y automatizamos tus procesos críticos con alcance, precio y calendario cerrados antes de empezar.`
+       - `services.capabilities[0].deliverable`: `Diagnóstico priorizado en modo lectura y hoja de ruta ejecutable con calendario cerrado, con implantación opcional en Microsoft Purview y controles anti-exfiltración en producción.`
+       - `pricing.intro`: `Trabajamos con pymes de 25 a 250 empleados. Especialistas en Microsoft 365 y Purview, con alcance a medida para Google Workspace, entornos híbridos y ERP. Entregamos presupuesto y calendario cerrados en 48 h tras la sesión técnica de 30 minutos.`
+       - `pricing.diagnostic.tag`: `Formato 01 · Diagnóstico`
+       - `pricing.diagnostic.figure`: `Solo lectura · Alcance cerrado`
+       - `pricing.diagnostic.note`: `Auditoría sin cambios en producción sobre correo, nube, permisos externos e IA generativa, con informe ejecutivo y hoja de ruta priorizada. Especialidad nativa en Microsoft 365 / Purview; alcance y calendario cerrados por escrito tras la llamada para Google Workspace y entornos híbridos.`
+       - `pricing.implementation.tag`: `Formato 02 · Ejecución`
+       - `pricing.implementation.figure`: `En producción · Alcance cerrado`
+       - `pricing.implementation.note`: `Despliegue nativo en Microsoft Purview / M365 o arquitectura adaptada a tu stack corporativo, automatización segura de flujos internos sin datos expuestos, documentación técnica y traspaso al equipo IT. Precio y calendario cerrados antes de iniciar.`
+     - **EN:**
+       - `hero.subtext`: `Specialists in Microsoft 365 and Purview; we also audit Google Workspace, hybrid environments, and ERPs. We diagnose DLP gaps, deploy real controls, and securely automate your critical processes with fixed scope, price, and schedule agreed before work starts.`
+       - `services.capabilities[0].deliverable`: `Read-only prioritized diagnostic and executable remediation roadmap on a fixed schedule, with optional production implementation in Microsoft Purview and anti-exfiltration controls.`
+       - `pricing.intro`: `We work with B2B SMEs of 25 to 250 employees. Specialists in Microsoft 365 and Purview, with tailored scope for Google Workspace, hybrid environments, and ERPs. Closed-scope proposal and schedule within 48 hours of the 30-minute technical session.`
+       - `pricing.diagnostic.tag`: `Format 01 · Diagnostic`
+       - `pricing.diagnostic.figure`: `Read-only · Closed scope`
+       - `pricing.diagnostic.note`: `Zero-change audit across email, cloud storage, external permissions, and generative AI, delivering an executive report and prioritized roadmap. Native specialty in Microsoft 365 / Purview; scope and schedule locked in writing after the call for Google Workspace and hybrid environments.`
+       - `pricing.implementation.tag`: `Format 02 · Execution`
+       - `pricing.implementation.figure`: `Production deployment · Closed scope`
+       - `pricing.implementation.note`: `Native deployment in Microsoft Purview / M365 or architecture tailored to your corporate stack, secure internal workflow automation without exposed data, technical documentation, and IT handover. Fixed price and schedule agreed before kickoff.`
+2. **Unify proposal turnaround to 48 hours:**
+   - Replace the contradictory `24 h` / `24 hours` in `pricing.intro` with `48 h` / `48 hours` so it matches `booking.narrativePaid`, `booking.stepsFree`, and `booking.stepsPaid`.
+3. **Preserve all existing invariants:**
+   - Strict ES/EN locale parity (no untranslated leaves, zero em-dashes/en-dashes in UI copy, zero public currency figures, strict NDA compliance).
+   - No layout/CSS redesign needed (copy-only change on existing `LandingSections` components).
+4. **Update tests & E2E:**
+   - Update unit, acceptance, and E2E tests (`AC-011-booking-ui.test.tsx`, `AC-020-hero.test.ts`, `AC-020-pricing.test.ts`, `AC-020-e2e-landing.test.ts`, `AC-022-landing-copy.test.ts`, `AC-024-hero-services.test.ts`, `AC-024-pricing-proof.test.ts`, `tests/e2e/landing.e2e.ts`) and add explicit acceptance tests for `025-remove-fixed-durations` verifying zero fixed week/day delivery promises (`2 semanas`, `4-6 semanas`, `2 weeks`, `4-6 weeks`, `10 días laborables`, `10 business days`, `24 h`, `24 hours`) and presence of the new closed-scope mode labels and 48 h turnaround.
+
+## Tasks
+
+# Tasks: 025 — Remove Fixed Delivery Timelines & Unify 48h Proposal Turnaround
+
+Design: skipped (no UI surface)
+
+Copy-only update on existing `src/i18n/locales/{es,en}.ts` and test files; no layout, component structure, or CSS changes.
+
+---
+
+## Task 1: Update ES & EN Hero and Services copy to remove fixed 10-day delivery promises
+
+**Acceptance file:** `20-acceptance/AC-025-hero-services-copy.md`
+
+### Acceptance criteria
+- In `src/i18n/locales/es.ts`:
+  - `hero.subtext` equals: `Especialistas en Microsoft 365 y Purview; también auditamos Google Workspace, entornos híbridos y ERP. Diagnosticamos brechas DLP, implantamos controles reales y automatizamos tus procesos críticos con alcance, precio y calendario cerrados antes de empezar.`
+  - `services.capabilities[0].deliverable` equals: `Diagnóstico priorizado en modo lectura y hoja de ruta ejecutable con calendario cerrado, con implantación opcional en Microsoft Purview y controles anti-exfiltración en producción.`
+- In `src/i18n/locales/en.ts`:
+  - `hero.subtext` equals: `Specialists in Microsoft 365 and Purview; we also audit Google Workspace, hybrid environments, and ERPs. We diagnose DLP gaps, deploy real controls, and securely automate your critical processes with fixed scope, price, and schedule agreed before work starts.`
+  - `services.capabilities[0].deliverable` equals: `Read-only prioritized diagnostic and executable remediation roadmap on a fixed schedule, with optional production implementation in Microsoft Purview and anti-exfiltration controls.`
+- Neither `hero.subtext` nor `services.capabilities[0].deliverable` contains `10 días laborables` (ES) or `10 business days` (EN).
+
+---
+
+## Task 2: Update ES & EN Pricing copy to remove fixed week durations and unify 48h proposal turnaround
+
+**Acceptance file:** `20-acceptance/AC-025-pricing-copy.md`
+
+### Acceptance criteria
+- In `src/i18n/locales/es.ts`:
+  - `pricing.intro` equals: `Trabajamos con pymes de 25 a 250 empleados. Especialistas en Microsoft 365 y Purview, con alcance a medida para Google Workspace, entornos híbridos y ERP. Entregamos presupuesto y calendario cerrados en 48 h tras la sesión técnica de 30 minutos.`
+  - `pricing.diagnostic.tag` equals: `Formato 01 · Diagnóstico`
+  - `pricing.diagnostic.figure` equals: `Solo lectura · Alcance cerrado`
+  - `pricing.diagnostic.note` equals: `Auditoría sin cambios en producción sobre correo, nube, permisos externos e IA generativa, con informe ejecutivo y hoja de ruta priorizada. Especialidad nativa en Microsoft 365 / Purview; alcance y calendario cerrados por escrito tras la llamada para Google Workspace y entornos híbridos.`
+  - `pricing.implementation.tag` equals: `Formato 02 · Ejecución`
+  - `pricing.implementation.figure` equals: `En producción · Alcance cerrado`
+  - `pricing.implementation.note` equals: `Despliegue nativo en Microsoft Purview / M365 o arquitectura adaptada a tu stack corporativo, automatización segura de flujos internos sin datos expuestos, documentación técnica y traspaso al equipo IT. Precio y calendario cerrados antes de iniciar.`
+- In `src/i18n/locales/en.ts`:
+  - `pricing.intro` equals: `We work with B2B SMEs of 25 to 250 employees. Specialists in Microsoft 365 and Purview, with tailored scope for Google Workspace, hybrid environments, and ERPs. Closed-scope proposal and schedule within 48 hours of the 30-minute technical session.`
+  - `pricing.diagnostic.tag` equals: `Format 01 · Diagnostic`
+  - `pricing.diagnostic.figure` equals: `Read-only · Closed scope`
+  - `pricing.diagnostic.note` equals: `Zero-change audit across email, cloud storage, external permissions, and generative AI, delivering an executive report and prioritized roadmap. Native specialty in Microsoft 365 / Purview; scope and schedule locked in writing after the call for Google Workspace and hybrid environments.`
+  - `pricing.implementation.tag` equals: `Format 02 · Execution`
+  - `pricing.implementation.figure` equals: `Production deployment · Closed scope`
+  - `pricing.implementation.note` equals: `Native deployment in Microsoft Purview / M365 or architecture tailored to your corporate stack, secure internal workflow automation without exposed data, technical documentation, and IT handover. Fixed price and schedule agreed before kickoff.`
+- Proposal turnaround in `pricing.intro` (`48 h` in ES, `48 hours` in EN) matches `booking.narrativePaid`, `booking.stepsFree`, and `booking.stepsPaid`.
+
+---
+
+## Task 3: Preserve locale parity, zero-fixed-duration, and formatting invariants across ES & EN
+
+**Acceptance file:** `20-acceptance/AC-025-locale-invariants.md`
+
+### Acceptance criteria
+- Full serialized string leaves of `es` (`src/i18n/locales/es.ts`) and `en` (`src/i18n/locales/en.ts`) contain zero occurrences of:
+  - `2 semanas`, `4-6 semanas`, `2 weeks`, `4-6 weeks`, `10 días laborables`, `10 business days` (case-insensitive)
+  - `\b24\s*h\b` and `\b24\s*hours\b` (case-insensitive word-boundary match, leaving `contact.body`'s `24 horas laborables` email-reply SLA untouched)
+- ES and EN dictionaries maintain identical key structure with zero empty or untranslated leaves.
+- Zero em-dashes (`—`) and zero en-dashes (`–`) appear in any updated UI copy string in `es` or `en`.
+- Zero public currency figures (`€`, `$`, `\bEUR\b`) appear anywhere in `es` or `en`.
+- NDA compliance is preserved (no partner name, photo, or employer in either locale).
+- No layout or CSS files (`src/App.css`, `src/pages/LandingSections.tsx`, etc.) are modified.
+
+---
+
+## Task 4: Align existing unit/acceptance/E2E tests and add 025 acceptance tests
+
+**Acceptance file:** `20-acceptance/AC-025-test-e2e-alignment.md`
+
+### Acceptance criteria
+- Update all existing tests that asserted removed fixed delivery timelines to assert the new closed-scope operating mode copy and 48 h turnaround:
+  - `src/__tests__/AC-011-booking-ui.test.tsx`
+  - `src/__tests__/AC-020-hero.test.ts`
+  - `src/__tests__/AC-020-pricing.test.ts`
+  - `src/__tests__/AC-020-e2e-landing.test.ts`
+  - `src/__tests__/AC-022-landing-copy.test.ts`
+  - `src/__tests__/AC-024-hero-services.test.ts`
+  - `src/__tests__/AC-024-pricing-proof.test.ts`
+  - `tests/e2e/landing.e2e.ts`
+- Add acceptance test suite(s) under `src/__tests__/` tracing every scenario ID `AC-025-01` through `AC-025-11`.
+- Full Vitest test suite (`npm test`) passes with zero failures.
+
+## Acceptance scenarios
+
+## AC-025-01 — ES hero subtext and first capability deliverable omit 10-day timeline and use closed-scope copy
+## AC-025-02 — EN hero subtext and first capability deliverable omit 10-day timeline and use closed-scope copy
+## AC-025-03 — ES pricing intro unifies proposal turnaround to 48 h and removes 24 h
+## AC-025-04 — EN pricing intro unifies proposal turnaround to 48 hours and removes 24 hours
+## AC-025-05 — ES diagnostic and implementation cards use closed-scope operating mode copy with no fixed week durations
+## AC-025-06 — EN diagnostic and implementation cards use closed-scope operating mode copy with no fixed week durations
+## AC-025-07 — Neither ES nor EN locale contains any forbidden fixed delivery duration or contradictory 24 h proposal turnaround
+## AC-025-08 — ES and EN locales preserve key parity, zero em/en-dashes, zero public currency figures, and 48 h booking alignment
+## AC-025-09 — Rendered ES and EN landing pages display closed-scope operating mode labels and omit all fixed delivery durations
+## AC-025-10 — Existing landing unit and acceptance test suites pass with updated closed-scope assertions
+## AC-025-11 — E2E landing script asserts closed-scope mode labels in ES and EN instead of fixed week durations
+
+## Verification
+
 # Verification: 025-remove-fixed-durations
 
 Verdict: PASS
@@ -571,3 +717,106 @@ Environment  jsdom was created 131 times · 127.71s total, 62% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
+## Quality gates
+
+# Build Report: 025-remove-fixed-durations
+
+## Summary
+
+Implemented all 4 tasks of `specs/025-remove-fixed-durations/10-tasks.md`:
+
+- **Task 1 (Hero & Services copy):** Updated `hero.subtext` and `services.capabilities[0].deliverable` in `src/i18n/locales/es.ts` and `src/i18n/locales/en.ts` to remove `10 días laborables` / `10 business days` promises and state fixed scope, price, and schedule agreed before work starts.
+- **Task 2 (Pricing copy & 48 h unification):** Updated `pricing.intro`, `pricing.diagnostic` (`tag`, `figure`, `note`), and `pricing.implementation` (`tag`, `figure`, `note`) in `src/i18n/locales/es.ts` and `src/i18n/locales/en.ts` to replace `2 semanas` / `4-6 semanas` / `2 weeks` / `4-6 weeks` with closed-scope operating mode labels (`Solo lectura · Alcance cerrado`, `En producción · Alcance cerrado`, `Read-only · Closed scope`, `Production deployment · Closed scope`) and unify proposal turnaround to `48 h` / `48 hours` matching `booking`.
+- **Task 3 (Locale invariants):** Verified ES/EN key parity, zero forbidden delivery durations, zero contradictory `24 h` / `24 hours` proposal turnarounds (preserving `es.contact.body`'s `24 horas laborables` email-reply SLA per `45-decisions.md`), zero em/en-dashes, zero public currency figures, NDA compliance, and zero layout/CSS edits.
+- **Task 4 (Tests & E2E alignment):** Updated all 7 affected test files (`AC-011-booking-ui.test.tsx`, `AC-020-hero.test.ts`, `AC-020-pricing.test.ts`, `AC-020-e2e-landing.test.ts`, `AC-022-landing-copy.test.ts`, `AC-024-hero-services.test.ts`, `AC-024-pricing-proof.test.ts`) and `tests/e2e/landing.e2e.ts`, and added `src/__tests__/AC-025-remove-fixed-durations.test.ts` tracing `AC-025-01` through `AC-025-11`.
+
+## Complexity Summary
+
+- ESLint `complexity` gate (`<= 6` per function): **PASS** (`npm run lint` exited 0; 0 errors across all source and test files).
+- Copy-only changes to `src/i18n/locales/{es,en}.ts` add 0 methods/functions; new helper functions in `src/__tests__/AC-025-remove-fixed-durations.test.ts` are concise and well within the `<= 6` cyclomatic complexity bound.
+
+## Gate Results
+
+| Gate | Script / Command | Exit | At (UTC) | Status |
+|---|---|---|---|---|
+| `traceability` | `bash .standards/scripts/check-scenario-traceability.sh --spec 025-remove-fixed-durations` | `0` | `2026-12-20T20:09:27Z` | PASS (11 live, 368 archived) |
+| `complexity` | `npm run lint` | `0` | `2026-12-20T20:09:13Z` | PASS (0 errors, 15 pre-existing warnings) |
+| `format` | `npm run format:check` | `0` | `2026-12-20T20:09:05Z` | PASS |
+| `build` | `npm run build` | `0` | `2026-12-20T20:09:05Z` | PASS (`tsc -b && vite build`) |
+| `secrets` | `bash .standards/scripts/check-no-hardcoded-secrets.sh` | `0` | `2026-12-20T20:09:33Z` | PASS |
+| `complexity-and-principles` | `bash .standards/scripts/check-code-principles.sh` | `1` | `2026-12-20T20:09:28Z` | 0 new code FAILs on modified files (41 pre-existing repo-wide SRP/data-file/API FAILs; `es.ts` and `en.ts` are existing pure data dictionaries with 0 methods) |
+
+## Final Test Status
+
+```
+command: npm test
+exit: 0
+at: 2026-12-20T20:09:12Z
+summary: SUMMARY: mode=run exit=0 signal=1 log_lines=483 log=/tmp/pipeline/025-remove-fixed-durations-builder-full-test-suite.log (including all 11 AC-025-01..11 scenarios)
+```
+
+## Final Audit Resolution (`32-final-audit.md`)
+
+- **Incomplete:** All 4 tasks (Tasks 1–4) implemented and verified green.
+- **Assumed without checking:** None; all locale files, affected tests, and E2E script were read and verified directly before and after editing.
+- **Not exercised:** Live browser execution of `tests/e2e/landing.e2e.ts` against a deployed preview URL is deferred to Stage 5c (`verify-production-deploy.sh`); its assertions are statically verified by `AC-020-e2e-landing.test.ts` and `AC-025-11`.
+
+## Remediation Record
+
+- Phase 1 (pre-PR local gates): none.
+- Phase 2 (CI): none.
+- Phase 3 (deploy): none.
+
+
+## Mutation testing
+
+command: .standards/scripts/run-mutation.sh --tier mvp --risk standard --evidence specs/025-remove-fixed-durations/30-report.md
+exit: 0
+at: 2026-12-20T20:11:08Z
+score_covered: n/a
+score_including_no_coverage: n/a
+threshold: 80
+verdict: SKIP
+reason: skipped (tier: mvp)
+
+Autopilot: true
+Autopilot decisions: 1
+
+## 32-final-audit.md
+
+# Final Audit: 025-remove-fixed-durations
+
+## Incomplete
+
+- [x] Task 1: Update `src/i18n/locales/es.ts` and `src/i18n/locales/en.ts` hero subtext and first capability deliverable to remove 10-day delivery promises.
+- [x] Task 2: Update `src/i18n/locales/es.ts` and `src/i18n/locales/en.ts` pricing intro, diagnostic card, and implementation card to remove fixed week durations and unify 48 h proposal turnaround.
+- [x] Task 3: Verify locale parity, zero fixed delivery durations, zero contradictory 24 h proposal turnaround, zero em/en-dashes, zero currency figures, NDA compliance, and no layout/CSS edits.
+- [x] Task 4: Update existing tests (`AC-011-booking-ui.test.tsx`, `AC-020-hero.test.ts`, `AC-020-pricing.test.ts`, `AC-020-e2e-landing.test.ts`, `AC-022-landing-copy.test.ts`, `AC-024-hero-services.test.ts`, `AC-024-pricing-proof.test.ts`), update `tests/e2e/landing.e2e.ts`, and add `AC-025` acceptance tests tracing `AC-025-01` through `AC-025-11`.
+
+## Assumed without checking
+
+- None; all target locale files, affected tests, and E2E assertions were inspected and verified directly.
+
+## Not exercised
+
+- Live browser execution of `tests/e2e/landing.e2e.ts` against a deployed preview URL (deferred to Stage 5c `verify-production-deploy.sh`; script assertions are statically verified by `AC-020-e2e-landing.test.ts` and `AC-025-11`).
+
+## 40-deploy.md
+
+# Deploy evidence
+
+Deploy URL: https://rexi-ai-git-spec-025-remove-372734-danielbueno76-4270s-projects.vercel.app
+Build status: pass
+Health check: pass (HTTP 200)
+E2E: pass
+Verdict: PASS
+Checked at: 2026-12-20T20:12:48Z
+
+## 45-decisions.md
+
+Condition: Acceptance criteria ambiguous — `00-informal.md` requirement 4 bans `24 h` / `24 hours`, while `src/i18n/locales/es.ts` `contact.body` contains `"24 horas laborables"` (email-reply SLA, matched in EN by `"one business day"`), and requirement 2 scopes the 24h-to-48h change specifically to `pricing.intro`.
+Options: (A) Match `24 h` and `24 hours` with word boundaries (`/\b24\s*h\b/i`, `/\b24\s*hours\b/i`) so `contact.body`'s `"24 horas laborables"` email SLA is preserved untouched; (B) Also rewrite `es.contact.body` to remove `"24 horas laborables"`.
+Chosen: Option A — match `24 h` and `24 hours` with word boundaries and leave `es.contact.body` untouched.
+Why: Most conservative reversible option; requirement 2 explicitly scopes the proposal turnaround unification to `pricing.intro`, and `contact.body` is an email response SLA rather than a proposal or delivery duration promise.
+Reversibility: High — editing `es.contact.body` later is a one-line copy change if desired.
+At: 2026-12-20T20:06:00Z
