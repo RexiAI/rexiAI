@@ -52,8 +52,8 @@ describe('AC-011', () => {
     await waitFor(() =>
       expect(screen.getAllByText(/Sesión técnica de 30 minutos/i).length).toBeGreaterThan(0)
     )
-    expect(screen.getAllByText(/3\.000\s€ \+ IVA/i).length).toBeGreaterThan(0)
-    expect(document.body.textContent).not.toMatch(/30 EUR|por hora/i)
+    expect(screen.getAllByText(/Duración: 2 semanas/i).length).toBeGreaterThan(0)
+    expect(document.body.textContent).not.toMatch(/30 EUR|por hora|[€$]/i)
   })
 
   it('AC-011-04: Valid submit posts to the API and redirects to Stripe', async () => {
@@ -85,6 +85,18 @@ describe('AC-011', () => {
     fireEvent.change(emailInput, { target: { value: 'test@example.com' } })
     fireEvent.change(document.getElementById('booking-name') as HTMLInputElement, {
       target: { value: 'Ana López' },
+    })
+    fireEvent.change(document.getElementById('booking-company') as HTMLInputElement, {
+      target: { value: 'Industrias Norte S.L.' },
+    })
+    fireEvent.change(document.getElementById('booking-companySize') as HTMLSelectElement, {
+      target: { value: '51_150' },
+    })
+    fireEvent.change(document.getElementById('booking-usesM365') as HTMLSelectElement, {
+      target: { value: 'yes' },
+    })
+    fireEvent.change(document.getElementById('booking-primaryNeed') as HTMLSelectElement, {
+      target: { value: 'dlp_audit' },
     })
     const submit = screen.getByRole('button', { name: /Reservar y pagar/i })
     fireEvent.click(submit)

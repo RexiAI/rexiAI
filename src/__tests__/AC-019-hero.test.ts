@@ -82,7 +82,13 @@ describe('AC-019 hero', () => {
     expect(section.lastElementChild?.className).toBe('hero-ctas')
 
     const textChildren = Array.from(section.children).map((child) => child.className)
-    expect(textChildren).toEqual(['hero-eyebrow', 'hero-title', 'hero-subtext', 'hero-ctas'])
+    expect(textChildren).toEqual([
+      'hero-eyebrow',
+      'hero-title',
+      'hero-subtext',
+      'hero-proof',
+      'hero-ctas',
+    ])
     expect(section.querySelectorAll('.hero-ctas a')).toHaveLength(2)
   })
 })

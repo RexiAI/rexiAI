@@ -12,12 +12,17 @@ export function useBookingFields() {
   // The customer name (spec 008 Task 1): required, free-form, and the key the
   // recording processor later uses for the folder name.
   const [name, setName] = useState('')
+  const [company, setCompany] = useState('')
+  const [companySize, setCompanySize] = useState('')
+  const [usesM365, setUsesM365] = useState('')
+  const [primaryNeed, setPrimaryNeed] = useState('')
+  const [notes, setNotes] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [submitting, setSubmitting] = useState(false)
   const [conflictError, setConflictError] = useState('')
   const [confirmation, setConfirmation] = useState<ConfirmationState | null>(null)
   // prettier-ignore
-  return { date, setDate, selectedSlot, setSelectedSlot, hours, setHours, email, setEmail, name, setName, errors, setErrors, submitting, setSubmitting, conflictError, setConflictError, confirmation, setConfirmation }
+  return { date, setDate, selectedSlot, setSelectedSlot, hours, setHours, email, setEmail, name, setName, company, setCompany, companySize, setCompanySize, usesM365, setUsesM365, primaryNeed, setPrimaryNeed, notes, setNotes, errors, setErrors, submitting, setSubmitting, conflictError, setConflictError, confirmation, setConfirmation }
 }
 
 export type BookingFields = ReturnType<typeof useBookingFields>

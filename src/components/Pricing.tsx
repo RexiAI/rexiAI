@@ -14,6 +14,9 @@ export function Pricing() {
           <p className="pricing__figure">{diagnostic.figure}</p>
           <p className="pricing__scope">{diagnostic.scope}</p>
           <p className="pricing__note">{diagnostic.note}</p>
+          <a href="#booking" className="pricing__cta pricing__cta--primary">
+            {diagnostic.cta}
+          </a>
         </div>
         <div className="pricing-cell">
           <span className="pricing__badge">{implementation.tag}</span>
@@ -21,6 +24,9 @@ export function Pricing() {
           <p className="pricing__figure">{implementation.figure}</p>
           <p className="pricing__scope">{implementation.scope}</p>
           <p className="pricing__note">{implementation.note}</p>
+          <a href="#booking" className="pricing__cta pricing__cta--secondary">
+            {implementation.cta}
+          </a>
         </div>
       </div>
       <aside className="pricing__callout">

@@ -97,7 +97,7 @@ describe('AC-024-07 & AC-024-08: About, Contact, BookingSection, and FAQ B2B reb
       const booking = section(container, 'booking')
 
       expect(booking.querySelector('h2.booking__title')?.textContent).toBe(
-        'Reserva una sesión de diagnóstico inicial (30 min)'
+        'Reserva una llamada técnica inicial (30 min, sin coste)'
       )
       const narrative = fold(booking.querySelector('.booking__narrative')?.textContent ?? '')
       expect(narrative).toContain('30 minutos')

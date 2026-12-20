@@ -31,7 +31,7 @@ const es: LegalNoticeDoc = {
       id: 'objeto',
       heading: 'Objeto del sitio web',
       paragraphs: [
-        'www.rexi-ai.com ofrece información sobre los servicios de desarrollo de aplicaciones a medida de RexiAI y permite reservar sesiones con el titular.',
+        'www.rexi-ai.com ofrece información sobre los servicios de ciberseguridad DLP (Microsoft 365) y automatización segura de procesos de RexiAI, y permite reservar sesiones técnicas con el titular.',
       ],
     },
     {
@@ -62,7 +62,7 @@ const en: LegalNoticeDoc = {
       id: 'objeto',
       heading: 'Purpose of the website',
       paragraphs: [
-        'www.rexi-ai.com provides information about RexiAI’s custom application development services and lets visitors book sessions with the owner.',
+        'www.rexi-ai.com provides information about RexiAI’s Microsoft 365 DLP cybersecurity and secure process automation services, and lets visitors book technical sessions with the owner.',
       ],
     },
     {

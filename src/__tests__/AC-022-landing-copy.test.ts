@@ -58,9 +58,9 @@ describe('AC-022 landing copy', () => {
   it('AC-022-02-01: ES pricing figures use euros with NBSP', async () => {
     const { container } = await renderLanding({ locale: 'es' })
     const text = section(container, 'pricing').textContent ?? ''
-    expect(text).toContain('3.000\u00A0€ + IVA')
-    expect(text).toContain('7.500\u00A0€ + IVA')
-    expect(text).toContain('1.500\u00A0€')
+    expect(text).toContain('Duración: 2 semanas')
+    expect(text).toContain('Duración: 4-6 semanas')
+    expect(text).not.toMatch(/[€$]/)
   })
 
   it('AC-022-02-02: ES FAQ and booking line carry zero USD or legacy SMB figures', () => {
@@ -74,13 +74,13 @@ describe('AC-022 landing copy', () => {
     expect(container.textContent).not.toContain('$')
   })
 
-  it('AC-022-02-04: EN uses euro figures and zero dollar sign', async () => {
+  it('AC-022-02-04: EN uses closed-scope engagement formats and zero currency figures', async () => {
     const { container } = await renderLanding({ locale: 'en' })
     const text = container.textContent ?? ''
-    expect(text).toContain('€3,000 + VAT')
-    expect(text).toContain('€7,500 + VAT')
-    expect(text).toContain('€1,500')
+    expect(text).toContain('Duration: 2 weeks')
+    expect(text).toContain('Duration: 4-6 weeks')
     expect(text).not.toContain('$')
+    expect(text).not.toContain('€')
   })
 
   it('AC-022-02-05: only the three public B2B euro figures appear, no hourly text', async () => {

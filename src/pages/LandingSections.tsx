@@ -13,9 +13,9 @@ export function LandingSections() {
   return (
     <main id="main">
       <Hero />
+      <Proof />
       <Services />
       <Pricing />
-      <Proof />
       <About dict={dict} />
       <BookingSection />
       <Faq />

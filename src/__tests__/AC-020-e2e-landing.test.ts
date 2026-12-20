@@ -33,19 +33,19 @@ describe('AC-020 e2e landing registration', () => {
     expect(src).toContain('AC-020-24')
     expect(src).toContain('Ciberseguridad DLP · Automatización segura · Pymes B2B (España)')
     expect(src).toContain(
-      'Blindamos tus datos en Microsoft 365 y automatizamos tus procesos críticos.'
+      'Frena fugas de datos en Microsoft 365 sin informes que se quedan en un cajón.'
     )
     expect(src).toMatch(/Miami is absent from the landing/)
     expect(src).toMatch(/Salamanca is absent from the hero/)
   })
 
-  it('AC-020-25: ES 3.000 € + 7.500 € (EN €3,000 + €7,500) present, no 30 EUR, no USD', () => {
+  it('AC-020-25: closed-scope engagement formats without public prices, no 30 EUR, no USD', () => {
     const src = journey()
     expect(src).toContain('AC-020-25')
-    expect(src).toContain('3.000\\u00A0€')
-    expect(src).toContain('7.500\\u00A0€')
-    expect(src).toContain('€3,000')
-    expect(src).toContain('€7,500')
+    expect(src).toContain('Duración: 2 semanas')
+    expect(src).toContain('Duración: 4-6 semanas')
+    expect(src).toContain('Duration: 2 weeks')
+    expect(src).toContain('Duration: 4-6 weeks')
     expect(src).toContain('30 EUR')
   })
 
@@ -63,9 +63,7 @@ describe('AC-020 e2e landing registration', () => {
     expect(src).toContain('AC-020-27')
     expect(src).toMatch(/two B2B capability cards/)
     expect(src).toContain('#booking')
-    expect(src).toContain(
-      'We protect your Microsoft 365 data and automate your critical processes.'
-    )
+    expect(src).toContain('Stop data leaks in Microsoft 365 without reports that sit in a drawer.')
     expect(src).toMatch(/aria-label="English"/)
     expect(src).toMatch(/aria-label="Español"/)
     expect(src).toMatch(/document title changes with the locale/)

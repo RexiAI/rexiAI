@@ -50,18 +50,18 @@ describe('AC-020 hero', () => {
     const enSubtext = fold(
       section(enPage.container, 'hero').querySelector('.hero-subtext')?.textContent ?? ''
     )
-    expect(enSubtext).toContain('microsoft 365')
+    expect(enSubtext).toContain('microsoft purview')
     expect(enSubtext).toContain('dlp')
-    expect(enSubtext).toContain('pdf')
+    expect(enSubtext).toContain('10 business days')
 
     localStorage.setItem('rexi-locale', 'es')
     const esPage = await renderLanding()
     const esSubtext = fold(
       section(esPage.container, 'hero').querySelector('.hero-subtext')?.textContent ?? ''
     )
-    expect(esSubtext).toContain('microsoft 365')
+    expect(esSubtext).toContain('microsoft purview')
     expect(esSubtext).toContain('dlp')
-    expect(esSubtext).toContain('pdf')
+    expect(esSubtext).toContain('10 dias laborables')
   })
 
   it('AC-020-04: the hero targets B2B SMEs in Spain with zero Salamanca or Miami', async () => {

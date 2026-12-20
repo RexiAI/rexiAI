@@ -24,6 +24,11 @@ async function postBooking(payload: {
   startTime: string
   hours: number
   locale: Locale
+  company?: string
+  companySize?: string
+  usesM365?: string
+  primaryNeed?: string
+  notes?: string
 }) {
   const res = await fetch('/api/bookings', {
     method: 'POST',
@@ -73,6 +78,18 @@ function handleBookingResponse(
   return false
 }
 
+function qualificationPayload(fields: BookingFields) {
+  const company = fields.company.trim()
+  const notes = fields.notes.trim()
+  return {
+    ...(company ? { company } : {}),
+    ...(fields.companySize ? { companySize: fields.companySize } : {}),
+    ...(fields.usesM365 ? { usesM365: fields.usesM365 } : {}),
+    ...(fields.primaryNeed ? { primaryNeed: fields.primaryNeed } : {}),
+    ...(notes ? { notes } : {}),
+  }
+}
+
 async function doSubmit(fields: BookingFields, dict: Dictionary, locale: Locale) {
   const result = await postBooking({
     // Trimmed before it leaves the browser (15-design Task 1): the value the user
@@ -86,6 +103,7 @@ async function doSubmit(fields: BookingFields, dict: Dictionary, locale: Locale)
     // Additive field (spec 006 Task 8): the locale the visitor is reading the
     // form in, captured at submit time so the API can localise the notice.
     locale,
+    ...qualificationPayload(fields),
   })
   handleBookingResponse(fields, dict, result.res, result.data)
 }
@@ -104,6 +122,11 @@ async function runBookingSubmit(
     email: fields.email,
     hours: fields.hours,
     name: fields.name,
+    company: fields.company,
+    companySize: fields.companySize,
+    usesM365: fields.usesM365,
+    primaryNeed: fields.primaryNeed,
+    notes: fields.notes,
   })
   fields.setErrors(v)
   if (Object.keys(v).length > 0) return

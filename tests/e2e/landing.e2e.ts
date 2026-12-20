@@ -16,8 +16,8 @@ const SITE_URL = process.env.REXI_E2E_SITE_URL
 const TIMEOUT_MS = Number(process.env.REXI_E2E_TIMEOUT_MS || '45000')
 
 const ES_EYEBROW = 'Ciberseguridad DLP · Automatización segura · Pymes B2B (España)'
-const ES_HEADLINE = 'Blindamos tus datos en Microsoft 365 y automatizamos tus procesos críticos.'
-const EN_HEADLINE = 'We protect your Microsoft 365 data and automate your critical processes.'
+const ES_HEADLINE = 'Frena fugas de datos en Microsoft 365 sin informes que se quedan en un cajón.'
+const EN_HEADLINE = 'Stop data leaks in Microsoft 365 without reports that sit in a drawer.'
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -249,9 +249,16 @@ async function journey(page) {
   const title = await page.evaluate(PROBE.documentTitle)
   assert(!title.includes('Salamanca'), `AC-020-24: Salamanca is absent from the title ("${title}")`)
 
-  // AC-020-25: closed-scope B2B euro figures present, no 30 EUR, no USD.
-  assert(documentText.includes('3.000\u00A0€'), 'AC-020-25: 3.000 € appears on the ES landing')
-  assert(documentText.includes('7.500\u00A0€'), 'AC-020-25: 7.500 € appears on the ES landing')
+  // AC-020-25: closed-scope engagement formats without public prices, no 30 EUR, no USD.
+  assert(
+    documentText.includes('Duración: 2 semanas'),
+    'AC-020-25: 2-week diagnostic format appears on the ES landing'
+  )
+  assert(
+    documentText.includes('Duración: 4-6 semanas'),
+    'AC-020-25: 4-6 week implementation format appears on the ES landing'
+  )
+  assert(!documentText.includes('€'), 'AC-020-25: no public euro price on the ES landing')
   assert(!documentText.includes('$'), 'AC-020-25: no dollar sign on the ES landing')
   assert(!documentText.includes('30 EUR'), 'AC-020-25: no "30 EUR" text on the landing')
   assert(!/\bEUR\b/.test(documentText), 'AC-020-25: no EUR text on the landing')
@@ -322,8 +329,9 @@ async function journey(page) {
   assert(enTitle !== title, 'AC-020-27: the document title changes with the locale')
 
   const enText = await page.evaluate(PROBE.documentText)
-  assert(enText.includes('€3,000'), 'AC-020-25: EN landing shows €3,000')
-  assert(enText.includes('€7,500'), 'AC-020-25: EN landing shows €7,500')
+  assert(enText.includes('Duration: 2 weeks'), 'AC-020-25: EN landing shows 2-week format')
+  assert(enText.includes('Duration: 4-6 weeks'), 'AC-020-25: EN landing shows 4-6 week format')
+  assert(!enText.includes('€'), 'AC-020-25: no public euro price on the EN landing')
   assert(!enText.includes('$'), 'AC-020-25: no dollar sign on the EN landing')
 
   assert(await page.evaluate(SWITCH_TO_ES), 'AC-020-27: the ES switcher is present')

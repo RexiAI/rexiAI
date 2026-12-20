@@ -21,11 +21,13 @@ export const es = {
   },
   hero: {
     eyebrow: 'Ciberseguridad DLP · Automatización segura · Pymes B2B (España)',
-    headline: 'Blindamos tus datos en Microsoft 365 y automatizamos tus procesos críticos.',
+    headline: 'Frena fugas de datos en Microsoft 365 sin informes que se quedan en un cajón.',
     subtext:
-      'Frente a consultoras que solo entregan informes teóricos en PDF y agencias que automatizan sin control, ejecutamos auditorías DLP en Microsoft 365, remediaciones técnicas y automatizaciones a medida con rigor de ingeniería bancaria.',
-    ctaBooking: 'Solicitar diagnóstico inicial (30 min)',
-    ctaServices: 'Ver servicios y precios',
+      'Auditamos SharePoint, Teams, correo y uso de IA en 10 días laborables, implantamos controles DLP en Microsoft Purview y automatizamos tus procesos críticos con seguridad.',
+    proof:
+      'Ingeniería ex-Santander (ciberseguridad), BME y Verisure · Liderazgo técnico CISSP · NDA y RGPD art. 28 desde el día 1.',
+    ctaBooking: 'Reservar llamada técnica (30 min, sin coste)',
+    ctaServices: 'Ver servicios y formatos',
   },
   services: {
     title: 'Dos capacidades, un mismo criterio de ingeniería',
@@ -43,7 +45,7 @@ export const es = {
         deliverable:
           'Diagnóstico priorizado y hoja de ruta ejecutable en 10 días laborables, con implantación opcional en Microsoft Purview y controles anti-exfiltración en producción.',
         backing:
-          'Práctica liderada junto a especialista certificado CISSP con experiencia en auditorías de entornos Microsoft (identidad y credenciales compartidas en privado bajo NDA en la llamada inicial).',
+          'Práctica liderada junto a especialista certificado CISSP con experiencia en auditorías de entornos Microsoft.',
       },
       {
         id: 'secure-automation',
@@ -86,27 +88,29 @@ export const es = {
     ],
   },
   pricing: {
-    title: 'Alcance cerrado, sin sorpresas',
-    intro: 'Trabajamos por proyecto cerrado, nunca por bolsas de horas opacas.',
+    title: 'Dos formatos de intervención. Alcance cerrado, sin bolsas de horas.',
+    intro:
+      'Trabajamos con pymes de 25 a 250 empleados en Microsoft 365. Entregamos presupuesto cerrado en 24 h tras la sesión técnica de 30 minutos, en función del número de usuarios, licencias y alcance.',
     diagnostic: {
-      tag: 'Puerta de entrada',
-      label: 'Diagnóstico DLP & Seguridad Microsoft 365',
-      figure: '3.000\u00A0€ + IVA',
-      scope:
-        'Para pymes de 25-150 empleados. Entrega en 10 días laborables. Presupuesto a medida para empresas de más de 250 empleados.',
-      note: 'Auditoría de exposición en SharePoint, OneDrive, Teams, Exchange e IA, informe ejecutivo priorizado, hoja de ruta presupuestada de remediación y sesión de presentación con dirección e IT.',
+      tag: 'Formato 01 · 2 semanas',
+      label: 'Diagnóstico DLP y Seguridad Microsoft 365',
+      figure: 'Duración: 2 semanas',
+      scope: 'Para empresas que necesitan saber dónde se fuga su información antes de tocar nada.',
+      note: 'Auditoría de permisos y compartición en SharePoint, Teams y OneDrive, evaluación de políticas Microsoft Purview DLP y exposición ante IA/Copilot, informe ejecutivo y hoja de ruta priorizada. Presupuesto cerrado según usuarios y licencias.',
+      cta: 'Solicitar sesión técnica',
     },
     implementation: {
-      tag: 'Proyecto',
-      label: 'Implantación DLP y/o Automatización a medida',
-      figure: 'A medida',
+      tag: 'Formato 02 · 4-6 semanas',
+      label: 'Implementación DLP + Automatización Segura',
+      figure: 'Duración: 4-6 semanas',
       scope:
-        'Implantación DLP completa desde 7.500\u00A0€ + IVA. Incluye un crédito de 1.500\u00A0€ del diagnóstico al contratar la implantación DLP.',
-      note: 'Configuración en producción de Microsoft Purview, controles anti-exfiltración y/o automatizaciones seguras conectadas a tu ERP, todo desplegado en tus propias cuentas.',
+        'Para equipos que quieren cerrar brechas reales y automatizar procesos críticos sin abrir nuevos riesgos.',
+      note: 'Configuración de Microsoft Purview DLP y controles de acceso, automatización segura de flujos internos sin datos expuestos, documentación técnica y traspaso al equipo IT. Presupuesto cerrado según alcance y procesos.',
+      cta: 'Solicitar sesión técnica',
     },
     callout: {
-      title: 'Revisión periódica opcional de postura DLP',
-      body: 'Revisiones automatizadas trimestrales o semestrales para detectar deriva de permisos y nuevas exposiciones, sin cuota mensual pesada ni costes innecesarios de un SOC 24/7.',
+      title: '¿Para quién no es este servicio?',
+      body: 'Si tu empresa tiene menos de 25 empleados, no utiliza Microsoft 365 o buscas mantenimiento IT reactivo, no somos el proveedor adecuado.',
     },
   },
   proof: {
@@ -175,7 +179,7 @@ export const es = {
     ],
   },
   booking: {
-    title: 'Reserva una sesión de diagnóstico inicial (30 min)',
+    title: 'Reserva una llamada técnica inicial (30 min, sin coste)',
     narrativeFree:
       'Sin presentación comercial genérica. En 30 minutos revisamos tu entorno Microsoft 365, tus riesgos de fuga de datos (DLP) o el proceso interno a automatizar, y validamos si encaja en un proyecto de alcance cerrado.',
     narrativePaid:
@@ -213,8 +217,41 @@ export const es = {
       nameLabel: 'Tu nombre',
       nameHelper: 'Así sabremos con quién es la sesión',
       nameTooLong: 'El nombre es demasiado largo',
+      companyLabel: 'Empresa',
+      companyPlaceholder: 'Ej. Industrias Norte S.L.',
+      companyHelper: 'Para preparar la sesión según vuestro entorno',
+      companyInvalid: 'Introduce el nombre de tu empresa (mínimo 2 caracteres)',
+      companySizeLabel: 'Tamaño de la empresa',
+      companySizePlaceholder: 'Selecciona un rango',
+      companySizeOptions: {
+        under_25: '< 25 empleados',
+        '25_50': '25-50 empleados',
+        '51_150': '51-150 empleados',
+        '151_250': '151-250 empleados',
+        over_250: '> 250 empleados',
+      },
+      usesM365Label: '¿Usáis Microsoft 365?',
+      usesM365Placeholder: 'Selecciona una opción',
+      usesM365Options: {
+        yes: 'Sí, Microsoft 365',
+        migrating: 'En migración / híbrido',
+        no: 'No (Google Workspace u otro)',
+        unsure: 'No estoy seguro',
+      },
+      primaryNeedLabel: 'Motivo principal',
+      primaryNeedPlaceholder: 'Selecciona una prioridad',
+      primaryNeedOptions: {
+        dlp_audit: 'Auditoría DLP / fuga de datos',
+        compliance: 'Requisito de cliente, seguro ciber o NIS2',
+        automation: 'Automatización segura de procesos',
+        both: 'Ambos / evaluar prioridades',
+      },
+      notesLabel: 'Contexto adicional (opcional)',
+      notesPlaceholder:
+        'Ej. N.º de usuarios, licencia M365 (Business Premium / E3 / E5) o urgencia...',
+      notesTooLong: 'El contexto adicional supera los 400 caracteres',
       submit: 'Reservar y pagar',
-      submitFree: 'Solicitar diagnóstico inicial (30 min)',
+      submitFree: 'Reservar llamada técnica (30 min, sin coste)',
       pending: 'Cargando…',
       submitting: 'Redirigiendo a Stripe...',
       submittingDirect: 'Enviando tu reserva...',

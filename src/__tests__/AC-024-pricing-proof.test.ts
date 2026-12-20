@@ -6,18 +6,14 @@ import { ALLOWED_AMOUNTS, amounts, fold, renderLanding, section } from './landin
 
 const PRICING_EXPECTATIONS = {
   es: {
-    title: 'Alcance cerrado, sin sorpresas',
-    diagnosticFigure: '3.000\u00A0€ + IVA',
-    implFigure: 'A medida',
-    implAnchor: '7.500\u00A0€ + IVA',
-    credit: '1.500\u00A0€',
+    title: 'Dos formatos de intervención. Alcance cerrado, sin bolsas de horas.',
+    diagnosticFigure: 'Duración: 2 semanas',
+    implFigure: 'Duración: 4-6 semanas',
   },
   en: {
-    title: 'Closed scope, no surprises',
-    diagnosticFigure: '€3,000 + VAT',
-    implFigure: 'Custom quote',
-    implAnchor: '€7,500 + VAT',
-    credit: '€1,500',
+    title: 'Two engagement formats. Closed scope, no hourly retainers.',
+    diagnosticFigure: 'Duration: 2 weeks',
+    implFigure: 'Duration: 4-6 weeks',
   },
 } as const
 
@@ -40,14 +36,14 @@ function assertPricingCards(pricing: HTMLElement, locale: 'es' | 'en'): void {
   expect(textOf(cells[0], '.pricing__figure')).toBe(expected.diagnosticFigure)
 
   const featuredText = fold(cells[0].textContent ?? '')
-  expect(featuredText).toContain('25-150')
-  expect(featuredText).toContain('10')
-  expect(featuredText).toContain('250')
+  expect(featuredText).toContain('sharepoint')
+  expect(featuredText).toContain('purview')
+  expect(cells[0].querySelector('a.pricing__cta')?.getAttribute('href')).toBe('#booking')
 
   expect(textOf(cells[1], '.pricing__figure')).toBe(expected.implFigure)
-  const implText = cells[1].textContent ?? ''
-  expect(implText).toContain(expected.implAnchor)
-  expect(implText).toContain(expected.credit)
+  const implText = fold(cells[1].textContent ?? '')
+  expect(implText).toContain('purview')
+  expect(cells[1].querySelector('a.pricing__cta')?.getAttribute('href')).toBe('#booking')
 }
 
 function assertProofPillars(proof: HTMLElement, locale: 'es' | 'en'): void {
@@ -102,32 +98,32 @@ describe('AC-024-05 & AC-024-06: Pricing and Proof B2B rebrand', () => {
     }
   })
 
-  it('AC-024-15: Pricing renders optional quarterly/biannual automated DLP posture-review callout', async () => {
+  it('AC-024-15: Pricing renders explicit disqualifier callout beneath both engagement formats', async () => {
     for (const locale of ['es', 'en'] as const) {
       localStorage.clear()
       const { container } = await renderLanding({ locale })
       const callout = section(container, 'pricing').querySelector('.pricing__callout')
       expect(callout).not.toBeNull()
       const text = fold(callout?.textContent ?? '')
-      expect(text).toContain('dlp')
-      expect(text).toContain('soc')
-      expect(text).toMatch(/trimestral|quarterly/)
+      expect(text).toContain('25')
+      expect(text).toContain('microsoft 365')
       vi.unstubAllGlobals()
     }
   })
 
-  it('AC-024-16: Pricing eliminates all legacy freelancer anchors and USD figures', async () => {
+  it('AC-024-16: Pricing eliminates all public currency figures, legacy freelancer anchors, and USD', async () => {
     for (const locale of ['es', 'en'] as const) {
       localStorage.clear()
       const { container } = await renderLanding({ locale })
       const text = collectVisibleText(container)
 
       expect(text).not.toContain('$')
+      expect(text).not.toContain('€')
       expect(text).not.toMatch(/\/hora|\/hour/i)
       expect(text).not.toMatch(/1\.200|1,200|600/)
 
       const found = amounts(text)
-      expect(found.length).toBeGreaterThan(0)
+      expect(found).toHaveLength(0)
       for (const amount of found) {
         expect(
           ALLOWED_AMOUNTS[locale].has(amount),

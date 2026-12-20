@@ -8,6 +8,7 @@
 // to change. Each path keeps its own extras by intersection rather than by
 // restating the core.
 import type { Locale } from '../../src/domain/locale.js'
+import type { BookingQualification } from '../../src/domain/qualification.js'
 
 export type BookingRequestFields = {
   /** The customer's name: emailed to the operator, carried through the Stripe
@@ -19,4 +20,6 @@ export type BookingRequestFields = {
   hours: number
   /** The booking's locale; selects the client consent notice (spec 006 Task 8). */
   locale?: Locale
+  /** Optional B2B qualification fields used to triage companies in the operator email. */
+  qualification?: BookingQualification
 }

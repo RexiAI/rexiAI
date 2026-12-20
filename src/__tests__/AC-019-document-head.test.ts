@@ -45,9 +45,10 @@ describe('AC-019 document head', () => {
     expect(meta(doc, 'property', 'og:site_name')).toBe('RexiAI')
     expect(meta(doc, 'property', 'og:locale')).toBe('es_ES')
     expect(meta(doc, 'property', 'og:locale:alternate')).toBe('en_GB')
-    expect(meta(doc, 'property', 'og:image')).toBe('/logo.png')
+    expect(meta(doc, 'property', 'og:image')).toBe('https://www.rexi-ai.com/logo.png')
 
     expect(meta(doc, 'name', 'twitter:card')).toBe('summary_large_image')
+    expect(meta(doc, 'name', 'twitter:image')).toBe('https://www.rexi-ai.com/logo.png')
     expect(meta(doc, 'name', 'twitter:title')).toBe(doc.querySelector('title')?.textContent)
     expect(meta(doc, 'name', 'twitter:description')).toBe(meta(doc, 'name', 'description'))
 

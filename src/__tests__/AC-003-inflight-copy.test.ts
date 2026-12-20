@@ -62,6 +62,18 @@ async function startHeldSubmit(billingEnabled: boolean, idleLabel: string): Prom
   fireEvent.change(document.getElementById('booking-name') as HTMLInputElement, {
     target: { value: 'Ana López' },
   })
+  fireEvent.change(document.getElementById('booking-company') as HTMLInputElement, {
+    target: { value: 'Industrias Norte S.L.' },
+  })
+  fireEvent.change(document.getElementById('booking-companySize') as HTMLSelectElement, {
+    target: { value: '51_150' },
+  })
+  fireEvent.change(document.getElementById('booking-usesM365') as HTMLSelectElement, {
+    target: { value: 'yes' },
+  })
+  fireEvent.change(document.getElementById('booking-primaryNeed') as HTMLSelectElement, {
+    target: { value: 'dlp_audit' },
+  })
   const submit = document.querySelector('.booking-submit') as HTMLElement
   expect(submit.textContent).toBe(idleLabel)
   fireEvent.click(submit)

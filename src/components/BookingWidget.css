@@ -65,6 +65,17 @@
   border-color: var(--color-red-700);
 }
 
+.booking-select {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.booking-textarea {
+  min-height: 68px;
+  resize: vertical;
+  font-family: inherit;
+}
+
 .booking-input--last {
   margin-bottom: var(--space-1);
 }

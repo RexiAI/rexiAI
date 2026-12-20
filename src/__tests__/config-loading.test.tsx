@@ -48,7 +48,7 @@ describe('booking config loading', () => {
     )
     expect(document.querySelector('.duration-group')).toBeNull()
     expect(document.querySelector('.booking-submit')?.textContent).toBe(
-      'Solicitar diagnóstico inicial (30 min)'
+      'Reservar llamada técnica (30 min, sin coste)'
     )
   })
 })

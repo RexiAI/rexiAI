@@ -45,6 +45,18 @@ async function fillForm(name?: string) {
       target: { value: name },
     })
   }
+  fireEvent.change(document.getElementById('booking-company') as HTMLInputElement, {
+    target: { value: 'Industrias Norte S.L.' },
+  })
+  fireEvent.change(document.getElementById('booking-companySize') as HTMLSelectElement, {
+    target: { value: '51_150' },
+  })
+  fireEvent.change(document.getElementById('booking-usesM365') as HTMLSelectElement, {
+    target: { value: 'yes' },
+  })
+  fireEvent.change(document.getElementById('booking-primaryNeed') as HTMLSelectElement, {
+    target: { value: 'dlp_audit' },
+  })
 }
 
 async function submit() {

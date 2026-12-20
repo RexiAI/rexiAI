@@ -7,6 +7,7 @@ export function Hero() {
       <p className="hero-eyebrow">{dict.hero.eyebrow}</p>
       <h1 className="hero-title">{dict.hero.headline}</h1>
       <p className="hero-subtext">{dict.hero.subtext}</p>
+      <p className="hero-proof">{dict.hero.proof}</p>
       <div className="hero-ctas">
         <a href="#booking" className="hero-cta--primary">
           {dict.hero.ctaBooking}

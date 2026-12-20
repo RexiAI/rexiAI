@@ -31,6 +31,18 @@ async function fillAndSubmit(): Promise<void> {
   fireEvent.change(document.getElementById('booking-name') as HTMLInputElement, {
     target: { value: 'Ana López' },
   })
+  fireEvent.change(document.getElementById('booking-company') as HTMLInputElement, {
+    target: { value: 'Industrias Norte S.L.' },
+  })
+  fireEvent.change(document.getElementById('booking-companySize') as HTMLSelectElement, {
+    target: { value: '51_150' },
+  })
+  fireEvent.change(document.getElementById('booking-usesM365') as HTMLSelectElement, {
+    target: { value: 'yes' },
+  })
+  fireEvent.change(document.getElementById('booking-primaryNeed') as HTMLSelectElement, {
+    target: { value: 'dlp_audit' },
+  })
   fireEvent.click(document.querySelector('.booking-submit') as HTMLElement)
 }
 

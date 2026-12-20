@@ -18,19 +18,19 @@ describe('AC-020 pricing', () => {
     vi.unstubAllGlobals()
   })
 
-  it('AC-020-14: public pricing shows closed-scope B2B euro figures in EN and ES', async () => {
+  it('AC-020-14: public pricing shows closed-scope B2B engagement formats with zero public prices in EN and ES', async () => {
     const enPage = await renderLanding({ locale: 'en' })
     const enPricing = section(enPage.container, 'pricing')
-    expect(enPricing.textContent).toContain('€3,000 + VAT')
-    expect(enPricing.textContent).toContain('€7,500 + VAT')
-    expect(enPricing.textContent).toContain('€1,500')
+    expect(enPricing.textContent).toContain('Duration: 2 weeks')
+    expect(enPricing.textContent).toContain('Duration: 4-6 weeks')
+    expect(enPricing.textContent).not.toMatch(/[€$]/)
 
     localStorage.setItem('rexi-locale', 'es')
     const esPage = await renderLanding()
     const esPricing = section(esPage.container, 'pricing')
-    expect(esPricing.textContent).toContain('3.000\u00A0€ + IVA')
-    expect(esPricing.textContent).toContain('7.500\u00A0€ + IVA')
-    expect(esPricing.textContent).toContain('1.500\u00A0€')
+    expect(esPricing.textContent).toContain('Duración: 2 semanas')
+    expect(esPricing.textContent).toContain('Duración: 4-6 semanas')
+    expect(esPricing.textContent).not.toMatch(/[€$]/)
   })
 
   it('AC-020-15: no hourly/EUR/USD text and no milestone line', async () => {

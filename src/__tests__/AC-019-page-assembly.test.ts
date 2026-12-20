@@ -8,7 +8,7 @@ import { renderLanding } from './landing-harness'
 const TOP_LEVEL = ['A', 'NAV', 'MAIN', 'FOOTER']
 // Spec 020 Task 5 added #pricing and Task 7 added #faq; the About block still
 // precedes the ask and the FAQ closes the page before the contact section.
-const SECTIONS = ['hero', 'services', 'pricing', 'proof', 'about', 'booking', 'faq', 'contact']
+const SECTIONS = ['hero', 'proof', 'services', 'pricing', 'about', 'booking', 'faq', 'contact']
 
 /** The top-level blocks of `.landing`, as tag names. */
 function blocks(container: HTMLElement): string[] {

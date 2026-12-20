@@ -12,6 +12,7 @@
 type TextInputSpec = {
   type: string
   autoComplete?: string
+  placeholder?: string
   /** Last control before the submit button: keeps the 4px gap, not the 12px one. */
   last?: boolean
 }
@@ -44,6 +45,7 @@ export function TextField({
         id={`booking-${fieldId}`}
         type={input.type}
         autoComplete={input.autoComplete}
+        placeholder={input.placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-describedby={error ? `err-${fieldId}` : `help-${fieldId}`}

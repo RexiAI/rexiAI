@@ -23,11 +23,13 @@ export const en: Dictionary = {
   },
   hero: {
     eyebrow: 'DLP Cybersecurity · Secure Automation · B2B SMEs (Spain)',
-    headline: 'We protect your Microsoft 365 data and automate your critical processes.',
+    headline: 'Stop data leaks in Microsoft 365 without reports that sit in a drawer.',
     subtext:
-      'Unlike consultancies that stop at theoretical PDF reports and agencies that automate without guardrails, we deliver Microsoft 365 DLP audits, technical remediation, and custom automations with banking-grade engineering rigor.',
-    ctaBooking: 'Request initial diagnostic (30 min)',
-    ctaServices: 'View services and pricing',
+      'We audit SharePoint, Teams, email, and AI usage in 10 business days, deploy Microsoft Purview DLP controls, and securely automate your critical processes.',
+    proof:
+      'Ex-Santander (cybersecurity), BME & Verisure engineering · CISSP technical leadership · NDA & GDPR Art. 28 from day one.',
+    ctaBooking: 'Book a technical call (30 min, free)',
+    ctaServices: 'View services and formats',
   },
   services: {
     title: 'Two capabilities, one engineering standard',
@@ -45,7 +47,7 @@ export const en: Dictionary = {
         deliverable:
           'Prioritized diagnostic and executable remediation roadmap in 10 business days, with optional production implementation in Microsoft Purview and anti-exfiltration controls.',
         backing:
-          'Practice led alongside a CISSP-certified specialist experienced in auditing Microsoft environments (identity and credentials shared privately under NDA on the initial call).',
+          'Practice led alongside a CISSP-certified specialist experienced in auditing Microsoft environments.',
       },
       {
         id: 'secure-automation',
@@ -88,27 +90,30 @@ export const en: Dictionary = {
     ],
   },
   pricing: {
-    title: 'Closed scope, no surprises',
-    intro: 'We work on closed-scope projects, never opaque hourly retainers.',
+    title: 'Two engagement formats. Closed scope, no hourly retainers.',
+    intro:
+      'We work with B2B SMEs of 25 to 250 employees on Microsoft 365. We deliver a closed-scope proposal within 24 hours of the 30-minute technical session, based on user count, licensing, and scope.',
     diagnostic: {
-      tag: 'Entry point',
+      tag: 'Format 01 · 2 weeks',
       label: 'Microsoft 365 DLP & Security Diagnostic',
-      figure: '€3,000 + VAT',
+      figure: 'Duration: 2 weeks',
       scope:
-        'For SMEs with 25-150 employees. Delivered in 10 business days. Custom quote for organizations with 250+ employees.',
-      note: 'Exposure audit across SharePoint, OneDrive, Teams, Exchange, and AI tools, executive prioritized report, budgeted remediation roadmap, and walkthrough session with leadership and IT.',
+        'For companies that need to know where sensitive data can leak before changing anything.',
+      note: 'Permission and sharing audit across SharePoint, Teams, and OneDrive, Microsoft Purview DLP policy review and AI/Copilot exposure check, executive report, and prioritized roadmap. Closed-scope quote based on users and licenses.',
+      cta: 'Request technical session',
     },
     implementation: {
-      tag: 'Project',
-      label: 'DLP Implementation and/or Custom Automation',
-      figure: 'Custom quote',
+      tag: 'Format 02 · 4-6 weeks',
+      label: 'DLP Implementation + Secure Automation',
+      figure: 'Duration: 4-6 weeks',
       scope:
-        'Full DLP implementation from €7,500 + VAT. Includes a €1,500 diagnostic credit when contracting the DLP implementation.',
-      note: 'Production Microsoft Purview configuration, anti-exfiltration controls, and/or secure ERP automations deployed directly in your own accounts.',
+        'For teams ready to close real gaps and automate critical processes without opening new risks.',
+      note: 'Production Microsoft Purview DLP and access-control configuration, secure internal workflow automation without exposed data, technical documentation, and IT handover. Closed-scope quote based on scope and processes.',
+      cta: 'Request technical session',
     },
     callout: {
-      title: 'Optional periodic DLP posture review',
-      body: 'Automated quarterly or biannual reviews to catch permission drift and new exposures, with no heavy monthly retainer and no unnecessary 24/7 SOC cost.',
+      title: 'Who is this service not for?',
+      body: 'If your company has fewer than 25 employees, does not use Microsoft 365, or is looking for reactive IT support, we are not the right fit.',
     },
   },
   proof: {
@@ -178,7 +183,7 @@ export const en: Dictionary = {
     ],
   },
   booking: {
-    title: 'Book an initial diagnostic session (30 min)',
+    title: 'Book an initial technical call (30 min, free)',
     narrativeFree:
       'No generic sales pitch. In 30 minutes we review your Microsoft 365 environment, data loss (DLP) risks, or internal process to automate, and confirm whether it fits a closed-scope project.',
     narrativePaid:
@@ -216,8 +221,41 @@ export const en: Dictionary = {
       nameLabel: 'Your name',
       nameHelper: 'So we know who the session is for',
       nameTooLong: 'The name is too long',
+      companyLabel: 'Company',
+      companyPlaceholder: 'e.g. Industrias Norte S.L.',
+      companyHelper: 'So we can prepare for your environment',
+      companyInvalid: 'Please enter your company name (at least 2 characters)',
+      companySizeLabel: 'Company size',
+      companySizePlaceholder: 'Select a range',
+      companySizeOptions: {
+        under_25: '< 25 employees',
+        '25_50': '25-50 employees',
+        '51_150': '51-150 employees',
+        '151_250': '151-250 employees',
+        over_250: '> 250 employees',
+      },
+      usesM365Label: 'Do you use Microsoft 365?',
+      usesM365Placeholder: 'Select an option',
+      usesM365Options: {
+        yes: 'Yes, Microsoft 365',
+        migrating: 'Migrating / hybrid',
+        no: 'No (Google Workspace or other)',
+        unsure: 'Not sure',
+      },
+      primaryNeedLabel: 'Primary need',
+      primaryNeedPlaceholder: 'Select a priority',
+      primaryNeedOptions: {
+        dlp_audit: 'DLP audit / data leak prevention',
+        compliance: 'Client requirement, cyber insurance, or NIS2',
+        automation: 'Secure process automation',
+        both: 'Both / evaluate priorities',
+      },
+      notesLabel: 'Additional context (optional)',
+      notesPlaceholder:
+        'e.g. User count, M365 license (Business Premium / E3 / E5), or timeline...',
+      notesTooLong: 'Additional context exceeds 400 characters',
       submit: 'Book and pay',
-      submitFree: 'Request initial diagnostic (30 min)',
+      submitFree: 'Book a technical call (30 min, free)',
       pending: 'Loading…',
       submitting: 'Redirecting to Stripe...',
       submittingDirect: 'Sending your reservation...',
