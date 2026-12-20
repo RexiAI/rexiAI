@@ -46,12 +46,11 @@
 .nav-links,
 .nav-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
-}
-
-.nav-meta {
   row-gap: var(--space-2);
+  max-width: 100%;
 }
 
 .nav-brand {

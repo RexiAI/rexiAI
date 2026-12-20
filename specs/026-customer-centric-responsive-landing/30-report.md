@@ -47,8 +47,8 @@ summary: 132 passed, 864 passed | 1 skipped (865) including all 15 AC-026 scenar
 ## Remediation Record
 
 - Phase 1 (pre-PR local gates): none.
-- Phase 2 (CI): none.
-- Phase 3 (deploy): none.
+- Phase 2 (CI): none; initial PR checks passed.
+- Phase 3 (deploy verification): 3 automated attempts hit Vercel preview authentication (302 to SSO, E2E timed out before hero); after adding the Vercel protection bypass for verification, real E2E at 320 px exposed a 26 px horizontal overflow in `.nav-links` at 320 px. Fixed by allowing `.nav-links`/`.nav-meta` to wrap (`flex-wrap: wrap; row-gap`), re-ran the full suite and E2E, then verified the deployment PASS.
 
 Autopilot: false
 
