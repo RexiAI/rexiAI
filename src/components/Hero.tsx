@@ -11,8 +11,8 @@ export function Hero() {
         <a href="#booking" className="hero-cta--primary">
           {dict.hero.ctaBooking}
         </a>
-        <a href={dict.hero.whatsappUrl} className="hero-cta--secondary">
-          {dict.hero.ctaWhatsApp}
+        <a href="#services" className="hero-cta--secondary">
+          {dict.hero.ctaServices}
         </a>
       </div>
     </section>

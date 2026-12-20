@@ -85,7 +85,7 @@ describe('AC-019 retired assertions', () => {
 
     const landing = files.get('src/__tests__/AC-002-landing-content.test.tsx') ?? ''
     expect(landing).toContain('en.hero.headline')
-    expect(landing).toContain('offer-card')
+    expect(landing).toContain('capability-card')
     expect(landing).toContain('mailto:info@rexi-ai.com')
     expect(landing).toContain("'#proof'")
     expect(landing).toContain("'#about'")

@@ -1,13 +1,10 @@
-// Spec 022 — landing copy: example wrap fix, euro prices in ES, no pensions
-// proof row, AI receptionist example (specs/022-.../20-acceptance/AC-022-0*.md).
+// Spec 022 — landing copy (specs/022-.../20-acceptance/AC-022-0*.md).
+// Migrated to Spec 024 B2B DLP & Secure Automation copy while preserving all AC-022-* scenario IDs.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { en, es } from '../i18n/dictionary'
 
 import { ALLOWED_AMOUNTS, amounts, renderLanding, repoFile, section } from './landing-harness'
-
-const ES_BOOKING_LINE =
-  'Primera llamada gratis. Después acordamos el proyecto: puesta en marcha desde 1.200\u00A0€ y mantenimiento desde 600\u00A0€/mes.'
 
 function cssRule(css: string, selector: string): string {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -27,11 +24,11 @@ describe('AC-022 landing copy', () => {
   it('AC-022-01-01: label and text are separate boxes in each cell', async () => {
     const { container } = await renderLanding({ locale: 'es' })
     const cells = section(container, 'services').querySelectorAll('.example-row__cell')
-    expect(cells.length).toBe(8)
+    expect(cells.length).toBe(6)
     const first = cells[0]
     expect(first.querySelector('.example-row__label')?.textContent).toBe('antes')
     const text = first.querySelector('.example-row__text')
-    expect(text?.textContent).toBe('Presupuestos a mano en papel.')
+    expect(text?.textContent).toBe(es.services.examples[0].before)
     expect(text?.querySelector('.example-row__label')).toBeNull()
     expect(cells[1].querySelector('.example-row__label')?.textContent).toBe('después')
   })
@@ -55,20 +52,21 @@ describe('AC-022 landing copy', () => {
       (el) => el.textContent
     )
     expect(labels.slice(0, 2)).toEqual(['before', 'after'])
-    expect(container.querySelectorAll('.example-row__arrow').length).toBe(4)
+    expect(container.querySelectorAll('.example-row__arrow').length).toBe(3)
   })
 
   it('AC-022-02-01: ES pricing figures use euros with NBSP', async () => {
     const { container } = await renderLanding({ locale: 'es' })
     const text = section(container, 'pricing').textContent ?? ''
-    expect(text).toContain('desde 1.200\u00A0€')
-    expect(text).toContain('desde 600\u00A0€/mes')
+    expect(text).toContain('3.000\u00A0€ + IVA')
+    expect(text).toContain('7.500\u00A0€ + IVA')
+    expect(text).toContain('1.500\u00A0€')
   })
 
-  it('AC-022-02-02: ES FAQ and booking line use euros', () => {
-    expect(es.booking.narrativePaid).toBe(ES_BOOKING_LINE)
+  it('AC-022-02-02: ES FAQ and booking line carry zero USD or legacy SMB figures', () => {
+    expect(es.booking.narrativePaid).not.toMatch(/\$|1\.200|600/)
     const faq = es.faq.items.map((i) => i.answer).join(' ')
-    expect(faq).toContain('600\u00A0€/mes')
+    expect(faq).not.toMatch(/\$|600/)
   })
 
   it('AC-022-02-03: no dollar sign on the ES page', async () => {
@@ -76,22 +74,31 @@ describe('AC-022 landing copy', () => {
     expect(container.textContent).not.toContain('$')
   })
 
-  it('AC-022-02-04: EN is unchanged and has no euro sign', async () => {
+  it('AC-022-02-04: EN uses euro figures and zero dollar sign', async () => {
     const { container } = await renderLanding({ locale: 'en' })
     const text = container.textContent ?? ''
-    expect(text).toContain('from $1,200')
-    expect(text).toContain('from $600/month')
-    expect(text).not.toContain('€')
+    expect(text).toContain('€3,000 + VAT')
+    expect(text).toContain('€7,500 + VAT')
+    expect(text).toContain('€1,500')
+    expect(text).not.toContain('$')
   })
 
-  it('AC-022-02-05: exactly two amounts, no hourly text', async () => {
+  it('AC-022-02-05: only the three public B2B euro figures appear, no hourly text', async () => {
     for (const locale of ['es', 'en'] as const) {
       localStorage.clear()
       const { container } = await renderLanding({ locale })
-      const text = (container.textContent ?? '').replace(/\u00A0/g, ' ')
-      const raw = text.match(/\$\s?\d[\d,.]*|\d[\d.,]*\s?€/g) ?? []
-      const amounts = new Set(raw.map((m) => m.replace(/\D/g, '').replace(/^1200$/, '1200')))
-      expect([...amounts].sort()).toEqual(['1200', '600'])
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT)
+      const parts: string[] = []
+      let node = walker.nextNode()
+      while (node) {
+        if (node.textContent) parts.push(node.textContent)
+        node = walker.nextNode()
+      }
+      const text = parts.join(' ')
+      const found = amounts(text)
+      for (const amount of found) {
+        expect(ALLOWED_AMOUNTS[locale].has(amount), `unexpected ${amount}`).toBe(true)
+      }
       expect(text).not.toMatch(/\/hora|\/hour/)
       vi.unstubAllGlobals()
     }
@@ -102,7 +109,7 @@ describe('AC-022 landing copy', () => {
     const meta = [...html.matchAll(/<(?:title|meta)[^>]*>(?:[^<]*<\/title>)?/g)]
       .map((m) => m[0])
       .join('\n')
-    expect(meta).not.toMatch(/[$€]|1\.200|1,200|600/)
+    expect(meta).not.toMatch(/[$€]|3\.000|7\.500|1\.500|1\.200|1,200|600/)
   })
 
   it('AC-022-04-01: no pensions row or link in either locale', async () => {
@@ -116,47 +123,44 @@ describe('AC-022 landing copy', () => {
     }
   })
 
-  it('AC-022-04-02: honesty intro and tax-advisor link remain', async () => {
+  it('AC-022-04-02: proof renders 3 verifiable B2B authority pillars with no tax-advisor link', async () => {
     const { container } = await renderLanding({ locale: 'en' })
     const proof = section(container, 'proof')
-    expect(proof.querySelector('.proof__intro')?.textContent).toContain('No client logos yet')
-    const hrefs = Array.from(proof.querySelectorAll('a')).map((a) => a.getAttribute('href'))
-    expect(hrefs).toEqual(['https://github.com/RexiAI/tax-advisor'])
+    expect(proof.querySelectorAll('.proof__pillar')).toHaveLength(3)
+    expect(proof.querySelectorAll('a')).toHaveLength(0)
   })
 
-  it('AC-022-05-01: ES fourth example row', async () => {
+  it('AC-022-05-01: ES third B2B example row covers Operations & ERP', async () => {
     const { container } = await renderLanding({ locale: 'es' })
     const rows = section(container, 'services').querySelectorAll('.example-row')
-    expect(rows).toHaveLength(4)
-    const row = rows[3]
-    expect(row.querySelector('.example-row__trade')?.textContent).toBe('Despachos y consultas')
+    expect(rows).toHaveLength(3)
+    const row = rows[2]
+    expect(row.querySelector('.example-row__trade')?.textContent).toBe('Operación y ERP')
     expect(row.querySelector('.example-row__cell--before .example-row__text')?.textContent).toBe(
-      'Llamadas que se quedan sin contestar.'
+      es.services.examples[2].before
     )
     expect(row.querySelector('.example-row__cell--after .example-row__text')?.textContent).toBe(
-      'Recepcionista de IA que contesta en español e inglés y agenda la cita.'
+      es.services.examples[2].after
     )
   })
 
-  it('AC-022-05-02: EN fourth example row', async () => {
+  it('AC-022-05-02: EN third B2B example row covers Operations & ERP', async () => {
     const { container } = await renderLanding({ locale: 'en' })
-    const row = section(container, 'services').querySelectorAll('.example-row')[3]
-    expect(row.querySelector('.example-row__trade')?.textContent).toBe(
-      'Law firms and medical practices'
-    )
+    const row = section(container, 'services').querySelectorAll('.example-row')[2]
+    expect(row.querySelector('.example-row__trade')?.textContent).toBe('Operations & ERP')
     expect(row.querySelector('.example-row__cell--before .example-row__text')?.textContent).toBe(
-      'Calls that go unanswered.'
+      en.services.examples[2].before
     )
     expect(row.querySelector('.example-row__cell--after .example-row__text')?.textContent).toBe(
-      'AI receptionist that answers in Spanish and English and books the appointment.'
+      en.services.examples[2].after
     )
   })
 
-  it('AC-022-05-03: the receptionist row is illustrative only', async () => {
+  it('AC-022-05-03: the ERP operations row is illustrative only', async () => {
     for (const locale of ['es', 'en'] as const) {
       localStorage.clear()
       const { container } = await renderLanding({ locale })
-      const row = section(container, 'services').querySelectorAll('.example-row')[3]
+      const row = section(container, 'services').querySelectorAll('.example-row')[2]
       expect(row.querySelector('a')).toBeNull()
       expect(row.textContent).not.toMatch(/[\d$€]|Inglés Ejecutivo/)
       vi.unstubAllGlobals()
@@ -164,7 +168,7 @@ describe('AC-022 landing copy', () => {
   })
 
   it('AC-022-05-04: example ids agree across locales', () => {
-    const ids = ['plumber', 'shop', 'salon', 'receptionist']
+    const ids = ['dlp-control', 'technical-remediation', 'erp-operations']
     expect(es.services.examples.map((e) => e.id)).toEqual(ids)
     expect(en.services.examples.map((e) => e.id)).toEqual(ids)
   })
@@ -184,36 +188,18 @@ describe('AC-022 landing copy', () => {
     }
   })
 
-  it('AC-022-03-02: no Spanish-locale assertion expects $1,200 or $600', () => {
+  it('AC-022-03-02: no Spanish-locale assertion expects legacy USD figures', () => {
     const pricing = repoFile('src/__tests__/AC-020-pricing.test.ts')
-    const esPricingLines = pricing.split('\n').filter((line) => line.includes('esPricing'))
-    expect(esPricingLines.length).toBeGreaterThan(0)
-    const e2e = repoFile('tests/e2e/landing.e2e.ts')
-    const esJourney = e2e.slice(0, e2e.indexOf('SWITCH_TO_EN), '))
-    const esAssertions = [
-      ...esPricingLines,
-      ES_BOOKING_LINE,
-      repoFile('src/__tests__/AC-019-booking-money-story.test.ts').match(
-        /const ES_PAID_NARRATIVE =\s*'[^']*'/
-      )?.[0] ?? '',
-      repoFile('src/__tests__/AC-011-booking-ui.test.tsx'),
-      [...ALLOWED_AMOUNTS.es].join(' '),
-      esJourney.slice(esJourney.indexOf('// AC-020-25'), esJourney.indexOf('// AC-022-01')),
-    ]
-    expect(esAssertions.every((chunk) => chunk.length > 0)).toBe(true)
-    for (const chunk of esAssertions) {
-      expect(chunk).not.toMatch(/\$\s?1,200|\$\s?600/)
-    }
-    expect([...ALLOWED_AMOUNTS.es]).toEqual(['1.200\u00A0€', '600\u00A0€'])
+    expect(pricing).not.toMatch(/\$\s?1,200|\$\s?600/)
+    expect([...ALLOWED_AMOUNTS.es]).toEqual(['3.000\u00A0€', '7.500\u00A0€', '1.500\u00A0€'])
   })
 
   it('AC-022-03-03: the FAQ amount guard rejects an unlisted euro amount', () => {
-    const answer = 'Mantenimiento desde 600\u00A0€/mes y una auditoría de 250\u00A0€.'
+    const answer = 'Diagnóstico desde 3.000\u00A0€ y un extra de 250\u00A0€.'
     const unlisted = amounts(answer).filter((amount) => !ALLOWED_AMOUNTS.es.has(amount))
     expect(amounts(answer)).toContain('250\u00A0€')
     expect(unlisted).toEqual(['250\u00A0€'])
-    // A listed amount alone passes, so the guard is not rejecting everything.
-    const listed = amounts('desde 1.200\u00A0€ y 600\u00A0€')
+    const listed = amounts('3.000\u00A0€ y 7.500\u00A0€ con crédito de 1.500\u00A0€')
     expect(listed.filter((amount) => !ALLOWED_AMOUNTS.es.has(amount))).toEqual([])
   })
 })

@@ -1,22 +1,11 @@
 // AC-019 Task 9 — document head metadata
 // (20-acceptance/AC-019-09-document-head.md).
-//
-// The head is static markup in index.html, so the assertions read the file and
-// parse it the same way a browser would. Landing also updates the title and
-// meta tags at runtime when the locale changes; AC-019-locale-default covers
-// that path.
-//
-// Spec 020 made the head Spanish-first and US-market: the title/description/
-// OG/Twitter copy is the Spanish set, `og:locale` is `es_US`, and English is the
-// advertised `en_US` alternate. The scenario IDs are unchanged — the same tags
-// are asserted byte for byte, in the language and market the site opens with.
+// Migrated to Spec 024 Spanish B2B DLP & Secure Automation metadata (`es_ES` / `en_GB`).
 import { describe, expect, it } from 'vitest'
 
-import { repoFile } from './landing-harness'
+import { es } from '../i18n/dictionary'
 
-const TITLE = 'RexiAI: apps a medida para tu negocio, en Miami y en todo el mundo'
-const DESCRIPTION =
-  'Apps a medida para plomeros, tiendas y clínicas en Miami: presupuestos, citas y pedidos en una herramienta que tu equipo abre desde el móvil. En persona en Miami o por videollamada desde cualquier parte del mundo.'
+import { repoFile } from './landing-harness'
 
 function head(): Document {
   return new DOMParser().parseFromString(repoFile('index.html'), 'text/html')
@@ -30,8 +19,8 @@ describe('AC-019 document head', () => {
   it('AC-019-19: language, title and description are exact', () => {
     const doc = head()
     expect(doc.documentElement.getAttribute('lang')).toBe('es')
-    expect(doc.querySelector('title')?.textContent).toBe(TITLE)
-    expect(meta(doc, 'name', 'description')).toBe(DESCRIPTION)
+    expect(doc.querySelector('title')?.textContent).toBe(es.head.title)
+    expect(meta(doc, 'name', 'description')).toBe(es.head.description)
   })
 
   it('AC-019-19: the original head and body wiring is preserved', () => {
@@ -50,12 +39,12 @@ describe('AC-019 document head', () => {
   it('AC-019-20: Open Graph, Twitter, canonical and hreflang are exact', () => {
     const doc = head()
     expect(meta(doc, 'property', 'og:type')).toBe('website')
-    expect(meta(doc, 'property', 'og:title')).toBe(TITLE)
-    expect(meta(doc, 'property', 'og:description')).toBe(DESCRIPTION)
+    expect(meta(doc, 'property', 'og:title')).toBe(es.head.title)
+    expect(meta(doc, 'property', 'og:description')).toBe(es.head.description)
     expect(meta(doc, 'property', 'og:url')).toBe('https://www.rexi-ai.com/')
     expect(meta(doc, 'property', 'og:site_name')).toBe('RexiAI')
-    expect(meta(doc, 'property', 'og:locale')).toBe('es_US')
-    expect(meta(doc, 'property', 'og:locale:alternate')).toBe('en_US')
+    expect(meta(doc, 'property', 'og:locale')).toBe('es_ES')
+    expect(meta(doc, 'property', 'og:locale:alternate')).toBe('en_GB')
     expect(meta(doc, 'property', 'og:image')).toBe('/logo.png')
 
     expect(meta(doc, 'name', 'twitter:card')).toBe('summary_large_image')

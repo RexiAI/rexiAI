@@ -1,9 +1,5 @@
-// AC-019 Task 4 — `What I build` (20-acceptance/AC-019-04-services.md).
-//
-// Spec 020 (Task 2) retired the three-offer grid: the section now carries one
-// offer card and three illustrative before-to-after example rows. The scenario
-// IDs are kept — they still assert what the section offers and that nothing is
-// hidden or carouselled at any breakpoint — against the reshaped section.
+// AC-019 Task 4 — services section (20-acceptance/AC-019-04-services.md).
+// Migrated to Spec 024 2 integrated B2B capabilities + 3 Before/After cases while preserving AC-019-09 and AC-019-10.
 import { cleanup } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -11,9 +7,8 @@ import { en, es } from '../i18n/dictionary'
 
 import { renderLanding, srcFiles } from './landing-harness'
 
-const EN_TRADES = ['Plumbers', 'Shops', 'Salons and clinics', 'Law firms and medical practices']
-const ES_TRADES = ['Plomeros', 'Tiendas', 'Salones y clínicas', 'Despachos y consultas']
-// Assembled at runtime: the design checklist greps src/ for this string.
+const EN_TRADES = en.services.examples.map((e) => e.trade)
+const ES_TRADES = es.services.examples.map((e) => e.trade)
 const CAROUSEL_CLASS = ['carou', 'sel'].join('')
 
 function services(container: HTMLElement): HTMLElement {
@@ -42,40 +37,37 @@ describe('AC-019 services', () => {
     setViewportWidth(1024)
   })
 
-  it('AC-019-09: the section is retitled and carries one offer plus four examples', async () => {
+  it('AC-019-09: the section carries two integrated B2B capabilities plus three Before/After cases', async () => {
     const { container } = await renderLanding({ billingEnabled: true, locale: 'en' })
     const section = services(container)
 
-    expect(section.querySelector('h2')?.textContent).toBe('What I build')
-    expect(section.querySelectorAll('.offer-card')).toHaveLength(1)
-    expect(section.querySelector('.offer-card__title')?.textContent).toBe(en.services.offer.title)
+    expect(section.querySelector('h2')?.textContent).toBe(en.services.title)
+    expect(section.querySelectorAll('.capability-card')).toHaveLength(2)
     expect(tradeNames(section)).toEqual(EN_TRADES)
-    expect(section.querySelectorAll('.example-row')).toHaveLength(4)
-    // Three equal service cards are gone; the examples are rows, not cards.
-    expect(section.querySelectorAll('article')).toHaveLength(1)
+    expect(section.querySelectorAll('.example-row')).toHaveLength(3)
+    expect(section.querySelectorAll('article')).toHaveLength(2)
     expect(section.querySelectorAll('.service-card')).toHaveLength(0)
-    expect(section.querySelector('article.service-card img')).toBeNull()
   })
 
-  it('AC-019-09: the Spanish section carries the translated offer and examples', async () => {
+  it('AC-019-09: the Spanish section carries the translated capabilities and examples', async () => {
     localStorage.setItem('rexi-locale', 'es')
     const { container } = await renderLanding({ billingEnabled: true })
     const section = services(container)
 
-    expect(section.querySelector('h2')?.textContent).toBe('Lo que construyo')
-    expect(section.querySelector('.offer-card__title')?.textContent).toBe(es.services.offer.title)
+    expect(section.querySelector('h2')?.textContent).toBe(es.services.title)
+    expect(section.querySelectorAll('.capability-card')).toHaveLength(2)
     expect(tradeNames(section)).toEqual(ES_TRADES)
   })
 
-  it('AC-019-10: the offer and all four examples render at 375, 768 and 1440', async () => {
+  it('AC-019-10: both capabilities and all three examples render at 375, 768 and 1440', async () => {
     for (const width of [375, 768, 1440]) {
       cleanup()
       setViewportWidth(width)
       const { container } = await renderLanding({ billingEnabled: false, locale: 'en' })
       const section = services(container)
 
-      expect(section.querySelectorAll('.offer-card')).toHaveLength(1)
-      expect(section.querySelectorAll('.example-row')).toHaveLength(4)
+      expect(section.querySelectorAll('.capability-card')).toHaveLength(2)
+      expect(section.querySelectorAll('.example-row')).toHaveLength(3)
       expect(tradeNames(section)).toEqual(EN_TRADES)
 
       const horizontal = Array.from(section.querySelectorAll<HTMLElement>('[style]')).filter(
@@ -104,8 +96,6 @@ describe('AC-019 services', () => {
   it('AC-019-10: the carousel component and stylesheet are deleted', () => {
     const files = srcFiles()
     const rels = files.map((f) => f.rel)
-    // Assembled at runtime: this test has to name the banned string in order to
-    // assert its absence, and must not match itself in the scan.
     const bannedClass = ['services', CAROUSEL_CLASS].join('-')
     const component = ['Services', 'Carousel']
     expect(rels).not.toContain(`src/components/${component.join('')}.tsx`)

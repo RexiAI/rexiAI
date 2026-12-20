@@ -1,10 +1,10 @@
 export const es = {
   head: {
-    title: 'RexiAI: apps a medida para tu negocio, en Miami y en todo el mundo',
+    title: 'RexiAI | Ciberseguridad DLP (Microsoft 365) y Automatización Segura para Empresas',
     description:
-      'Apps a medida para plomeros, tiendas y clínicas en Miami: presupuestos, citas y pedidos en una herramienta que tu equipo abre desde el móvil. En persona en Miami o por videollamada desde cualquier parte del mundo.',
-    locale: 'es_US',
-    alternate: 'en_US',
+      'Auditorías de Prevención de Fuga de Datos (DLP) en Microsoft 365 y automatización de procesos internos para pymes B2B en España. Ingeniería con experiencia en Santander, BME y Verisure, junto a liderazgo técnico certificado CISSP.',
+    locale: 'es_ES',
+    alternate: 'en_GB',
   },
   a11y: {
     skipToContent: 'Saltar al contenido',
@@ -20,127 +20,184 @@ export const es = {
     en: 'EN',
   },
   hero: {
-    eyebrow: 'Apps a medida para tu negocio',
-    headline: 'Tú me lo cuentas. Yo lo construyo.',
+    eyebrow: 'Ciberseguridad DLP · Automatización segura · Pymes B2B (España)',
+    headline: 'Blindamos tus datos en Microsoft 365 y automatizamos tus procesos críticos.',
     subtext:
-      'Lo escucho de ti y lo construyo a tu medida: presupuestos para plomeros y contratistas, citas para clínicas y salones, pedidos para tiendas. En persona en Miami o por videollamada desde donde estés. Tienes la primera llamada gratis y el código es tuyo.',
-    ctaBooking: 'Reserva una llamada gratis',
-    ctaWhatsApp: 'Escríbeme por WhatsApp',
-    whatsappUrl: 'https://wa.me/34644409229',
+      'Frente a consultoras que solo entregan informes teóricos en PDF y agencias que automatizan sin control, ejecutamos auditorías DLP en Microsoft 365, remediaciones técnicas y automatizaciones a medida con rigor de ingeniería bancaria.',
+    ctaBooking: 'Solicitar diagnóstico inicial (30 min)',
+    ctaServices: 'Ver servicios y precios',
   },
   services: {
-    title: 'Lo que construyo',
-    offer: {
-      title: 'Una sola app en lugar del papel, el Excel y el WhatsApp',
-      description:
-        'Reviso contigo el proceso que hoy vive en hojas de cálculo, papeles y mensajes, y lo convierto en una herramienta sencilla que tu equipo abre desde el móvil. Una app hecha a tu medida que hace el trabajo sola.',
-    },
+    title: 'Dos capacidades, un mismo criterio de ingeniería',
+    subtitle:
+      'La seguridad sin ejecución es papel mojado. La automatización sin seguridad es una brecha abierta.',
+    whatItSolvesLabel: 'Qué resuelve',
+    deliverableLabel: 'Entregable concreto',
+    backingLabel: 'Respaldo técnico',
+    capabilities: [
+      {
+        id: 'dlp-m365',
+        title: 'Ciberseguridad & Prevención de Fuga de Datos (DLP / Microsoft 365)',
+        whatItSolves:
+          'Fugas silenciosas en SharePoint, OneDrive, Teams, Exchange y herramientas de IA: permisos heredados sin gobierno, enlaces públicos sin caducidad y datos confidenciales sin etiquetar.',
+        deliverable:
+          'Diagnóstico priorizado y hoja de ruta ejecutable en 10 días laborables, con implantación opcional en Microsoft Purview y controles anti-exfiltración en producción.',
+        backing:
+          'Práctica liderada junto a especialista certificado CISSP con experiencia en auditorías de entornos Microsoft (identidad y credenciales compartidas en privado bajo NDA en la llamada inicial).',
+      },
+      {
+        id: 'secure-automation',
+        title: 'Automatización Segura de Procesos e Integración ERP',
+        whatItSolves:
+          'Procesos administrativos críticos que dependen de hojas de cálculo frágiles, copias manuales entre ERP y correo, o scripts sin auditoría ni control de accesos.',
+        deliverable:
+          'Software y automatizaciones a medida desplegadas en tu propia infraestructura, con código limpio, trazabilidad completa y 100 % de propiedad del cliente.',
+        backing:
+          'Ingeniería de software con más de 10 años en sistemas críticos y regulados, sin dependencias ocultas ni cajas negras.',
+      },
+    ],
     beforeLabel: 'antes',
     afterLabel: 'después',
     examples: [
       {
-        id: 'plumber',
-        trade: 'Plomeros',
-        before: 'Presupuestos a mano en papel.',
-        after: 'Presupuesto enviado desde el móvil en un par de minutos.',
+        id: 'dlp-control',
+        trade: 'Control de datos (M365 / DLP)',
+        before:
+          'Carpetas de SharePoint y enlaces de OneDrive compartidos sin caducidad ni visibilidad sobre qué sale fuera.',
+        after:
+          'Etiquetas de sensibilidad, políticas DLP activas en Microsoft Purview y alertas claras sobre intentos de exfiltración.',
       },
       {
-        id: 'shop',
-        trade: 'Tiendas',
-        before: 'Stock apuntado en una hoja de Excel.',
-        after: 'Aviso automático cuando algo se va a acabar.',
+        id: 'technical-remediation',
+        trade: 'Remediación técnica',
+        before:
+          'Un informe PDF de 80 páginas guardado en un cajón porque el equipo interno no tiene tiempo ni criterio para aplicarlo.',
+        after:
+          'Permisos endurecidos, políticas aplicadas en producción y cambios documentados listos para tu equipo IT.',
       },
       {
-        id: 'salon',
-        trade: 'Salones y clínicas',
-        before: 'Citas por WhatsApp.',
-        after: 'Agenda con recordatorios automáticos.',
-      },
-      {
-        id: 'receptionist',
-        trade: 'Despachos y consultas',
-        before: 'Llamadas que se quedan sin contestar.',
-        after: 'Recepcionista de IA que contesta en español e inglés y agenda la cita.',
+        id: 'erp-operations',
+        trade: 'Operación y ERP',
+        before:
+          'Facturas, pedidos y partes volcados a mano entre correo, Excel y el ERP con errores recurrentes.',
+        after:
+          'Integración automatizada sobre tu infraestructura, con validación de datos, registros de auditoría y control total.',
       },
     ],
   },
   pricing: {
-    title: 'Precio claro',
-    setup: {
-      label: 'Puesta en marcha',
-      figure: 'desde 1.200 €',
-      note: 'Diseño, construcción y entrega de tu app.',
+    title: 'Alcance cerrado, sin sorpresas',
+    intro: 'Trabajamos por proyecto cerrado, nunca por bolsas de horas opacas.',
+    diagnostic: {
+      tag: 'Puerta de entrada',
+      label: 'Diagnóstico DLP & Seguridad Microsoft 365',
+      figure: '3.000\u00A0€ + IVA',
+      scope:
+        'Para pymes de 25-150 empleados. Entrega en 10 días laborables. Presupuesto a medida para empresas de más de 250 empleados.',
+      note: 'Auditoría de exposición en SharePoint, OneDrive, Teams, Exchange e IA, informe ejecutivo priorizado, hoja de ruta presupuestada de remediación y sesión de presentación con dirección e IT.',
     },
-    monthly: {
-      label: 'Hosting, mantenimiento y cambios',
-      figure: 'desde 600 €/mes',
-      note: 'La app sigue funcionando y yo la mantengo al día.',
+    implementation: {
+      tag: 'Proyecto',
+      label: 'Implantación DLP y/o Automatización a medida',
+      figure: 'A medida',
+      scope:
+        'Implantación DLP completa desde 7.500\u00A0€ + IVA. Incluye un crédito de 1.500\u00A0€ del diagnóstico al contratar la implantación DLP.',
+      note: 'Configuración en producción de Microsoft Purview, controles anti-exfiltración y/o automatizaciones seguras conectadas a tu ERP, todo desplegado en tus propias cuentas.',
     },
-    note: 'El precio final depende del proyecto y lo cerramos en la primera llamada, que es gratis. No pagas nada antes de verlo claro.',
+    callout: {
+      title: 'Revisión periódica opcional de postura DLP',
+      body: 'Revisiones automatizadas trimestrales o semestrales para detectar deriva de permisos y nuevas exposiciones, sin cuota mensual pesada ni costes innecesarios de un SOC 24/7.',
+    },
   },
   proof: {
-    title: 'Trabajo real, código real',
-    intro:
-      'Todavía no hay logos de clientes: prefiero enseñarte el código. Lo de abajo lo construí y lo mantengo yo, y cada enlace lleva al repositorio.',
-    linkLabel: 'Ver código',
-    items: [
+    title: 'Por qué confiar el acceso a tus sistemas',
+    pillars: [
       {
-        name: 'tax-advisor',
-        line: 'Asesoría fiscal con IA para autónomos en España.',
-        href: 'https://github.com/RexiAI/tax-advisor',
+        id: 'critical-systems',
+        title: 'Ingeniería de sistemas críticos (+10 años)',
+        body: 'Trayectoria en desarrollo e ingeniería de software en entornos regulados y de alta exigencia: Open Digital Services (Grupo Santander, equipo de ciberseguridad), Grupo BME (Bolsas y Mercados Españoles) y Verisure España.',
+      },
+      {
+        id: 'cissp-leadership',
+        title: 'Liderazgo técnico certificado CISSP',
+        body: 'Práctica liderada junto a especialista certificado CISSP con experiencia en auditorías de entornos Microsoft. La identidad completa y las credenciales se comparten en privado bajo NDA en la llamada inicial.',
+      },
+      {
+        id: 'legal-ownership',
+        title: 'Transparencia legal y propiedad total',
+        body: 'Firma de acuerdo de confidencialidad (NDA) y contrato de encargado de tratamiento (RGPD art. 28) desde el minuto uno. El código, las políticas y los datos permanecen siempre en las cuentas del cliente.',
       },
     ],
   },
   about: {
-    title: 'Quién lo construye',
+    title: 'Quién lidera la ingeniería',
     name: 'Daniel Bueno',
-    role: 'Fundador, RexiAI',
-    location:
-      'Vivo en Salamanca (España); mis clientes están en Miami y trabajo con ellos en remoto.',
+    role: 'Fundador e Ingeniero de Software · RexiAI',
+    location: 'España (trabajo en remoto y sesiones presenciales bajo proyecto)',
     email: 'info@rexi-ai.com',
     githubLabel: 'github.com/RexiAI',
     githubUrl: 'https://github.com/RexiAI',
-    bio: 'Soy fundador de Rexi AI, donde diseñé y construí un CRM completo de principio a fin. Pasé más de 10 años construyendo software en Verisure España, Open Digital Services (Santander) y Grupo BME; soy Ingeniero de Telecomunicaciones por la Universidad de Valladolid y hablo español nativo e inglés fluido. Vivo en Salamanca y trabajo en remoto con clientes de Miami; fuera del trabajo, soy un aficionado al pádel.',
+    bio: 'Ingeniero de Telecomunicaciones por la Universidad de Valladolid, con más de 10 años construyendo software en entornos críticos y regulados: equipo de ciberseguridad de Open Digital Services (Banco Santander), Grupo BME y Verisure España. En RexiAI lidero la arquitectura de automatización segura y remediación técnica, colaborando en auditoría y DLP con liderazgo técnico certificado CISSP.',
   },
   faq: {
     title: 'Preguntas frecuentes',
     items: [
       {
-        id: 'maintenance-cost',
-        question: '¿Cuánto cuesta el mantenimiento?',
+        id: 'credentials-nda',
+        question: '¿Quién accede a nuestros sistemas y qué garantías legales y técnicas ofrecéis?',
         answer:
-          'El mantenimiento va dentro de la cuota mensual desde 600 €/mes: hosting, copias de seguridad y los cambios pequeños que vayas necesitando. Si un mes no necesitas cambios, la cuota sigue cubriendo que todo funcione. Te lo dejo por escrito antes de empezar.',
+          'Firmamos acuerdo de confidencialidad (NDA) y contrato de encargado de tratamiento conforme al RGPD art. 28 antes de tocar ningún entorno. La ejecución técnica combina ingeniería con experiencia en banca y ciberseguridad junto a un especialista certificado CISSP que respalda el entregable de auditoría, con credenciales completas compartidas bajo NDA en la llamada inicial.',
       },
       {
-        id: 'what-if-it-breaks',
-        question: '¿Y si algo se rompe?',
+        id: 'existing-it-provider',
+        question: 'Ya tenemos proveedor IT para Microsoft 365. ¿Qué aportáis de distinto?',
         answer:
-          'Me escribes y lo arreglo. Si algo deja de funcionar, respondo yo, no un servicio de soporte anónimo.',
+          'Un proveedor IT gestionado cubre soporte diario, licencias e incidencias operativas. Nosotros aportamos una revisión independiente especializada en prevención de fuga de datos (DLP), gobierno de permisos críticos y automatización avanzada, colaborando con tu proveedor actual sin sustituirlo.',
       },
       {
-        id: 'data-ownership',
-        question: '¿De quién son los datos?',
+        id: 'tenant-data-ownership',
+        question: '¿Dónde viven los datos, las políticas y el código que entregáis?',
         answer:
-          'Tuyos. La app se conecta a tus propias cuentas y los datos se quedan ahí; yo solo tengo acceso mientras trabajo en ella y ese acceso se puede retirar cuando quieras.',
+          'Todo permanece en tu propio tenant de Microsoft 365 y en tu infraestructura corporativa. No retenemos copias de tus documentos ni de tus bases de datos, y cualquier acceso temporal se concede con privilegio mínimo y es revocable al instante por tu equipo.',
       },
       {
-        id: 'mobile',
-        question: '¿Funciona en el móvil?',
+        id: 'why-combine-dlp-automation',
+        question: '¿Por qué combinar ciberseguridad DLP con automatización de procesos?',
         answer:
-          'Sí. La construyo pensando primero en el móvil, porque es donde tu equipo la va a usar de verdad, y también se abre bien en el ordenador.',
+          'Porque las automatizaciones y herramientas de IA sin gobierno abren nuevas vías de exfiltración, mientras que las auditorías que no se traducen en código ni configuración dejan las brechas abiertas. Abordar ambos frentes con un mismo equipo garantiza automatizaciones seguras desde el diseño.',
+      },
+      {
+        id: 'no-soc-no-erp-replacement',
+        question: '¿Necesitamos contratar un SOC 24/7 o cambiar nuestro ERP actual?',
+        answer:
+          'No. Trabajamos sobre el Microsoft 365 y el ERP que ya utilizas hoy, sin migraciones traumáticas ni licencias sobredimensionadas. Si deseas seguimiento posterior, ofrecemos revisiones periódicas acotadas sin imponer un SOC 24/7 ni cuotas mensuales pesadas.',
       },
     ],
   },
   booking: {
-    title: 'Reserva tu sesión',
+    title: 'Reserva una sesión de diagnóstico inicial (30 min)',
     narrativeFree:
-      'La primera hora es gratis. Describes el proceso que te está comiendo la semana; te vas con un plan de una página y un precio fijo para la construcción. Sin cargo, sin compromiso, sin presentación.',
+      'Sin presentación comercial genérica. En 30 minutos revisamos tu entorno Microsoft 365, tus riesgos de fuga de datos (DLP) o el proceso interno a automatizar, y validamos si encaja en un proyecto de alcance cerrado.',
     narrativePaid:
-      'Primera llamada gratis. Después acordamos el proyecto: puesta en marcha desde 1.200 € y mantenimiento desde 600 €/mes.',
-    stepsFree: ['Elige un hueco', 'Cuéntame qué está roto', 'Recibe el plan y el precio'],
-    stepsPaid: ['Elige un hueco', 'Elige tu bloque', 'Paga de forma segura con Stripe'],
-    priceLine: 'Tú eliges cuánto dura la sesión.',
-    freeNote: 'Sesión gratuita: no se cobra nada ahora.',
+      'Sesión técnica de 30 minutos sin presentación comercial genérica: revisamos tu entorno Microsoft 365, tus riesgos DLP o el proceso interno a automatizar y definimos una propuesta cerrada en 48 horas.',
+    stepsFree: [
+      'Elige hueco',
+      'Revisamos tu entorno y prioridad',
+      'Recibes propuesta cerrada en 48 h',
+    ],
+    stepsPaid: [
+      'Elige hueco',
+      'Revisamos tu entorno y prioridad',
+      'Recibes propuesta cerrada en 48 h',
+    ],
+    qualificationTitle: 'Para aprovechar al máximo los 30 minutos, ten a mano:',
+    qualificationItems: [
+      'Nombre de tu empresa y sector',
+      'Número aproximado de empleados',
+      'Si operáis actualmente sobre Microsoft 365',
+    ],
+    priceLine: 'Sesión técnica de diagnóstico (30 min).',
+    freeNote: 'Sesión inicial sin coste ni compromiso.',
     pending: 'Cargando la reserva…',
     form: {
       dateLabel: 'Fecha',
@@ -150,14 +207,14 @@ export const es = {
       slotEmpty: 'Sin huecos ese día. Prueba otra fecha.',
       slotLoading: 'Cargando huecos...',
       durationLabel: 'Duración',
-      emailLabel: 'Tu email',
+      emailLabel: 'Tu email corporativo',
       emailHelper: 'Usaremos este email para la confirmación',
       emailInvalid: 'Introduce un email válido',
       nameLabel: 'Tu nombre',
       nameHelper: 'Así sabremos con quién es la sesión',
       nameTooLong: 'El nombre es demasiado largo',
       submit: 'Reservar y pagar',
-      submitFree: 'Reserva la hora gratis',
+      submitFree: 'Solicitar diagnóstico inicial (30 min)',
       pending: 'Cargando…',
       submitting: 'Redirigiendo a Stripe...',
       submittingDirect: 'Enviando tu reserva...',
@@ -172,9 +229,9 @@ export const es = {
     },
   },
   contact: {
-    title: 'Cuéntame qué está roto.',
-    body: 'Un email, tres líneas: el proceso, cada cuánto duele y qué te cuesta.',
-    cta: 'Escríbeme',
+    title: '¿Prefieres escribirnos por correo corporativo?',
+    body: 'Indícanos brevemente tu empresa, tamaño aproximado del equipo y si el foco es diagnóstico DLP en Microsoft 365 o automatización interna. Respondemos en menos de 24 horas laborables.',
+    cta: 'Enviar consulta por correo',
     email: 'info@rexi-ai.com',
   },
   result: {

@@ -43,10 +43,12 @@ describe('booking config loading', () => {
     resolveConfig(jsonResponse({ billingEnabled: false }))
     await waitFor(() =>
       expect(document.querySelector('.booking-pricing')?.textContent).toBe(
-        'Sesión gratuita: no se cobra nada ahora.'
+        'Sesión inicial sin coste ni compromiso.'
       )
     )
     expect(document.querySelector('.duration-group')).toBeNull()
-    expect(document.querySelector('.booking-submit')?.textContent).toBe('Reserva la hora gratis')
+    expect(document.querySelector('.booking-submit')?.textContent).toBe(
+      'Solicitar diagnóstico inicial (30 min)'
+    )
   })
 })

@@ -55,7 +55,7 @@ describe('AC-001', () => {
     const allEsStrings = [
       es.hero.headline,
       es.hero.subtext,
-      es.services.offer.title,
+      ...es.services.capabilities.map((capability) => capability.title),
       ...es.services.examples.map((example) => example.trade),
     ]
     render(<App />)

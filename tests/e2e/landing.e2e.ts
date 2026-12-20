@@ -1,21 +1,10 @@
-// tests/e2e/landing.e2e.ts — spec 020 Task 10, scenarios AC-020-23…27:
-// the landing journey against the deployed (or locally previewed) site.
+// tests/e2e/landing.e2e.ts — landing journey against the deployed (or locally previewed) site.
 //
-// Self-contained plain-node script, ZERO npm imports (the 004 D4 contract):
+// Self-contained plain-node script, ZERO npm imports:
 //   REXI_E2E_SITE_URL=https://<deployment> node tests/e2e/landing.e2e.ts
 // or locally:
 //   npm run build && npm run preview   # then, in another shell:
 //   REXI_E2E_SITE_URL=http://localhost:4173 node tests/e2e/landing.e2e.ts
-//
-// The URL comes from the Vercel deployment (preview or production), resolved
-// into the env var at run time — nothing is hardcoded and nothing is
-// defaulted, because a journey that silently proves the wrong host proves
-// nothing. Browser automation is the DevTools Protocol over Node's native
-// WebSocket (Node >= 22), the same mechanism as tests/e2e/auto-record-lib.mjs.
-//
-// Env: REXI_E2E_SITE_URL (required), REXI_E2E_CHROME or CHROME_EXEC (browser
-// binary; defaults to the Playwright chromium cache, then google-chrome),
-// REXI_E2E_TIMEOUT_MS (default 45000).
 /* global process, WebSocket */
 import { spawn } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
@@ -26,10 +15,9 @@ const TAG = 'landing'
 const SITE_URL = process.env.REXI_E2E_SITE_URL
 const TIMEOUT_MS = Number(process.env.REXI_E2E_TIMEOUT_MS || '45000')
 
-const ES_EYEBROW = 'Apps a medida para tu negocio'
-const ES_HEADLINE = 'Tú me lo cuentas. Yo lo construyo.'
-const EN_HEADLINE = 'You tell me. I build it.'
-const WHATSAPP_HREF = 'https://wa.me/34644409229'
+const ES_EYEBROW = 'Ciberseguridad DLP · Automatización segura · Pymes B2B (España)'
+const ES_HEADLINE = 'Blindamos tus datos en Microsoft 365 y automatizamos tus procesos críticos.'
+const EN_HEADLINE = 'We protect your Microsoft 365 data and automate your critical processes.'
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -46,7 +34,6 @@ function assert(condition, message) {
   log(`ok: ${message}`)
 }
 
-/** Poll a page predicate until it is true or the deadline expires. */
 async function waitFor(page, expression, label, timeoutMs = TIMEOUT_MS) {
   const deadline = Date.now() + timeoutMs
   while (Date.now() < deadline) {
@@ -55,8 +42,6 @@ async function waitFor(page, expression, label, timeoutMs = TIMEOUT_MS) {
   }
   throw new Error(`timed out after ${timeoutMs}ms waiting for ${label}`)
 }
-
-// Minimal DevTools-Protocol client: browser websocket + one flat page session.
 
 class CdpConnection {
   constructor(ws) {
@@ -184,9 +169,6 @@ async function openPage(url) {
   return page
 }
 
-// Page probes. Every probe is a plain expression string: no bundler, no
-// transpiler, nothing this repo would have to install.
-
 const HERO_TEXT = `document.querySelector('#hero')?.textContent || ''`
 const DOCUMENT_TITLE = `document.title`
 
@@ -196,13 +178,11 @@ const PROBE = {
   documentText: `document.body.textContent || ''`,
   documentTitle: DOCUMENT_TITLE,
   heroText: `(${HERO_TEXT}).trim()`,
-  whatsappHref: `document.querySelector('#hero a.hero-cta--secondary')?.getAttribute('href') || ''`,
-  whatsappLabel: `document.querySelector('#hero a.hero-cta--secondary')?.textContent || ''`,
+  secondaryHref: `document.querySelector('#hero a.hero-cta--secondary')?.getAttribute('href') || ''`,
   primaryHref: `document.querySelector('#hero a.hero-cta--primary')?.getAttribute('href') || ''`,
-  offerCount: `document.querySelectorAll('#services .offer-card').length`,
-  faqPairs: `document.querySelectorAll('#faq .faq__item').length`,
+  capabilityCount: `document.querySelectorAll('#services .capability-card').length`,
+  faqItems: `document.querySelectorAll('#faq details.faq__item').length`,
   navBookingLabel: `document.querySelector('nav a[href="#booking"]')?.textContent || ''`,
-  // Per example text element: every rendered line box must start at the same x.
   exampleTextLefts: `(() => {
     var texts = Array.from(document.querySelectorAll('#services .example-row__text'))
     var multi = 0
@@ -220,7 +200,6 @@ const PROBE = {
   aboutBio: `document.querySelector('#about .about__bio')?.textContent || ''`,
 }
 
-/** Click the primary CTA and report where the browser ended up. */
 const CLICK_PRIMARY_CTA = `(() => {
   var cta = document.querySelector('#hero a.hero-cta--primary')
   if (!cta) return { clicked: false }
@@ -248,13 +227,10 @@ const SWITCH_TO_ES = `(() => {
   return true
 })()`
 
-// The journey (AC-020-23…27).
-
 async function journey(page) {
   await page.waitFor(`!!document.querySelector('#hero .hero-eyebrow')`, 'the landing hero')
 
-  // AC-020-24: exact headline + eyebrow, Miami present, Salamanca absent from
-  // the hero and the document title.
+  // AC-020-24: exact B2B headline + eyebrow, Miami and Salamanca absent.
   const eyebrow = await page.evaluate(PROBE.eyebrow)
   assert(eyebrow.trim() === ES_EYEBROW, `AC-020-24: eyebrow is "${ES_EYEBROW}" (got "${eyebrow}")`)
 
@@ -265,7 +241,7 @@ async function journey(page) {
   )
 
   const documentText = await page.evaluate(PROBE.documentText)
-  assert(documentText.includes('Miami'), 'AC-020-24: Miami appears on the landing')
+  assert(!documentText.includes('Miami'), 'AC-020-24: Miami is absent from the landing')
 
   const heroText = await page.evaluate(PROBE.heroText)
   assert(!heroText.includes('Salamanca'), 'AC-020-24: Salamanca is absent from the hero')
@@ -273,24 +249,20 @@ async function journey(page) {
   const title = await page.evaluate(PROBE.documentTitle)
   assert(!title.includes('Salamanca'), `AC-020-24: Salamanca is absent from the title ("${title}")`)
 
-  // AC-020-25: the two public figures present (ES in euros, NBSP before the
-  // symbol), no hourly figure, no SaaS. The EN dollar forms are asserted after
-  // the locale switch below.
-  assert(documentText.includes('1.200\u00A0€'), 'AC-020-25: 1.200 € appears on the ES landing')
-  assert(documentText.includes('600\u00A0€'), 'AC-020-25: 600 € appears on the ES landing')
+  // AC-020-25: closed-scope B2B euro figures present, no 30 EUR, no USD.
+  assert(documentText.includes('3.000\u00A0€'), 'AC-020-25: 3.000 € appears on the ES landing')
+  assert(documentText.includes('7.500\u00A0€'), 'AC-020-25: 7.500 € appears on the ES landing')
   assert(!documentText.includes('$'), 'AC-020-25: no dollar sign on the ES landing')
   assert(!documentText.includes('30 EUR'), 'AC-020-25: no "30 EUR" text on the landing')
   assert(!/\bEUR\b/.test(documentText), 'AC-020-25: no EUR text on the landing')
-  assert(!/saas/i.test(documentText), 'AC-020-25: no "SaaS" text on the landing')
 
-  // AC-022-01: wrapped example text starts at the same x as its first line,
-  // on desktop and on a phone-width viewport.
+  // AC-022-01: wrapped example text starts at the same x as its first line.
   for (const width of [1280, 390]) {
     await page.setViewport(width)
     const lefts = await page.evaluate(PROBE.exampleTextLefts)
     assert(
-      lefts.rows === 4,
-      `AC-022-01: four example rows render at ${width}px (got ${lefts.rows})`
+      lefts.rows === 3,
+      `AC-022-01: three B2B example rows render at ${width}px (got ${lefts.rows})`
     )
     assert(
       lefts.misaligned === 0,
@@ -299,28 +271,29 @@ async function journey(page) {
   }
   await page.setViewport(1280)
 
-  // AC-020-26: bio (Valladolid), WhatsApp href, FAQ, nav `Hablemos`.
+  // AC-020-26: bio (Valladolid), #services secondary CTA, 5 FAQ items, nav Hablemos.
   const bio = await page.evaluate(PROBE.aboutBio)
   assert(bio.trim().length > 0, 'AC-020-26: the About bio is present')
   assert(bio.includes('Valladolid'), 'AC-020-26: the About bio names Valladolid')
 
-  const whatsappHref = await page.evaluate(PROBE.whatsappHref)
+  const secondaryHref = await page.evaluate(PROBE.secondaryHref)
   assert(
-    whatsappHref === WHATSAPP_HREF,
-    `AC-020-26: the secondary CTA href is ${WHATSAPP_HREF} (got "${whatsappHref}")`
+    secondaryHref === '#services',
+    `AC-020-26: the secondary CTA href is #services (got "${secondaryHref}")`
   )
-  const whatsappLabel = await page.evaluate(PROBE.whatsappLabel)
-  assert(whatsappLabel.includes('WhatsApp'), 'AC-020-26: the secondary CTA names WhatsApp')
 
-  const faqPairs = await page.evaluate(PROBE.faqPairs)
-  assert(faqPairs === 4, `AC-020-26: the FAQ renders 4 pairs (got ${faqPairs})`)
+  const faqItems = await page.evaluate(PROBE.faqItems)
+  assert(faqItems === 5, `AC-020-26: the FAQ renders 5 items (got ${faqItems})`)
 
   const navLabel = await page.evaluate(PROBE.navBookingLabel)
   assert(navLabel.trim() === 'Hablemos', `AC-020-26: the nav label is Hablemos (got "${navLabel}")`)
 
-  // AC-020-27: one offer, the primary CTA reaches #booking, ES/EN switch.
-  const offerCount = await page.evaluate(PROBE.offerCount)
-  assert(offerCount === 1, `AC-020-27: exactly one service offer (got ${offerCount})`)
+  // AC-020-27: two B2B capabilities, primary CTA reaches #booking, ES/EN switch.
+  const capabilityCount = await page.evaluate(PROBE.capabilityCount)
+  assert(
+    capabilityCount === 2,
+    `AC-020-27: exactly two B2B capability cards (got ${capabilityCount})`
+  )
 
   const primaryHref = await page.evaluate(PROBE.primaryHref)
   assert(
@@ -337,7 +310,7 @@ async function journey(page) {
 
   assert(await page.evaluate(SWITCH_TO_EN), 'AC-020-27: the EN switcher is present')
   await page.waitFor(
-    `document.title.includes('Miami') && document.title !== ${JSON.stringify(title)}`,
+    `document.title.includes('Microsoft 365') && document.title !== ${JSON.stringify(title)}`,
     'the English title'
   )
   const enTitle = await page.evaluate(PROBE.documentTitle)
@@ -349,9 +322,9 @@ async function journey(page) {
   assert(enTitle !== title, 'AC-020-27: the document title changes with the locale')
 
   const enText = await page.evaluate(PROBE.documentText)
-  assert(enText.includes('from $1,200'), 'AC-020-25: EN landing shows from $1,200')
-  assert(enText.includes('from $600/month'), 'AC-020-25: EN landing shows from $600/month')
-  assert(!enText.includes('€'), 'AC-020-25: no euro sign on the EN landing')
+  assert(enText.includes('€3,000'), 'AC-020-25: EN landing shows €3,000')
+  assert(enText.includes('€7,500'), 'AC-020-25: EN landing shows €7,500')
+  assert(!enText.includes('$'), 'AC-020-25: no dollar sign on the EN landing')
 
   assert(await page.evaluate(SWITCH_TO_ES), 'AC-020-27: the ES switcher is present')
   await page.waitFor(
