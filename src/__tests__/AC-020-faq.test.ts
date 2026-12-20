@@ -1,5 +1,5 @@
-// AC-020 Task 7 — FAQ: four honest, generic questions
-// (20-acceptance/AC-020-07-faq.md).
+// AC-020 Task 7 — FAQ (20-acceptance/AC-020-07-faq.md).
+// Migrated to Spec 024 5 B2B objections with native <details>/<summary> while preserving AC-020-19.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { en, es } from '../i18n/dictionary'
@@ -7,8 +7,8 @@ import { en, es } from '../i18n/dictionary'
 import { ALLOWED_AMOUNTS, amounts, fold, renderLanding, section } from './landing-harness'
 
 function pairs(container: ParentNode): { question: string; answer: string }[] {
-  return Array.from(container.querySelectorAll('.faq__item')).map((item) => ({
-    question: item.querySelector('.faq__question')?.textContent ?? '',
+  return Array.from(container.querySelectorAll('details.faq__item')).map((item) => ({
+    question: item.querySelector('summary.faq__summary')?.textContent ?? '',
     answer: item.querySelector('.faq__answer')?.textContent ?? '',
   }))
 }
@@ -22,31 +22,30 @@ describe('AC-020 FAQ', () => {
     vi.unstubAllGlobals()
   })
 
-  it('AC-020-19: exactly four honest Q/A pairs in both locales', async () => {
+  it('AC-020-19: exactly five B2B Q/A pairs in both locales', async () => {
     const enPage = await renderLanding({ locale: 'en' })
     const enPairs = pairs(section(enPage.container, 'faq'))
-    expect(enPairs).toHaveLength(4)
+    expect(enPairs).toHaveLength(5)
     const enText = fold(enPairs.map((p) => `${p.question} ${p.answer}`).join(' '))
-    // maintenance cost · what if it breaks · who owns the data · mobile
-    expect(enText).toMatch(/maintenance/)
-    expect(enText).toMatch(/cost|price|fee/)
-    expect(enText).toMatch(/break|stop working/)
-    expect(enText).toMatch(/own.*data|data.*own/)
-    expect(enText).toMatch(/mobile|phone/)
+    expect(enText).toContain('cissp')
+    expect(enText).toContain('microsoft 365')
+    expect(enText).toContain('tenant')
+    expect(enText).toContain('dlp')
+    expect(enText).toContain('soc')
 
     localStorage.setItem('rexi-locale', 'es')
     const esPage = await renderLanding()
     const esPairs = pairs(section(esPage.container, 'faq'))
-    expect(esPairs).toHaveLength(4)
+    expect(esPairs).toHaveLength(5)
     const esText = fold(esPairs.map((p) => `${p.question} ${p.answer}`).join(' '))
-    expect(esText).toMatch(/mantenimiento/)
-    expect(esText).toMatch(/cuesta|costo|precio|cuota/)
-    expect(esText).toMatch(/rompe|deja de funcionar/)
-    expect(esText).toMatch(/datos/)
-    expect(esText).toMatch(/movil/)
+    expect(esText).toContain('cissp')
+    expect(esText).toContain('microsoft 365')
+    expect(esText).toContain('tenant')
+    expect(esText).toContain('dlp')
+    expect(esText).toContain('soc')
 
     for (const locale of [en, es]) {
-      expect(locale.faq.items).toHaveLength(4)
+      expect(locale.faq.items).toHaveLength(5)
     }
   })
 
@@ -57,16 +56,13 @@ describe('AC-020 FAQ', () => {
       const faq = section(container, 'faq')
       const text = faq.textContent ?? ''
 
-      // No uptime percentage: not `%` at all, not `99.9`.
       expect(text).not.toContain('%')
       expect(text).not.toContain('99.9')
       for (const amount of amounts(text)) {
         expect(ALLOWED_AMOUNTS[locale].has(amount), `${amount} is not a public figure`).toBe(true)
       }
-      // No invented metric: no multiplier or count-out claims.
       expect(fold(text)).not.toMatch(/\b\d+x\b/)
-      // No accordion: every answer is rendered, not behind disclosure.
-      expect(faq.querySelector('details')).toBeNull()
+      expect(faq.querySelectorAll('details.faq__item')).toHaveLength(5)
       expect(faq.querySelector('button')).toBeNull()
       for (const pair of pairs(faq)) expect(pair.answer.trim().length).toBeGreaterThan(0)
     }

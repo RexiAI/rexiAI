@@ -1,10 +1,25 @@
+import {
+  COMPANY_SIZES,
+  ENVIRONMENT_OPTIONS,
+  NOTES_MAX_LENGTH,
+  PRIMARY_NEEDS,
+} from '../../domain/qualification'
 import type { Dictionary } from '../../i18n/dictionary'
 
 import { BookingConfirmation } from './BookingConfirmation'
 import { DateField } from './fields/DateField'
 import { DurationField } from './fields/DurationField'
+import { SelectField, type SelectOption } from './fields/SelectField'
 import { SlotField } from './fields/SlotField'
+import { TextareaField } from './fields/TextareaField'
 import { TextField } from './fields/TextField'
+
+function toOptions<T extends string>(
+  values: readonly T[],
+  labels: Record<T, string>
+): SelectOption[] {
+  return values.map((value) => ({ value, label: labels[value] }))
+}
 import type { BookingFields } from './hooks/useBookingFields'
 
 /**
@@ -109,8 +124,59 @@ export function BookingLayout({
           value={fields.name}
           onChange={fields.setName}
           error={fields.errors['name']}
-          input={{ type: 'text', autoComplete: 'name', last: true }}
+          input={{ type: 'text', autoComplete: 'name' }}
           copy={{ label: dict.booking.form.nameLabel, helper: dict.booking.form.nameHelper }}
+        />
+        <TextField
+          fieldId="company"
+          value={fields.company}
+          onChange={fields.setCompany}
+          error={fields.errors['company']}
+          input={{
+            type: 'text',
+            autoComplete: 'organization',
+            placeholder: dict.booking.form.companyPlaceholder,
+          }}
+          copy={{
+            label: dict.booking.form.companyLabel,
+            helper: dict.booking.form.companyHelper,
+          }}
+        />
+        <SelectField
+          fieldId="companySize"
+          value={fields.companySize}
+          onChange={fields.setCompanySize}
+          error={fields.errors['companySize']}
+          label={dict.booking.form.companySizeLabel}
+          placeholder={dict.booking.form.companySizePlaceholder}
+          options={toOptions(COMPANY_SIZES, dict.booking.form.companySizeOptions)}
+        />
+        <SelectField
+          fieldId="environment"
+          value={fields.environment}
+          onChange={fields.setEnvironment}
+          error={fields.errors['environment']}
+          label={dict.booking.form.environmentLabel}
+          placeholder={dict.booking.form.environmentPlaceholder}
+          options={toOptions(ENVIRONMENT_OPTIONS, dict.booking.form.environmentOptions)}
+        />
+        <SelectField
+          fieldId="primaryNeed"
+          value={fields.primaryNeed}
+          onChange={fields.setPrimaryNeed}
+          error={fields.errors['primaryNeed']}
+          label={dict.booking.form.primaryNeedLabel}
+          placeholder={dict.booking.form.primaryNeedPlaceholder}
+          options={toOptions(PRIMARY_NEEDS, dict.booking.form.primaryNeedOptions)}
+        />
+        <TextareaField
+          fieldId="notes"
+          value={fields.notes}
+          onChange={fields.setNotes}
+          error={fields.errors['notes']}
+          label={dict.booking.form.notesLabel}
+          placeholder={dict.booking.form.notesPlaceholder}
+          maxLength={NOTES_MAX_LENGTH}
         />
         <button
           type="submit"

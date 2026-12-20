@@ -10,6 +10,7 @@ import {
 import { clientNameRows, renderHtml, renderText, type BodyLine } from './emailHtml.js'
 import type { Locale } from './locale.js'
 import { localeFreeJoinUrl } from './meetingUrl.js'
+import type { BookingQualification } from './qualification.js'
 import {
   buildLimitBlockedOperatorBody,
   buildRescheduleClientBody,
@@ -61,6 +62,7 @@ export interface OperatorEmailInput {
    * the operator's mailbox, because nothing else surfaces it.
    */
   slotConflictWith?: string | null
+  qualification?: BookingQualification
 }
 
 function amountLine(input: OperatorEmailInput): BodyLine {

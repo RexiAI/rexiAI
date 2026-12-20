@@ -1,32 +1,38 @@
 import { useI18n } from '../i18n/I18nContext'
 
-/**
- * `Clear pricing` (spec 020 Task 5): two anchored figures and one plain
- * sentence. No table, no toggle, no third number — the owner asks "how much"
- * and the answer is a setup figure and a monthly figure, each labelled with
- * what it buys.
- *
- * Each figure is one text node so `$1,200` is never split across elements and
- * reads as a number to assistive tech; the recurrence lives in the figure.
- */
 export function Pricing() {
   const { dict } = useI18n()
+  const { diagnostic, implementation, callout } = dict.pricing
   return (
     <section id="pricing" className="pricing">
       <h2 className="section-title">{dict.pricing.title}</h2>
+      <p className="pricing__intro">{dict.pricing.intro}</p>
       <div className="pricing-block">
-        <div className="pricing-cell">
-          <p className="pricing__label">{dict.pricing.setup.label}</p>
-          <p className="pricing__figure">{dict.pricing.setup.figure}</p>
-          <p className="pricing__note">{dict.pricing.setup.note}</p>
+        <div className="pricing-cell pricing-cell--featured">
+          <span className="pricing__badge">{diagnostic.tag}</span>
+          <h3 className="pricing__label">{diagnostic.label}</h3>
+          <p className="pricing__figure">{diagnostic.figure}</p>
+          <p className="pricing__scope">{diagnostic.scope}</p>
+          <p className="pricing__note">{diagnostic.note}</p>
+          <a href="#booking" className="pricing__cta pricing__cta--primary">
+            {diagnostic.cta}
+          </a>
         </div>
         <div className="pricing-cell">
-          <p className="pricing__label">{dict.pricing.monthly.label}</p>
-          <p className="pricing__figure">{dict.pricing.monthly.figure}</p>
-          <p className="pricing__note">{dict.pricing.monthly.note}</p>
+          <span className="pricing__badge">{implementation.tag}</span>
+          <h3 className="pricing__label">{implementation.label}</h3>
+          <p className="pricing__figure">{implementation.figure}</p>
+          <p className="pricing__scope">{implementation.scope}</p>
+          <p className="pricing__note">{implementation.note}</p>
+          <a href="#booking" className="pricing__cta pricing__cta--secondary">
+            {implementation.cta}
+          </a>
         </div>
       </div>
-      <p className="pricing__fineprint">{dict.pricing.note}</p>
+      <aside className="pricing__callout">
+        <h3 className="pricing__callout-title">{callout.title}</h3>
+        <p className="pricing__callout-body">{callout.body}</p>
+      </aside>
     </section>
   )
 }

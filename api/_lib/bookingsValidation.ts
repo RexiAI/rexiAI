@@ -5,6 +5,18 @@ import {
 } from '../../src/domain/availability.js'
 import { normalizeLocale, type Locale } from '../../src/domain/locale.js'
 import { priceCents } from '../../src/domain/pricing.js'
+import {
+  COMPANY_MAX_LENGTH,
+  COMPANY_MIN_LENGTH,
+  COMPANY_SIZES,
+  ENVIRONMENT_OPTIONS,
+  NOTES_MAX_LENGTH,
+  PRIMARY_NEEDS,
+  type BookingQualification,
+  type CompanySize,
+  type PrimaryNeed,
+  type WorkEnvironment,
+} from '../../src/domain/qualification.js'
 import { isValidEmail, NAME_MAX_LENGTH } from '../../src/domain/validation.js'
 import { getWindowsForDate, isCovered } from '../bookings/calendar.js'
 import { loadConfigOrError } from '../bookings/config.js'
@@ -127,6 +139,29 @@ function loadAndValidateSlot(
   return validateSlotCoverage(config, date, startTime, hours, res)
 }
 
+function pickEnum<T extends string>(raw: unknown, allowed: readonly T[]): T | undefined {
+  if (typeof raw !== 'string') return undefined
+  return (allowed as readonly string[]).includes(raw) ? (raw as T) : undefined
+}
+
+function trimmedField(raw: unknown, max: number): string {
+  return typeof raw === 'string' ? raw.trim().slice(0, max) : ''
+}
+
+function extractQualification(b: Record<string, unknown>): BookingQualification | undefined {
+  const company = trimmedField(b.company, COMPANY_MAX_LENGTH)
+  const companySize = pickEnum<CompanySize>(b.companySize, COMPANY_SIZES)
+  const environment = pickEnum<WorkEnvironment>(b.environment, ENVIRONMENT_OPTIONS)
+  const primaryNeed = pickEnum<PrimaryNeed>(b.primaryNeed, PRIMARY_NEEDS)
+  if (company.length < COMPANY_MIN_LENGTH || !companySize || !environment || !primaryNeed) {
+    return undefined
+  }
+  const notes = trimmedField(b.notes, NOTES_MAX_LENGTH)
+  return notes
+    ? { company, companySize, environment, primaryNeed, notes }
+    : { company, companySize, environment, primaryNeed }
+}
+
 function extractBookingFields(body: unknown): {
   email: string
   name: string
@@ -134,6 +169,7 @@ function extractBookingFields(body: unknown): {
   startTime: string
   hoursRaw: unknown
   localeRaw: unknown
+  qualification?: BookingQualification
 } {
   const b = (body ?? {}) as Record<string, unknown>
   const email = typeof b.email === 'string' ? b.email.trim() : ''
@@ -142,7 +178,8 @@ function extractBookingFields(body: unknown): {
   const name = typeof b.name === 'string' ? b.name.trim() : ''
   const date = typeof b.date === 'string' ? b.date : ''
   const startTime = typeof b.startTime === 'string' ? b.startTime : ''
-  return { email, name, date, startTime, hoursRaw: b.hours, localeRaw: b.locale }
+  const qualification = extractQualification(b)
+  return { email, name, date, startTime, hoursRaw: b.hours, localeRaw: b.locale, qualification }
 }
 
 /**
@@ -174,16 +211,23 @@ function validateInput(
   startTime: string
   hours: number
   locale?: Locale
+  qualification?: BookingQualification
 } | null {
   const raw = extractBookingFields(body)
   if (!fieldsValid(raw, res)) return null
   const hours = validateHours(raw.hoursRaw, res)
   if (hours === null) return null
-  const { email, name, date, startTime } = raw
+  const { email, name, date, startTime, qualification } = raw
   const locale = normalizeBookingLocale(raw.localeRaw)
-  return locale
-    ? { email, name, date, startTime, hours, locale }
-    : { email, name, date, startTime, hours }
+  return {
+    email,
+    name,
+    date,
+    startTime,
+    hours,
+    ...(locale ? { locale } : {}),
+    ...(qualification ? { qualification } : {}),
+  }
 }
 
 export function prepareBookingInput(req: ApiRequest, res: ApiResponse) {

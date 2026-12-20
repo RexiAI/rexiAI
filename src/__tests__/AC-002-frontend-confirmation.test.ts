@@ -49,6 +49,10 @@ async function fillValid(result: { current: { fields: ReturnType<typeof useBooki
     result.current.fields.setEmail('test@example.com')
     // The name is required (spec 008 Task 1): every submit here is a valid one.
     result.current.fields.setName('Ana López')
+    result.current.fields.setCompany('Industrias Norte S.L.')
+    result.current.fields.setCompanySize('51_150')
+    result.current.fields.setEnvironment('m365')
+    result.current.fields.setPrimaryNeed('dlp_audit')
   })
 }
 

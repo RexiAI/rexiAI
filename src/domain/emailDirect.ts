@@ -14,6 +14,7 @@ import { consentNotice, consentNoticeLines, noticeLangAttribute } from './consen
 import type { ClientEmailInput, OperatorEmailInput } from './email.js'
 import { clientNameRows, escapeHtml, renderText, type BodyLine } from './emailHtml.js'
 import { localeFreeJoinUrl } from './meetingUrl.js'
+import { qualificationEmailRows, qualificationSubject } from './qualification.js'
 import { rescheduleLink } from './rescheduleUrl.js'
 import { getConfiguredTimezone } from './time.js'
 
@@ -292,16 +293,23 @@ export function buildDirectOperatorBody(input: OperatorEmailInput): EmailBody {
   // locale (AC-006-31); the client mail is the one that carries `?lang=`.
   const joinUrl = localeFreeJoinUrl(input.joinUrl ?? '')
   const calendarUrl = directCalendarUrl(input, joinUrl)
+  const qualRows = input.qualification
+    ? qualificationEmailRows(input.clientEmail, input.qualification)
+    : []
   const rows: BodyLine[] = [
     ...clientNameRows(input.clientName),
     { label: 'Cliente', value: input.clientEmail },
+    ...qualRows,
     ...factRows(input, timezone),
   ]
   const alert: BodyLine[] = input.slotConflictWith
     ? [{ value: `${CONFLICT_LEAD} ${conflictSentence(input.slotConflictWith)}` }]
     : []
+  const subject = input.qualification
+    ? qualificationSubject(input.clientEmail, input.qualification)
+    : `Nueva reserva: ${input.date} ${input.startTime} (${timezone})`
   return {
-    subject: `Nueva reserva: ${input.date} ${input.startTime} (${timezone})`,
+    subject,
     text: renderText(directTextLines(rows, joinUrl, calendarUrl, alert)),
     html: renderDirectHtml(operatorModel(input, rows, joinUrl, calendarUrl)),
   }

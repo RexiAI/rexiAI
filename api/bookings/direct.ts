@@ -91,6 +91,7 @@ async function notifyOperator(
       joinUrl,
       kind: 'reservation',
       ...(slotConflictWith ? { slotConflictWith } : {}),
+      ...(input.qualification ? { qualification: input.qualification } : {}),
     },
     undefined,
     { billingDisabled: true }

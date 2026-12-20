@@ -1,19 +1,17 @@
-/* Property order: layout → box model → typography → visual → animation/misc.
+/* Property order: layout -> box model -> typography -> visual -> animation/misc.
    Tokens from :root in index.css. */
 
 .booking-card {
   padding: var(--space-6);
-  border: 1px solid var(--color-zinc-200);
+  border: 1px solid var(--color-border-200);
   border-radius: var(--radius-lg);
   background: var(--color-white);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 
-/* The card's single money line per mode (spec 019 Task 7): 14px because it is
-   now the only money statement, not a footnote. */
 .booking-pricing {
   margin-bottom: var(--space-4);
-  color: var(--color-zinc-600);
+  color: var(--color-ink-600);
   font-size: var(--text-sm2);
 }
 
@@ -26,7 +24,7 @@
 
 .booking-legend {
   margin-bottom: var(--space-2);
-  color: var(--color-zinc-900);
+  color: var(--color-ink-900);
   font-size: var(--text-sm2);
   font-weight: 500;
 }
@@ -35,40 +33,49 @@
 .booking-label {
   display: block;
   margin-bottom: var(--space-1);
-  color: var(--color-zinc-900);
+  color: var(--color-ink-900);
   font-size: var(--text-sm2);
   font-weight: 500;
 }
 
 .field-helper {
   margin-bottom: var(--space-1);
-  color: var(--color-zinc-600);
+  color: var(--color-ink-600);
   font-size: var(--text-sm);
 }
 
-/* Confirms the chosen date in the page's locale, independent of the native
-   date control's browser-defined format. */
 .field-helper--selected {
-  color: var(--color-zinc-900);
+  color: var(--color-ink-900);
   font-weight: 500;
 }
 
 /* inputs */
 .booking-input {
   width: 100%;
+  min-height: 44px;
   margin-bottom: var(--space-3);
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-zinc-200);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-200);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-900);
+  background: var(--color-white);
 }
 
 .booking-input--error {
   border-color: var(--color-red-700);
 }
 
-/* The field that hugs the submit button (the last one before the CTA) keeps a
-   4px gap instead of the standard 12px. Named for position, not for a field:
-   the modifier moved from email to name when the name field landed (spec 008). */
+.booking-select {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.booking-textarea {
+  min-height: 68px;
+  resize: vertical;
+  font-family: inherit;
+}
+
 .booking-input--last {
   margin-bottom: var(--space-1);
 }
@@ -108,19 +115,19 @@
 .slot-chip {
   display: inline-flex;
   align-items: center;
+  min-height: 36px;
   padding: 6px var(--space-3);
-  border: 1px solid var(--color-zinc-200);
-  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-200);
+  border-radius: var(--radius-sm);
   background: var(--color-white);
-  color: var(--color-zinc-900);
+  color: var(--color-ink-900);
   cursor: pointer;
   font-size: var(--text-sm2);
-  transition: background 150ms;
 }
 
 .slot-chip--selected {
-  border-color: var(--color-zinc-900);
-  background: var(--color-zinc-900);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
   color: var(--color-white);
 }
 
@@ -129,37 +136,42 @@
   display: inline-flex;
   overflow: hidden;
   padding: 2px;
-  border: 1px solid var(--color-zinc-200);
-  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-200);
+  border-radius: var(--radius-sm);
 }
 
 .duration-btn {
   padding: 6px var(--space-3);
   border: none;
-  border-radius: var(--radius-full);
+  border-radius: 4px;
   background: transparent;
-  color: var(--color-zinc-900);
+  color: var(--color-ink-900);
   cursor: pointer;
   font-size: var(--text-sm2);
 }
 
 .duration-btn--active {
-  background: var(--color-zinc-900);
+  background: var(--color-accent);
   color: var(--color-white);
 }
 
 /* submit */
 .booking-submit {
   width: 100%;
+  min-height: 44px;
   margin-top: var(--space-4);
   padding: var(--space-3) var(--space-6);
   border: none;
-  border-radius: var(--radius-full);
-  background: var(--color-zinc-900);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
   color: var(--color-white);
   cursor: pointer;
   font-size: var(--text-sm2);
   font-weight: 600;
+}
+
+.booking-submit:hover:not(:disabled) {
+  background: var(--color-accent-hover);
 }
 
 .booking-submit:disabled {
@@ -167,8 +179,7 @@
   opacity: 0.7;
 }
 
-/* Confirmation panel (direct booking, billing disabled): replaces the pricing
-   block and form inside the unchanged .booking-card chrome. Tokens only. */
+/* confirmation panel */
 .booking-confirmation {
   display: flex;
   flex-direction: column;
@@ -176,7 +187,7 @@
 }
 
 .booking-confirmation__title {
-  color: var(--color-zinc-900);
+  color: var(--color-ink-900);
   font-size: var(--text-xl);
   font-weight: 600;
 }
@@ -188,25 +199,31 @@
 }
 
 .booking-confirmation__term {
-  color: var(--color-zinc-600);
+  color: var(--color-ink-600);
   font-size: var(--text-sm);
   font-weight: 500;
 }
 
 .booking-confirmation__value {
-  color: var(--color-zinc-900);
+  color: var(--color-ink-900);
   font-size: var(--text-sm2);
   font-weight: 500;
 }
 
 .booking-confirmation__note {
-  color: var(--color-zinc-600);
+  color: var(--color-ink-600);
   font-size: var(--text-sm);
 }
 
-/* One-shot entrance for the form → panel swap; gated for reduced motion
-   (15-design §Motion). Transform and opacity only. */
 @media (prefers-reduced-motion: no-preference) {
+  .slot-chip,
+  .booking-submit {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
   .booking-confirmation {
     animation: booking-confirmation-enter 200ms ease-out;
   }

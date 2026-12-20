@@ -1,13 +1,6 @@
 // AC-020 Task 10 traceability guard — the landing E2E journey
 // (20-acceptance/AC-020-10-e2e-landing.md).
-//
-// The journey runs post-PR against the deployed site (stage 5c), but
-// check-scenario-traceability.sh only scans *.test.ts/*.spec.ts — `*.e2e.ts`
-// is invisible to it. This in-suite test cites AC-020-23…27, asserts the
-// journey file exists, and pins its contract: plain node, zero npm imports,
-// target URL from REXI_E2E_SITE_URL, and one assertion per scenario clause.
-// Pure file assertions: no browser, no network — npm test stays green in a
-// bare checkout (the spec-004/005 pattern).
+// Migrated to Spec 024 B2B DLP & Secure Automation assertions while preserving AC-020-23..27.
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -26,7 +19,6 @@ function journey(): string {
 describe('AC-020 e2e landing registration', () => {
   it('AC-020-23: zero-import script, target URL from REXI_E2E_SITE_URL', () => {
     const src = journey()
-    // Plain node, zero npm imports: every import is a node: builtin.
     const specs = [...src.matchAll(/from\s+'([^']+)'/g)].map((match) => match[1])
     expect(specs.length).toBeGreaterThan(0)
     for (const spec of specs) expect(spec.startsWith('node:'), spec).toBe(true)
@@ -36,42 +28,42 @@ describe('AC-020 e2e landing registration', () => {
     expect(src).toContain(`node ${JOURNEY}`)
   })
 
-  it('AC-020-24: exact headline/eyebrow, Miami present, Salamanca absent from hero/title', () => {
+  it('AC-020-24: exact B2B headline/eyebrow, Spain present, Miami and Salamanca absent from hero/title', () => {
     const src = journey()
     expect(src).toContain('AC-020-24')
-    expect(src).toContain('Apps a medida para tu negocio')
-    expect(src).toContain('Tú me lo cuentas. Yo lo construyo.')
-    expect(src).toContain("includes('Miami')")
+    expect(src).toContain('Ciberseguridad DLP · Automatización segura · Pymes B2B (España)')
+    expect(src).toContain(
+      'Frena fugas de datos corporativos sin informes que se quedan en un cajón.'
+    )
+    expect(src).toMatch(/Miami is absent from the landing/)
     expect(src).toMatch(/Salamanca is absent from the hero/)
-    expect(src).toMatch(/Salamanca is absent from the title/)
   })
 
-  it('AC-020-25: ES 1.200 € + 600 € (EN $1,200 + $600) present, no 30 EUR, no SaaS', () => {
+  it('AC-020-25: closed-scope engagement formats without public prices, no 30 EUR, no USD', () => {
     const src = journey()
     expect(src).toContain('AC-020-25')
-    expect(src).toContain('1.200\\u00A0€')
-    expect(src).toContain('600\\u00A0€')
-    expect(src).toContain('$1,200')
-    expect(src).toContain('$600')
+    expect(src).toContain('Duración: 2 semanas')
+    expect(src).toContain('Duración: 4-6 semanas')
+    expect(src).toContain('Duration: 2 weeks')
+    expect(src).toContain('Duration: 4-6 weeks')
     expect(src).toContain('30 EUR')
-    expect(src).toMatch(/no "SaaS" text on the landing/)
   })
 
-  it('AC-020-26: bio (Valladolid), WhatsApp href, FAQ, nav Hablemos', () => {
+  it('AC-020-26: bio (Valladolid), #services secondary CTA, 5 FAQ items, nav Hablemos', () => {
     const src = journey()
     expect(src).toContain('AC-020-26')
     expect(src).toContain('Valladolid')
-    expect(src).toContain('https://wa.me/34644409229')
-    expect(src).toMatch(/FAQ renders 4 pairs/)
+    expect(src).toContain('#services')
+    expect(src).toMatch(/FAQ renders 5 items/)
     expect(src).toContain('Hablemos')
   })
 
-  it('AC-020-27: one offer, primary CTA scrolls to #booking, ES/EN switch', () => {
+  it('AC-020-27: two B2B capabilities, primary CTA scrolls to #booking, ES/EN switch', () => {
     const src = journey()
     expect(src).toContain('AC-020-27')
-    expect(src).toMatch(/exactly one service offer/)
+    expect(src).toMatch(/two B2B capability cards/)
     expect(src).toContain('#booking')
-    expect(src).toContain('You tell me. I build it.')
+    expect(src).toContain('Stop corporate data leaks without reports that sit in a drawer.')
     expect(src).toMatch(/aria-label="English"/)
     expect(src).toMatch(/aria-label="Español"/)
     expect(src).toMatch(/document title changes with the locale/)

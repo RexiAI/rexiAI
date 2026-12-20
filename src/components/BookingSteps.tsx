@@ -1,24 +1,41 @@
 import { useSiteConfig } from '../hooks/useSiteConfig'
 import { useI18n } from '../i18n/I18nContext'
 
-// One money story per mode (spec 019 Task 7): the same `billingEnabled` the
-// booking card consumes decides both the narrative and the step list, so the
-// section can never describe one mode while the card books the other.
+function BookingQualification({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div className="booking-qualification">
+      <p className="booking-qualification__title">{title}</p>
+      <ul className="booking-qualification__list">
+        {items.map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function StepList({ steps }: { steps: string[] }) {
+  return (
+    <ol className="booking-steps">
+      {steps.map((step, i) => (
+        <li key={i} className="booking-steps__item">
+          {step}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 export function BookingSteps() {
-  const { dict } = useI18n()
+  const { booking } = useI18n().dict
   const { billingEnabled } = useSiteConfig()
-  const narrative = billingEnabled ? dict.booking.narrativePaid : dict.booking.narrativeFree
-  const steps = billingEnabled ? dict.booking.stepsPaid : dict.booking.stepsFree
+  const narrative = billingEnabled ? booking.narrativePaid : booking.narrativeFree
+  const steps = billingEnabled ? booking.stepsPaid : booking.stepsFree
   return (
     <>
       <p className="booking__narrative">{narrative}</p>
-      <ol className="booking-steps">
-        {steps.map((step, i) => (
-          <li key={i} className="booking-steps__item">
-            {step}
-          </li>
-        ))}
-      </ol>
+      <StepList steps={steps} />
+      <BookingQualification title={booking.qualificationTitle} items={booking.qualificationItems} />
     </>
   )
 }

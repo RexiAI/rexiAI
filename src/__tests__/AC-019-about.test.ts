@@ -1,9 +1,5 @@
 // AC-019 Task 6 — about block (20-acceptance/AC-019-06-about.md).
-//
-// Spec 020 (Task 6) filled the bio from the owner's fixed fact set and made the
-// location line name Salamanca and Miami. The scenario IDs are kept: they still
-// assert the identity fields and that a supplied bio is the only thing that
-// renders a bio.
+// Migrated to Spec 024 B2B senior engineering positioning while preserving AC-019-13 and AC-019-14.
 import { render } from '@testing-library/react'
 import { createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -13,7 +9,7 @@ import { en, es, type Dictionary } from '../i18n/dictionary'
 
 import { renderLanding } from './landing-harness'
 
-const BIO = 'Shipped three products before this one.'
+const BIO = 'Shipped three regulated platforms before this one.'
 
 function withBio(bio: string): Dictionary {
   return { ...en, about: { ...en.about, bio } }
@@ -37,12 +33,10 @@ describe('AC-019 about', () => {
   it('AC-019-13: the identity block renders the specified fields', () => {
     const section = renderAbout(en)
 
-    expect(section.querySelector('h2')?.textContent).toBe('Who builds it')
+    expect(section.querySelector('h2')?.textContent).toBe(en.about.title)
     expect(section.textContent).toContain('Daniel Bueno')
-    expect(section.textContent).toContain('Founder, RexiAI')
-    expect(section.textContent).toContain(
-      'I live in Salamanca, Spain; my clients are in Miami and I work with them remotely.'
-    )
+    expect(section.textContent).toContain(en.about.role)
+    expect(section.textContent).toContain(en.about.location)
     expect(section.querySelector('.about__bio')?.textContent).toBe(en.about.bio)
 
     const mail = section.querySelector('a[href^="mailto:"]') as HTMLAnchorElement
@@ -59,11 +53,9 @@ describe('AC-019 about', () => {
   it('AC-019-13: the Spanish identity block keeps the same targets', () => {
     const section = renderAbout(es)
 
-    expect(section.querySelector('h2')?.textContent).toBe('Quién lo construye')
-    expect(section.textContent).toContain('Fundador, RexiAI')
-    expect(section.textContent).toContain(
-      'Vivo en Salamanca (España); mis clientes están en Miami y trabajo con ellos en remoto.'
-    )
+    expect(section.querySelector('h2')?.textContent).toBe(es.about.title)
+    expect(section.textContent).toContain(es.about.role)
+    expect(section.textContent).toContain(es.about.location)
     expect(section.querySelector('a[href="mailto:info@rexi-ai.com"]')?.textContent).toBe(
       'info@rexi-ai.com'
     )
@@ -103,8 +95,7 @@ describe('AC-019 about', () => {
   it('AC-019-13: the landing page mounts the about block with its own dictionary', async () => {
     const { container } = await renderLanding({ billingEnabled: true, locale: 'en' })
     const section = container.querySelector('#about') as HTMLElement
-    expect(section.querySelector('h2')?.textContent).toBe('Who builds it')
-    // Spec 020 fills the committed bio, so it renders on the landing.
+    expect(section.querySelector('h2')?.textContent).toBe(en.about.title)
     expect(section.querySelector('.about__bio')?.textContent).toBe(en.about.bio)
   })
 })

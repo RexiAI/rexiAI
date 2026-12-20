@@ -38,6 +38,10 @@ async function fill(result: { current: { fields: Fields } }, overrides: { name: 
     result.current.fields.setSelectedSlot('10:00')
     result.current.fields.setEmail('ana@example.com')
     result.current.fields.setName(overrides.name)
+    result.current.fields.setCompany('Industrias Norte S.L.')
+    result.current.fields.setCompanySize('51_150')
+    result.current.fields.setEnvironment('m365')
+    result.current.fields.setPrimaryNeed('dlp_audit')
   })
 }
 

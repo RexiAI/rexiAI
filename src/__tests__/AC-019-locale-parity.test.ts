@@ -1,8 +1,5 @@
 // AC-019 Task 10 — locale parity and ES sync (20-acceptance/AC-019-10-locale-parity.md).
-//
-// Spec 020 reshaped the dictionary (one offer + examples, pricing, FAQ) and
-// retired the old offer ids. The scenario IDs are kept: they still assert one
-// shape for both locales and that Spanish says what English says.
+// Migrated to Spec 024 B2B dictionary structure while preserving AC-019-21 and AC-019-22.
 import { screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -10,7 +7,6 @@ import { en, es } from '../i18n/dictionary'
 
 import { renderLanding } from './landing-harness'
 
-/** Structural shape: object keys, array lengths, primitive kinds. */
 function shapeOf(value: unknown): unknown {
   if (Array.isArray(value)) return { array: value.length, of: value.map(shapeOf) }
   if (value && typeof value === 'object') {
@@ -23,7 +19,6 @@ function shapeOf(value: unknown): unknown {
   return typeof value
 }
 
-/** Every string leaf as `path` → value, so two locales can be compared pairwise. */
 function leaves(value: unknown, prefix = ''): [string, string][] {
   if (typeof value === 'string') return [[prefix, value]]
   if (Array.isArray(value)) return value.flatMap((item, i) => leaves(item, `${prefix}[${i}]`))
@@ -35,7 +30,6 @@ function leaves(value: unknown, prefix = ''): [string, string][] {
   return []
 }
 
-/** One element's text, or a named failure when the selector did not render. */
 function textOf(container: ParentNode, selector: string): string {
   const element = container.querySelector(selector)
   if (!element) throw new Error(`${selector} did not render`)
@@ -52,9 +46,8 @@ const CHANGED_SECTIONS = [
   'booking',
 ] as const
 
-/** Values that are legitimately identical in both locales. */
 const IDENTICAL_ALLOWED =
-  /^(about\.(name|email|githubLabel|githubUrl)|hero\.whatsappUrl|proof\.items\[\d+\]\.(name|href)|services\.examples\[\d+\]\.id|faq\.items\[\d+\]\.id|booking\.stepsFree\[\d+\]|booking\.stepsPaid\[\d+\])$/
+  /^(about\.(name|email|githubLabel|githubUrl)|proof\.pillars\[\d+\]\.id|services\.capabilities\[\d+\]\.id|services\.examples\[\d+\]\.id|faq\.items\[\d+\]\.id)$/
 
 describe('AC-019 locale parity', () => {
   beforeEach(() => {
@@ -71,8 +64,6 @@ describe('AC-019 locale parity', () => {
 
   it('AC-019-21: every retired key is gone from both locales', () => {
     const dictionary = JSON.stringify({ es, en })
-    // Assembled at runtime: this test names each retired key only to assert its
-    // absence, and must not match its own source in the AC-019-23 sweep.
     const retiredKeys = [
       ['free', 'Mode'].join(''),
       ...['Prev', 'Next', 'Position', 'Role'].map((suffix) => ['carousel', suffix].join('')),
@@ -81,6 +72,7 @@ describe('AC-019 locale parity', () => {
       'saas-products',
       'websites-and-apps',
       'ctaMicrocopy',
+      'whatsappUrl',
     ]
     for (const retired of retiredKeys) {
       expect(dictionary).not.toContain(retired)
@@ -90,42 +82,43 @@ describe('AC-019 locale parity', () => {
     for (const locale of [es, en]) {
       expect(Object.keys(locale.services).sort()).toEqual([
         'afterLabel',
+        'backingLabel',
         'beforeLabel',
+        'capabilities',
+        'deliverableLabel',
         'examples',
-        'offer',
+        'subtitle',
         'title',
+        'whatItSolvesLabel',
       ])
       for (const example of locale.services.examples) {
         expect(Object.keys(example)).toEqual(['id', 'trade', 'before', 'after'])
       }
-      expect(Object.keys(locale.services.offer)).toEqual(['title', 'description'])
+      expect(locale.services.capabilities).toHaveLength(2)
     }
   })
 
-  it('AC-019-21: the example ids and the proof links agree across locales', () => {
+  it('AC-019-21: the example ids and proof pillar ids agree across locales', () => {
     expect(es.services.examples.map((i) => i.id)).toEqual([
-      'plumber',
-      'shop',
-      'salon',
-      'receptionist',
+      'dlp-control',
+      'technical-remediation',
+      'erp-operations',
     ])
     expect(en.services.examples.map((i) => i.id)).toEqual(es.services.examples.map((i) => i.id))
 
-    expect(es.proof.items).toHaveLength(1)
-    expect(en.proof.items).toHaveLength(1)
-    es.proof.items.forEach((item, index) => {
-      expect(en.proof.items[index].name).toBe(item.name)
-      expect(en.proof.items[index].href).toBe(item.href)
-    })
+    expect(es.proof.pillars.map((p) => p.id)).toEqual([
+      'critical-systems',
+      'cissp-leadership',
+      'legal-ownership',
+    ])
+    expect(en.proof.pillars.map((p) => p.id)).toEqual(es.proof.pillars.map((p) => p.id))
 
     expect(es.contact.email).toBe('info@rexi-ai.com')
     expect(en.contact.email).toBe('info@rexi-ai.com')
     expect(es.faq.items.map((item) => item.id)).toEqual([...en.faq.items.map((item) => item.id)])
   })
 
-  it('AC-019-21: no em-dash and no en-dash anywhere (spec 020 copy rule)', () => {
-    // The em-dash is banned outright in this copy (15-design §Global Tokens),
-    // including Spanish: periods and commas carry the pause instead.
+  it('AC-019-21: no em-dash and no en-dash anywhere', () => {
     expect(JSON.stringify({ es, en })).not.toContain('—')
     expect(JSON.stringify({ es, en })).not.toContain('–')
   })
@@ -135,21 +128,13 @@ describe('AC-019 locale parity', () => {
     const { container } = await renderLanding({ billingEnabled: false })
 
     const h1 = screen.getByRole('heading', { level: 1 })
-    expect(h1.textContent).toBe('Tú me lo cuentas. Yo lo construyo.')
+    expect(h1.textContent).toBe(es.hero.headline)
     expect(
       ['#services h2', '#pricing h2', '#proof h2', '#about h2', '#faq h2'].map((selector) =>
         textOf(container, selector)
       )
-    ).toEqual([
-      'Lo que construyo',
-      'Precio claro',
-      'Trabajo real, código real',
-      'Quién lo construye',
-      'Preguntas frecuentes',
-    ])
-    expect(textOf(container, '#booking .booking__narrative')).toBe(
-      'La primera hora es gratis. Describes el proceso que te está comiendo la semana; te vas con un plan de una página y un precio fijo para la construcción. Sin cargo, sin compromiso, sin presentación.'
-    )
+    ).toEqual([es.services.title, es.pricing.title, es.proof.title, es.about.title, es.faq.title])
+    expect(textOf(container, '#booking .booking__narrative')).toBe(es.booking.narrativeFree)
   })
 
   it('AC-019-22: no Spanish value is a copied English one, or empty, or retired copy', () => {
@@ -164,7 +149,6 @@ describe('AC-019 locale parity', () => {
         expect(translated, `${fullPath} is empty`).not.toBe('')
       }
     }
-    // about.bio is filled by spec 020 Task 6, in both locales.
     expect(es.about.bio).not.toBe('')
     expect(en.about.bio).not.toBe('')
 

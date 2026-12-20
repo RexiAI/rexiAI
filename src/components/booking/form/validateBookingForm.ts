@@ -1,3 +1,8 @@
+import {
+  COMPANY_MAX_LENGTH,
+  COMPANY_MIN_LENGTH,
+  NOTES_MAX_LENGTH,
+} from '../../../domain/qualification'
 import { NAME_MAX_LENGTH } from '../../../domain/validation'
 import type { Dictionary } from '../../../i18n/dictionary'
 
@@ -42,11 +47,61 @@ function requiredSelectionErrors(dict: Dictionary, v: { date: string; selectedSl
   return e
 }
 
+function companyError(dict: Dictionary, company?: string): string | undefined {
+  if (company === undefined) return undefined
+  const trimmed = company.trim()
+  if (trimmed === '') return dict.booking.form.required
+  if (trimmed.length < COMPANY_MIN_LENGTH || trimmed.length > COMPANY_MAX_LENGTH) {
+    return dict.booking.form.companyInvalid
+  }
+  return undefined
+}
+
+function notesError(dict: Dictionary, notes?: string): string | undefined {
+  return notes && notes.trim().length > NOTES_MAX_LENGTH
+    ? dict.booking.form.notesTooLong
+    : undefined
+}
+
+const REQUIRED_QUAL_KEYS = ['companySize', 'environment', 'primaryNeed'] as const
+
+function qualificationErrors(
+  dict: Dictionary,
+  v: {
+    company?: string
+    companySize?: string
+    environment?: string
+    primaryNeed?: string
+    notes?: string
+  }
+): Record<string, string> {
+  const e: Record<string, string> = {}
+  const compErr = companyError(dict, v.company)
+  if (compErr) e['company'] = compErr
+  for (const key of REQUIRED_QUAL_KEYS) {
+    if (v[key] !== undefined && !v[key]) e[key] = dict.booking.form.required
+  }
+  const nErr = notesError(dict, v.notes)
+  if (nErr) e['notes'] = nErr
+  return e
+}
+
 export function validateBookingForm(
   dict: Dictionary,
-  v: { date: string; selectedSlot: string; email: string; hours: number; name: string }
+  v: {
+    date: string
+    selectedSlot: string
+    email: string
+    hours: number
+    name: string
+    company?: string
+    companySize?: string
+    environment?: string
+    primaryNeed?: string
+    notes?: string
+  }
 ): Record<string, string> {
-  const e = requiredSelectionErrors(dict, v)
+  const e = { ...requiredSelectionErrors(dict, v), ...qualificationErrors(dict, v) }
   const emailErr = emailError(dict, v.email)
   if (emailErr) e['email'] = emailErr
   const nameErr = nameError(dict, v.name)

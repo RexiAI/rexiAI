@@ -1,9 +1,6 @@
-// Unit tests for spec-020 behaviour the acceptance scenarios do not reach: the
-// hero's action count, the screen-reader pairing of each before→after example,
-// the pricing figures as single unsplit elements, and the runtime head sync.
-//
-// No AC-020-NN IDs on purpose: these are not scenarios, they are the boundary
-// cases behind them.
+// Unit tests for landing boundary behaviours: hero action count, screen-reader
+// pairing of each before→after example, pricing figures as single unsplit
+// elements, native <details>/<summary> FAQ structure, and runtime head sync.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { en, es } from '../i18n/dictionary'
@@ -37,7 +34,7 @@ describe('landing 020 units', () => {
     const services = section(container, 'services')
     const rows = Array.from(services.querySelectorAll('.example-row'))
 
-    expect(rows).toHaveLength(4)
+    expect(rows).toHaveLength(3)
     for (const row of rows) {
       expect(row.querySelectorAll('.example-row__label')).toHaveLength(2)
       const labels = Array.from(row.querySelectorAll('.example-row__label')).map(
@@ -55,34 +52,33 @@ describe('landing 020 units', () => {
     const figures = Array.from(
       section(container, 'pricing').querySelectorAll('.pricing__figure')
     ).map((figure) => figure.textContent)
-    expect(figures).toEqual([en.pricing.setup.figure, en.pricing.monthly.figure])
-    // `$1,200` never lands in two elements: the figure is one text node.
+    expect(figures).toEqual([en.pricing.diagnostic.figure, en.pricing.implementation.figure])
     for (const figure of section(container, 'pricing').querySelectorAll('.pricing__figure')) {
       expect(figure.childNodes).toHaveLength(1)
     }
   })
 
-  it('the FAQ questions are h3 and their answers follow in DOM order', async () => {
+  it('the FAQ items use native details/summary with answers following in DOM order', async () => {
     const { container } = await renderLanding({ locale: 'en' })
     const faq = section(container, 'faq')
-    const questions = Array.from(faq.querySelectorAll('h3'))
+    const items = Array.from(faq.querySelectorAll('details.faq__item'))
 
-    expect(questions).toHaveLength(4)
-    for (const question of questions) {
-      expect(question.nextElementSibling?.tagName).toBe('P')
+    expect(items).toHaveLength(5)
+    for (const item of items) {
+      const summary = item.querySelector('summary.faq__summary')
+      expect(summary?.nextElementSibling?.tagName).toBe('P')
     }
     expect(faq.querySelectorAll('button')).toHaveLength(0)
-    expect(faq.querySelectorAll('details')).toHaveLength(0)
   })
 
-  it('applyDocumentHead keeps the US locale codes in sync at runtime', () => {
+  it('applyDocumentHead keeps the es_ES / en_GB locale codes in sync at runtime', () => {
     document.head.innerHTML = `
       <title></title>
       <meta name="description" content="" />
       <meta property="og:title" content="" />
       <meta property="og:description" content="" />
-      <meta property="og:locale" content="es_ES" />
-      <meta property="og:locale:alternate" content="en_GB" />
+      <meta property="og:locale" content="en_GB" />
+      <meta property="og:locale:alternate" content="es_ES" />
       <meta name="twitter:title" content="" />
       <meta name="twitter:description" content="" />
     `
@@ -90,11 +86,11 @@ describe('landing 020 units', () => {
     applyDocumentHead(es.head)
     expect(document.title).toBe(es.head.title)
     expect(document.querySelector('meta[property="og:locale"]')?.getAttribute('content')).toBe(
-      'es_US'
+      'es_ES'
     )
     expect(
       document.querySelector('meta[property="og:locale:alternate"]')?.getAttribute('content')
-    ).toBe('en_US')
+    ).toBe('en_GB')
 
     applyDocumentHead(en.head)
     expect(document.title).toBe(en.head.title)
@@ -102,7 +98,7 @@ describe('landing 020 units', () => {
       en.head.description
     )
     expect(document.querySelector('meta[property="og:locale"]')?.getAttribute('content')).toBe(
-      'en_US'
+      'en_GB'
     )
   })
 })
