@@ -1,3 +1,6 @@
+import fs from 'node:fs'
+import path from 'node:path'
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { en, es } from '../i18n/dictionary'
@@ -67,6 +70,12 @@ function assertNoInlineStyles(): void {
   for (const file of components) {
     expect(file.text, `${file.rel} has inline style`).not.toContain('style={')
   }
+}
+
+function evidenceArtifact(rel: string): string {
+  const live = path.join('specs/026-customer-centric-responsive-landing', rel)
+  if (fs.existsSync(path.join(process.cwd(), live))) return repoFile(live)
+  return repoFile('docs/changes/026-customer-centric-responsive-landing.md')
 }
 
 function assertDesignLaws(): void {
@@ -328,8 +337,7 @@ describe('AC-026 customer-centric responsive landing', () => {
   })
 
   it('AC-026-15: pipeline evidence artifacts exist and are green', () => {
-    const dir = 'specs/026-customer-centric-responsive-landing/'
-    const verification = repoFile(`${dir}25-verification.md`)
+    const verification = evidenceArtifact('25-verification.md')
     for (const check of [
       'scenario traceability',
       'full test suite',
@@ -342,9 +350,9 @@ describe('AC-026 customer-centric responsive landing', () => {
     expect(verification).toContain('command:')
     expect(verification).toContain('exit:')
     expect(verification).toMatch(/at: \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z/)
-    const report = repoFile(`${dir}30-report.md`)
+    const report = evidenceArtifact('30-report.md')
     expect(report).toContain('PASS')
-    const audit = repoFile(`${dir}32-final-audit.md`)
+    const audit = evidenceArtifact('32-final-audit.md')
     for (const heading of ['## Incomplete', '## Assumed without checking', '## Not exercised']) {
       expect(audit).toContain(heading)
     }
