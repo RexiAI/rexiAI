@@ -58,7 +58,7 @@ describe('AC-025: Remove fixed delivery durations and unify 48h proposal turnaro
 
   it('AC-025-01: ES hero subtext and first capability deliverable omit 10-day timeline and use closed-scope copy', () => {
     expect(es.hero.subtext).toBe(
-      'Especialistas en Microsoft 365 y Purview; también auditamos Google Workspace, entornos híbridos y ERP. Diagnosticamos brechas DLP, implantamos controles reales y automatizamos tus procesos críticos con alcance, precio y calendario cerrados antes de empezar.'
+      'Tú marcas dónde se escapan tus datos y qué procesos manuales te frenan; nosotros diagnosticamos las brechas DLP en Microsoft 365, Google Workspace o tu ERP e implantamos controles reales con alcance, precio y calendario cerrados antes de empezar.'
     )
     expect(es.services.capabilities[0].deliverable).toBe(
       'Diagnóstico priorizado en modo lectura y hoja de ruta ejecutable con calendario cerrado, con implantación opcional en Microsoft Purview y controles anti-exfiltración en producción.'
@@ -69,7 +69,7 @@ describe('AC-025: Remove fixed delivery durations and unify 48h proposal turnaro
 
   it('AC-025-02: EN hero subtext and first capability deliverable omit 10-day timeline and use closed-scope copy', () => {
     expect(en.hero.subtext).toBe(
-      'Specialists in Microsoft 365 and Purview; we also audit Google Workspace, hybrid environments, and ERPs. We diagnose DLP gaps, deploy real controls, and securely automate your critical processes with fixed scope, price, and schedule agreed before work starts.'
+      'You show us where your data leaks out and which manual processes slow you down; we diagnose DLP gaps across Microsoft 365, Google Workspace, or your ERP and deploy real controls with fixed scope, price, and schedule agreed before work starts.'
     )
     expect(en.services.capabilities[0].deliverable).toBe(
       'Read-only prioritized diagnostic and executable remediation roadmap on a fixed schedule, with optional production implementation in Microsoft Purview and anti-exfiltration controls.'
@@ -80,7 +80,7 @@ describe('AC-025: Remove fixed delivery durations and unify 48h proposal turnaro
 
   it('AC-025-03: ES pricing intro unifies proposal turnaround to 48 h and removes 24 h', () => {
     expect(es.pricing.intro).toBe(
-      'Trabajamos con pymes de 25 a 250 empleados. Especialistas en Microsoft 365 y Purview, con alcance a medida para Google Workspace, entornos híbridos y ERP. Entregamos presupuesto y calendario cerrados en 48 h tras la sesión técnica de 30 minutos.'
+      'Tu pyme (entre 25 y 250 empleados) marca el alcance: auditamos Microsoft 365 y Purview, y también Google Workspace, entornos híbridos y ERP. Tras la sesión técnica de 30 minutos recibes presupuesto y calendario cerrados en 48 h.'
     )
     expect(es.pricing.intro).toContain('48 h')
     expect(es.pricing.intro).not.toMatch(/\b24\s*h\b/i)
@@ -88,7 +88,7 @@ describe('AC-025: Remove fixed delivery durations and unify 48h proposal turnaro
 
   it('AC-025-04: EN pricing intro unifies proposal turnaround to 48 hours and removes 24 hours', () => {
     expect(en.pricing.intro).toBe(
-      'We work with B2B SMEs of 25 to 250 employees. Specialists in Microsoft 365 and Purview, with tailored scope for Google Workspace, hybrid environments, and ERPs. Closed-scope proposal and schedule within 48 hours of the 30-minute technical session.'
+      'Your B2B SME (25 to 250 employees) sets the scope: we audit Microsoft 365 and Purview, plus Google Workspace, hybrid environments, and ERPs. After the 30-minute technical session you receive a closed-scope proposal and schedule within 48 hours.'
     )
     expect(en.pricing.intro).toContain('48 hours')
     expect(en.pricing.intro).not.toMatch(/\b24\s*hours\b/i)

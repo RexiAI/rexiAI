@@ -31,9 +31,11 @@ describe('AC-020 e2e landing registration', () => {
   it('AC-020-24: exact B2B headline/eyebrow, Spain present, Miami and Salamanca absent from hero/title', () => {
     const src = journey()
     expect(src).toContain('AC-020-24')
-    expect(src).toContain('Ciberseguridad DLP · Automatización segura · Pymes B2B (España)')
     expect(src).toContain(
-      'Frena fugas de datos corporativos sin informes que se quedan en un cajón.'
+      'Prevención de fuga de datos (DLP) y automatización segura · Pymes B2B en España'
+    )
+    expect(src).toContain(
+      'Cierra las fugas de datos de tu empresa sin depender de informes que nadie ejecuta.'
     )
     expect(src).toMatch(/Miami is absent from the landing/)
     expect(src).toMatch(/Salamanca is absent from the hero/)
@@ -63,7 +65,9 @@ describe('AC-020 e2e landing registration', () => {
     expect(src).toContain('AC-020-27')
     expect(src).toMatch(/two B2B capability cards/)
     expect(src).toContain('#booking')
-    expect(src).toContain('Stop corporate data leaks without reports that sit in a drawer.')
+    expect(src).toContain(
+      'Close the data leaks in your company without relying on reports nobody executes.'
+    )
     expect(src).toMatch(/aria-label="English"/)
     expect(src).toMatch(/aria-label="Español"/)
     expect(src).toMatch(/document title changes with the locale/)

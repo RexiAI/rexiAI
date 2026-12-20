@@ -71,12 +71,12 @@ describe('AC-024-03 & AC-024-04: Hero and Services B2B rebrand', () => {
     const hero = section(container, 'hero')
 
     expect(hero.querySelector('.hero-eyebrow')?.textContent).toBe(
-      'Ciberseguridad DLP · Automatización segura · Pymes B2B (España)'
+      'Prevención de fuga de datos (DLP) y automatización segura · Pymes B2B en España'
     )
     const headings = container.querySelectorAll('h1')
     expect(headings).toHaveLength(1)
     expect(headings[0].textContent).toBe(
-      'Frena fugas de datos corporativos sin informes que se quedan en un cajón.'
+      'Cierra las fugas de datos de tu empresa sin depender de informes que nadie ejecuta.'
     )
     const subtext = fold(hero.querySelector('.hero-subtext')?.textContent ?? '')
     expect(subtext).toContain('microsoft 365')

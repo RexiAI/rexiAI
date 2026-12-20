@@ -2,7 +2,7 @@ export const es = {
   head: {
     title: 'RexiAI | Ciberseguridad DLP (Microsoft 365) y Automatización Segura para Empresas',
     description:
-      'Auditorías de Prevención de Fuga de Datos (DLP) en Microsoft 365 y automatización de procesos internos para pymes B2B en España. Ingeniería con experiencia en Santander, BME y Verisure, junto a liderazgo técnico certificado CISSP.',
+      'Auditorías DLP en Microsoft 365 y automatización segura para que los datos no se escapen de tu empresa. Diagnóstico y controles reales para pymes B2B en España, con respaldo de ingeniería ex-Santander, BME y Verisure y liderazgo técnico certificado CISSP.',
     locale: 'es_ES',
     alternate: 'en_GB',
   },
@@ -20,40 +20,40 @@ export const es = {
     en: 'EN',
   },
   hero: {
-    eyebrow: 'Ciberseguridad DLP · Automatización segura · Pymes B2B (España)',
-    headline: 'Frena fugas de datos corporativos sin informes que se quedan en un cajón.',
+    eyebrow: 'Prevención de fuga de datos (DLP) y automatización segura · Pymes B2B en España',
+    headline: 'Cierra las fugas de datos de tu empresa sin depender de informes que nadie ejecuta.',
     subtext:
-      'Especialistas en Microsoft 365 y Purview; también auditamos Google Workspace, entornos híbridos y ERP. Diagnosticamos brechas DLP, implantamos controles reales y automatizamos tus procesos críticos con alcance, precio y calendario cerrados antes de empezar.',
+      'Tú marcas dónde se escapan tus datos y qué procesos manuales te frenan; nosotros diagnosticamos las brechas DLP en Microsoft 365, Google Workspace o tu ERP e implantamos controles reales con alcance, precio y calendario cerrados antes de empezar.',
     proof:
-      'Ingeniería ex-Santander (ciberseguridad), BME y Verisure · Liderazgo técnico CISSP · NDA y RGPD art. 28 desde el día 1.',
+      'Respaldo técnico: ingeniería ex-Santander (ciberseguridad), BME y Verisure · Liderazgo técnico CISSP · NDA y RGPD art. 28 desde el día 1.',
     ctaBooking: 'Reservar llamada técnica (30 min, sin coste)',
     ctaServices: 'Ver servicios y formatos',
   },
   services: {
-    title: 'Dos capacidades, un mismo criterio de ingeniería',
+    title: 'Protege tus datos y automatiza tu operación con un mismo criterio de ingeniería',
     subtitle:
-      'La seguridad sin ejecución es papel mojado. La automatización sin seguridad es una brecha abierta.',
+      'Primero cierras las fugas que ya tienes; después automatizas tus procesos críticos sin abrir nuevas vías de salida.',
     whatItSolvesLabel: 'Qué resuelve',
     deliverableLabel: 'Entregable concreto',
     backingLabel: 'Respaldo técnico',
     capabilities: [
       {
         id: 'dlp-m365',
-        title: 'Ciberseguridad & Prevención de Fuga de Datos (DLP / Microsoft 365)',
+        title: 'Ciberseguridad y Prevención de Fuga de Datos (DLP / Microsoft 365)',
         whatItSolves:
-          'Fugas silenciosas en SharePoint, OneDrive, Teams, Exchange y herramientas de IA: permisos heredados sin gobierno, enlaces públicos sin caducidad y datos confidenciales sin etiquetar.',
+          'Tu empresa expone datos sin saberlo en SharePoint, OneDrive, Teams, Exchange y herramientas de IA: permisos heredados sin gobierno, enlaces públicos sin caducidad y archivos confidenciales sin etiquetar.',
         deliverable:
           'Diagnóstico priorizado en modo lectura y hoja de ruta ejecutable con calendario cerrado, con implantación opcional en Microsoft Purview y controles anti-exfiltración en producción.',
         backing:
-          'Práctica liderada junto a especialista certificado CISSP con experiencia en auditorías de entornos Microsoft.',
+          'Práctica respaldada por un especialista certificado CISSP con experiencia en auditorías de entornos Microsoft.',
       },
       {
         id: 'secure-automation',
         title: 'Automatización Segura de Procesos e Integración ERP',
         whatItSolves:
-          'Procesos administrativos críticos que dependen de hojas de cálculo frágiles, copias manuales entre ERP y correo, o scripts sin auditoría ni control de accesos.',
+          'Tus procesos administrativos críticos dependen de hojas de cálculo frágiles, copias manuales entre ERP y correo, o scripts sin auditoría ni control de accesos.',
         deliverable:
-          'Software y automatizaciones a medida desplegadas en tu propia infraestructura, con código limpio, trazabilidad completa y 100 % de propiedad del cliente.',
+          'Software y automatizaciones a medida desplegadas en tu propia infraestructura, con código limpio, trazabilidad completa y 100 % de propiedad para tu empresa.',
         backing:
           'Ingeniería de software con más de 10 años en sistemas críticos y regulados, sin dependencias ocultas ni cajas negras.',
       },
@@ -90,7 +90,7 @@ export const es = {
   pricing: {
     title: 'Dos formatos de intervención. Alcance cerrado, sin bolsas de horas.',
     intro:
-      'Trabajamos con pymes de 25 a 250 empleados. Especialistas en Microsoft 365 y Purview, con alcance a medida para Google Workspace, entornos híbridos y ERP. Entregamos presupuesto y calendario cerrados en 48 h tras la sesión técnica de 30 minutos.',
+      'Tu pyme (entre 25 y 250 empleados) marca el alcance: auditamos Microsoft 365 y Purview, y también Google Workspace, entornos híbridos y ERP. Tras la sesión técnica de 30 minutos recibes presupuesto y calendario cerrados en 48 h.',
     diagnostic: {
       tag: 'Formato 01 · Diagnóstico',
       label: 'Diagnóstico de Fuga de Datos (DLP)',
@@ -134,7 +134,7 @@ export const es = {
     ],
   },
   about: {
-    title: 'Quién lidera la ingeniería',
+    title: 'Quién estará al frente de tu proyecto',
     name: 'Daniel Bueno',
     role: 'Fundador e Ingeniero de Software · RexiAI',
     location: 'España (trabajo en remoto y sesiones presenciales bajo proyecto)',
@@ -181,9 +181,9 @@ export const es = {
   booking: {
     title: 'Reserva una llamada técnica inicial (30 min, sin coste)',
     narrativeFree:
-      'Sin presentación comercial genérica. En 30 minutos revisamos tu entorno Microsoft 365, tus riesgos de fuga de datos (DLP) o el proceso interno a automatizar, y validamos si encaja en un proyecto de alcance cerrado.',
+      'Tu sesión técnica de 30 minutos, sin presentación comercial genérica: revisamos tu entorno Microsoft 365, tus riesgos de fuga de datos (DLP) o el proceso interno a automatizar, y validamos si encaja en un proyecto de alcance cerrado.',
     narrativePaid:
-      'Sesión técnica de 30 minutos sin presentación comercial genérica: revisamos tu entorno Microsoft 365, tus riesgos DLP o el proceso interno a automatizar y definimos una propuesta cerrada en 48 horas.',
+      'Tu sesión técnica de 30 minutos, sin presentación comercial genérica: revisamos tu entorno Microsoft 365, tus riesgos DLP o el proceso interno a automatizar y definimos una propuesta cerrada en 48 horas.',
     stepsFree: [
       'Elige hueco',
       'Revisamos tu entorno y prioridad',
@@ -267,7 +267,7 @@ export const es = {
   },
   contact: {
     title: '¿Prefieres escribirnos por correo corporativo?',
-    body: 'Indícanos brevemente tu empresa, tamaño aproximado del equipo y si el foco es diagnóstico DLP en Microsoft 365 o automatización interna. Respondemos en menos de 24 horas laborables.',
+    body: 'Cuéntanos brevemente tu empresa, tamaño aproximado del equipo y si el foco es diagnóstico DLP en Microsoft 365 o automatización interna. Respondemos en menos de 24 horas laborables.',
     cta: 'Enviar consulta por correo',
     email: 'info@rexi-ai.com',
   },
