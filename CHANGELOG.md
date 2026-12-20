@@ -1,3 +1,10 @@
+## [1.19.1](https://github.com/RexiAI/rexiAI/compare/v1.19.0...v1.19.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **landing:** center hero and section layout ([#148](https://github.com/RexiAI/rexiAI/issues/148)) ([825a31e](https://github.com/RexiAI/rexiAI/commit/825a31e24a0b3cb72aea61eaa868afb60c8c29f1))
+
 # [1.19.0](https://github.com/RexiAI/rexiAI/compare/v1.18.0...v1.19.0) (2026-12-20)
 
 
