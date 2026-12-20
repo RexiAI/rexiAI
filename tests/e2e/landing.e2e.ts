@@ -15,9 +15,11 @@ const TAG = 'landing'
 const SITE_URL = process.env.REXI_E2E_SITE_URL
 const TIMEOUT_MS = Number(process.env.REXI_E2E_TIMEOUT_MS || '45000')
 
-const ES_EYEBROW = 'Ciberseguridad DLP · Automatización segura · Pymes B2B (España)'
-const ES_HEADLINE = 'Frena fugas de datos corporativos sin informes que se quedan en un cajón.'
-const EN_HEADLINE = 'Stop corporate data leaks without reports that sit in a drawer.'
+const ES_EYEBROW = 'Prevención de fuga de datos (DLP) y automatización segura · Pymes B2B en España'
+const ES_HEADLINE =
+  'Cierra las fugas de datos de tu empresa sin depender de informes que nadie ejecuta.'
+const EN_HEADLINE =
+  'Close the data leaks in your company without relying on reports nobody executes.'
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -198,6 +200,16 @@ const PROBE = {
     return { rows: document.querySelectorAll('#services .example-row').length, texts: texts.length, multi: multi, misaligned: misaligned }
   })()`,
   aboutBio: `document.querySelector('#about .about__bio')?.textContent || ''`,
+  viewportFit: `(() => {
+    var cta = document.querySelector('#hero a.hero-cta--primary')
+    var rect = cta ? cta.getBoundingClientRect() : null
+    return {
+      innerWidth: window.innerWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      ctaWidth: rect ? rect.width : 0,
+      ctaHeight: rect ? rect.height : 0,
+    }
+  })()`,
 }
 
 const CLICK_PRIMARY_CTA = `(() => {
@@ -274,6 +286,21 @@ async function journey(page) {
     assert(
       lefts.misaligned === 0,
       `AC-022-01: wrapped example lines share one left x at ${width}px (${JSON.stringify(lefts)})`
+    )
+  }
+  await page.setViewport(1280)
+
+  // AC-026-14: responsive viewports have no horizontal overflow and CTA targets stay >=44px.
+  for (const width of [320, 375, 768, 1024, 1440]) {
+    await page.setViewport(width)
+    const fit = await page.evaluate(PROBE.viewportFit)
+    assert(
+      fit.scrollWidth <= fit.innerWidth,
+      `AC-026-14: no horizontal overflow at ${width}px (scrollWidth ${fit.scrollWidth}, innerWidth ${fit.innerWidth})`
+    )
+    assert(
+      fit.ctaWidth >= 44 && fit.ctaHeight >= 44,
+      `AC-026-14: hero CTA is at least 44x44 at ${width}px (${fit.ctaWidth}x${fit.ctaHeight})`
     )
   }
   await page.setViewport(1280)

@@ -4,7 +4,7 @@ export const en: Dictionary = {
   head: {
     title: 'RexiAI | Microsoft 365 DLP Cybersecurity & Secure Automation for B2B SMEs',
     description:
-      'Microsoft 365 Data Loss Prevention (DLP) audits and secure internal process automation for B2B SMEs in Spain. Engineering backed by Santander, BME, and Verisure experience alongside CISSP-certified technical leadership.',
+      'DLP audits in Microsoft 365 and secure automation so data does not leak out of your company. Diagnostics and real controls for B2B SMEs in Spain, backed by ex-Santander, BME, and Verisure engineering and CISSP-certified technical leadership.',
     locale: 'en_GB',
     alternate: 'es_ES',
   },
@@ -22,40 +22,40 @@ export const en: Dictionary = {
     en: 'EN',
   },
   hero: {
-    eyebrow: 'DLP Cybersecurity · Secure Automation · B2B SMEs (Spain)',
-    headline: 'Stop corporate data leaks without reports that sit in a drawer.',
+    eyebrow: 'Data loss prevention (DLP) and secure automation · B2B SMEs in Spain',
+    headline: 'Close the data leaks in your company without relying on reports nobody executes.',
     subtext:
-      'Specialists in Microsoft 365 and Purview; we also audit Google Workspace, hybrid environments, and ERPs. We diagnose DLP gaps, deploy real controls, and securely automate your critical processes with fixed scope, price, and schedule agreed before work starts.',
+      'You show us where your data leaks out and which manual processes slow you down; we diagnose DLP gaps across Microsoft 365, Google Workspace, or your ERP and deploy real controls with fixed scope, price, and schedule agreed before work starts.',
     proof:
-      'Ex-Santander (cybersecurity), BME & Verisure engineering · CISSP technical leadership · NDA & GDPR Art. 28 from day one.',
+      'Technical backing: Ex-Santander (cybersecurity), BME & Verisure engineering · CISSP technical leadership · NDA & GDPR Art. 28 from day one.',
     ctaBooking: 'Book a technical call (30 min, free)',
     ctaServices: 'View services and formats',
   },
   services: {
-    title: 'Two capabilities, one engineering standard',
+    title: 'Protect your data and automate your operations with one engineering standard',
     subtitle:
-      'Security without execution is paper compliance. Automation without security is an open breach.',
+      'First close the leaks you already have; then automate your critical processes without opening new exit routes.',
     whatItSolvesLabel: 'What it solves',
     deliverableLabel: 'Concrete deliverable',
     backingLabel: 'Technical backing',
     capabilities: [
       {
         id: 'dlp-m365',
-        title: 'Cybersecurity & Data Loss Prevention (DLP / Microsoft 365)',
+        title: 'Cybersecurity and Data Loss Prevention (DLP / Microsoft 365)',
         whatItSolves:
-          'Silent data leaks across SharePoint, OneDrive, Teams, Exchange, and AI tools: ungoverned inherited permissions, non-expiring external links, and unlabeled confidential records.',
+          'Your company exposes data without knowing it across SharePoint, OneDrive, Teams, Exchange, and AI tools: ungoverned inherited permissions, non-expiring external links, and unlabeled confidential records.',
         deliverable:
           'Read-only prioritized diagnostic and executable remediation roadmap on a fixed schedule, with optional production implementation in Microsoft Purview and anti-exfiltration controls.',
         backing:
-          'Practice led alongside a CISSP-certified specialist experienced in auditing Microsoft environments.',
+          'Practice backed by a CISSP-certified specialist experienced in auditing Microsoft environments.',
       },
       {
         id: 'secure-automation',
         title: 'Secure Process Automation & ERP Integration',
         whatItSolves:
-          'Critical back-office workflows trapped in fragile spreadsheets, manual copy-paste between ERP and email, or unmonitored scripts without access control.',
+          'Your critical back-office workflows depend on fragile spreadsheets, manual copy-paste between ERP and email, or unmonitored scripts without access control.',
         deliverable:
-          'Custom software and automations deployed on your own infrastructure, with clean code, end-to-end traceability, and 100% client ownership.',
+          'Custom software and automations deployed on your own infrastructure, with clean code, end-to-end traceability, and 100% ownership for your company.',
         backing:
           'Software engineering with 10+ years in regulated critical systems, with zero hidden vendor lock-in or black boxes.',
       },
@@ -92,7 +92,7 @@ export const en: Dictionary = {
   pricing: {
     title: 'Two engagement formats. Closed scope, no hourly retainers.',
     intro:
-      'We work with B2B SMEs of 25 to 250 employees. Specialists in Microsoft 365 and Purview, with tailored scope for Google Workspace, hybrid environments, and ERPs. Closed-scope proposal and schedule within 48 hours of the 30-minute technical session.',
+      'Your B2B SME (25 to 250 employees) sets the scope: we audit Microsoft 365 and Purview, plus Google Workspace, hybrid environments, and ERPs. After the 30-minute technical session you receive a closed-scope proposal and schedule within 48 hours.',
     diagnostic: {
       tag: 'Format 01 · Diagnostic',
       label: 'Data Loss Prevention (DLP) Diagnostic',
@@ -137,7 +137,7 @@ export const en: Dictionary = {
     ],
   },
   about: {
-    title: 'Who leads the engineering',
+    title: 'Who will lead your project',
     name: 'Daniel Bueno',
     role: 'Founder & Software Engineer · RexiAI',
     location: 'Spain (remote delivery and on-site project sessions)',
@@ -185,9 +185,9 @@ export const en: Dictionary = {
   booking: {
     title: 'Book an initial technical call (30 min, free)',
     narrativeFree:
-      'No generic sales pitch. In 30 minutes we review your Microsoft 365 environment, data loss (DLP) risks, or internal process to automate, and confirm whether it fits a closed-scope project.',
+      'Your 30-minute technical session with no generic sales pitch: we review your Microsoft 365 environment, data loss (DLP) risks, or internal process to automate, and confirm whether it fits a closed-scope project.',
     narrativePaid:
-      'A 30-minute technical session with no generic sales pitch: we review your Microsoft 365 environment, DLP risks, or internal process to automate and scope a closed proposal within 48 hours.',
+      'Your 30-minute technical session with no generic sales pitch: we review your Microsoft 365 environment, DLP risks, or internal process to automate and scope a closed proposal within 48 hours.',
     stepsFree: [
       'Pick a slot',
       'We review your environment and priority',
@@ -271,7 +271,7 @@ export const en: Dictionary = {
   },
   contact: {
     title: 'Prefer to reach out by corporate email?',
-    body: 'Share your company, approximate team size, and whether the focus is a Microsoft 365 DLP diagnostic or internal automation. We reply within one business day.',
+    body: 'Tell us briefly about your company, approximate team size, and whether the focus is a Microsoft 365 DLP diagnostic or internal automation. We reply within 24 business hours.',
     cta: 'Send technical inquiry',
     email: 'info@rexi-ai.com',
   },
