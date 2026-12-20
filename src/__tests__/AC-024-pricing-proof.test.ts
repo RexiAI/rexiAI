@@ -7,13 +7,13 @@ import { ALLOWED_AMOUNTS, amounts, fold, renderLanding, section } from './landin
 const PRICING_EXPECTATIONS = {
   es: {
     title: 'Dos formatos de intervención. Alcance cerrado, sin bolsas de horas.',
-    diagnosticFigure: 'Duración: 2 semanas',
-    implFigure: 'Duración: 4-6 semanas',
+    diagnosticFigure: 'Solo lectura · Alcance cerrado',
+    implFigure: 'En producción · Alcance cerrado',
   },
   en: {
     title: 'Two engagement formats. Closed scope, no hourly retainers.',
-    diagnosticFigure: 'Duration: 2 weeks',
-    implFigure: 'Duration: 4-6 weeks',
+    diagnosticFigure: 'Read-only · Closed scope',
+    implFigure: 'Production deployment · Closed scope',
   },
 } as const
 

@@ -23,7 +23,7 @@ export const es = {
     eyebrow: 'Ciberseguridad DLP · Automatización segura · Pymes B2B (España)',
     headline: 'Frena fugas de datos corporativos sin informes que se quedan en un cajón.',
     subtext:
-      'Especialistas en Microsoft 365 y Purview; también auditamos Google Workspace, entornos híbridos y ERP. En 10 días laborables diagnosticamos brechas DLP, implantamos controles reales y automatizamos tus procesos críticos con seguridad.',
+      'Especialistas en Microsoft 365 y Purview; también auditamos Google Workspace, entornos híbridos y ERP. Diagnosticamos brechas DLP, implantamos controles reales y automatizamos tus procesos críticos con alcance, precio y calendario cerrados antes de empezar.',
     proof:
       'Ingeniería ex-Santander (ciberseguridad), BME y Verisure · Liderazgo técnico CISSP · NDA y RGPD art. 28 desde el día 1.',
     ctaBooking: 'Reservar llamada técnica (30 min, sin coste)',
@@ -43,7 +43,7 @@ export const es = {
         whatItSolves:
           'Fugas silenciosas en SharePoint, OneDrive, Teams, Exchange y herramientas de IA: permisos heredados sin gobierno, enlaces públicos sin caducidad y datos confidenciales sin etiquetar.',
         deliverable:
-          'Diagnóstico priorizado y hoja de ruta ejecutable en 10 días laborables, con implantación opcional en Microsoft Purview y controles anti-exfiltración en producción.',
+          'Diagnóstico priorizado en modo lectura y hoja de ruta ejecutable con calendario cerrado, con implantación opcional en Microsoft Purview y controles anti-exfiltración en producción.',
         backing:
           'Práctica liderada junto a especialista certificado CISSP con experiencia en auditorías de entornos Microsoft.',
       },
@@ -90,22 +90,22 @@ export const es = {
   pricing: {
     title: 'Dos formatos de intervención. Alcance cerrado, sin bolsas de horas.',
     intro:
-      'Trabajamos con pymes de 25 a 250 empleados. Especialistas en Microsoft 365 y Purview, con alcance a medida para Google Workspace, entornos híbridos y ERP. Entregamos presupuesto cerrado en 24 h tras la sesión técnica de 30 minutos.',
+      'Trabajamos con pymes de 25 a 250 empleados. Especialistas en Microsoft 365 y Purview, con alcance a medida para Google Workspace, entornos híbridos y ERP. Entregamos presupuesto y calendario cerrados en 48 h tras la sesión técnica de 30 minutos.',
     diagnostic: {
-      tag: 'Formato 01 · 2 semanas',
+      tag: 'Formato 01 · Diagnóstico',
       label: 'Diagnóstico de Fuga de Datos (DLP)',
-      figure: 'Duración: 2 semanas',
+      figure: 'Solo lectura · Alcance cerrado',
       scope: 'Para empresas que necesitan saber dónde se fuga su información antes de tocar nada.',
-      note: 'Auditoría en modo lectura sobre correo, nube, permisos externos e IA generativa, informe ejecutivo y hoja de ruta priorizada. Especialidad nativa en Microsoft 365 / Purview; alcance definido en llamada para Google Workspace y entornos híbridos.',
+      note: 'Auditoría sin cambios en producción sobre correo, nube, permisos externos e IA generativa, con informe ejecutivo y hoja de ruta priorizada. Especialidad nativa en Microsoft 365 / Purview; alcance y calendario cerrados por escrito tras la llamada para Google Workspace y entornos híbridos.',
       cta: 'Solicitar sesión técnica',
     },
     implementation: {
-      tag: 'Formato 02 · 4-6 semanas',
+      tag: 'Formato 02 · Ejecución',
       label: 'Implementación DLP + Automatización Segura',
-      figure: 'Duración: 4-6 semanas',
+      figure: 'En producción · Alcance cerrado',
       scope:
         'Para equipos que quieren cerrar brechas reales y automatizar procesos críticos sin abrir nuevos riesgos.',
-      note: 'Despliegue nativo en Microsoft Purview / M365 o arquitectura adaptada a tu stack corporativo, automatización segura de flujos internos sin datos expuestos, documentación técnica y traspaso al equipo IT.',
+      note: 'Despliegue nativo en Microsoft Purview / M365 o arquitectura adaptada a tu stack corporativo, automatización segura de flujos internos sin datos expuestos, documentación técnica y traspaso al equipo IT. Precio y calendario cerrados antes de iniciar.',
       cta: 'Solicitar sesión técnica',
     },
     callout: {

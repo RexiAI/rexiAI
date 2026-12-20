@@ -36,7 +36,7 @@ function assertCapabilityCards(services: HTMLElement, locale: 'es' | 'en'): void
   const firstText = fold(cards[0].textContent ?? '')
   expect(firstText).toContain('dlp')
   expect(firstText).toContain('microsoft 365')
-  expect(firstText).toContain('10')
+  expect(firstText).toMatch(/calendario cerrado|fixed schedule/)
   expect(firstText).toContain('cissp')
 
   const secondText = fold(cards[1].textContent ?? '')
@@ -81,7 +81,7 @@ describe('AC-024-03 & AC-024-04: Hero and Services B2B rebrand', () => {
     const subtext = fold(hero.querySelector('.hero-subtext')?.textContent ?? '')
     expect(subtext).toContain('microsoft 365')
     expect(subtext).toContain('dlp')
-    expect(subtext).toContain('10 dias laborables')
+    expect(subtext).toContain('alcance, precio y calendario cerrados')
     const proof = fold(hero.querySelector('.hero-proof')?.textContent ?? '')
     expect(proof).toContain('santander')
     expect(proof).toContain('cissp')

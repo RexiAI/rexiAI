@@ -21,15 +21,15 @@ describe('AC-020 pricing', () => {
   it('AC-020-14: public pricing shows closed-scope B2B engagement formats with zero public prices in EN and ES', async () => {
     const enPage = await renderLanding({ locale: 'en' })
     const enPricing = section(enPage.container, 'pricing')
-    expect(enPricing.textContent).toContain('Duration: 2 weeks')
-    expect(enPricing.textContent).toContain('Duration: 4-6 weeks')
+    expect(enPricing.textContent).toContain('Read-only · Closed scope')
+    expect(enPricing.textContent).toContain('Production deployment · Closed scope')
     expect(enPricing.textContent).not.toMatch(/[€$]/)
 
     localStorage.setItem('rexi-locale', 'es')
     const esPage = await renderLanding()
     const esPricing = section(esPage.container, 'pricing')
-    expect(esPricing.textContent).toContain('Duración: 2 semanas')
-    expect(esPricing.textContent).toContain('Duración: 4-6 semanas')
+    expect(esPricing.textContent).toContain('Solo lectura · Alcance cerrado')
+    expect(esPricing.textContent).toContain('En producción · Alcance cerrado')
     expect(esPricing.textContent).not.toMatch(/[€$]/)
   })
 

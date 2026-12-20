@@ -251,12 +251,12 @@ async function journey(page) {
 
   // AC-020-25: closed-scope engagement formats without public prices, no 30 EUR, no USD.
   assert(
-    documentText.includes('Duración: 2 semanas'),
-    'AC-020-25: 2-week diagnostic format appears on the ES landing'
+    documentText.includes('Solo lectura · Alcance cerrado'),
+    'AC-020-25: read-only closed-scope diagnostic format appears on the ES landing'
   )
   assert(
-    documentText.includes('Duración: 4-6 semanas'),
-    'AC-020-25: 4-6 week implementation format appears on the ES landing'
+    documentText.includes('En producción · Alcance cerrado'),
+    'AC-020-25: production closed-scope implementation format appears on the ES landing'
   )
   assert(!documentText.includes('€'), 'AC-020-25: no public euro price on the ES landing')
   assert(!documentText.includes('$'), 'AC-020-25: no dollar sign on the ES landing')
@@ -329,8 +329,14 @@ async function journey(page) {
   assert(enTitle !== title, 'AC-020-27: the document title changes with the locale')
 
   const enText = await page.evaluate(PROBE.documentText)
-  assert(enText.includes('Duration: 2 weeks'), 'AC-020-25: EN landing shows 2-week format')
-  assert(enText.includes('Duration: 4-6 weeks'), 'AC-020-25: EN landing shows 4-6 week format')
+  assert(
+    enText.includes('Read-only · Closed scope'),
+    'AC-020-25: EN landing shows read-only closed-scope diagnostic format'
+  )
+  assert(
+    enText.includes('Production deployment · Closed scope'),
+    'AC-020-25: EN landing shows production closed-scope implementation format'
+  )
   assert(!enText.includes('€'), 'AC-020-25: no public euro price on the EN landing')
   assert(!enText.includes('$'), 'AC-020-25: no dollar sign on the EN landing')
 
