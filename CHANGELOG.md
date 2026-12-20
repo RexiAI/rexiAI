@@ -1,3 +1,10 @@
+# [1.19.0](https://github.com/RexiAI/rexiAI/compare/v1.18.0...v1.19.0) (2026-12-20)
+
+
+### Features
+
+* **026-customer-centric-responsive-landing:** implement 026-customer-centric-responsive-landing ([#147](https://github.com/RexiAI/rexiAI/issues/147)) ([f0a9ff7](https://github.com/RexiAI/rexiAI/commit/f0a9ff7c0dc94262a2f3ea4227b82d7e19c1d3d3))
+
 # [1.18.0](https://github.com/RexiAI/rexiAI/compare/v1.17.0...v1.18.0) (2026-12-20)
 
 
