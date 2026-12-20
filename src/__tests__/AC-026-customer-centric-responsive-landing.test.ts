@@ -79,7 +79,7 @@ function evidenceArtifact(rel: string): string {
 }
 
 function assertDesignLaws(): void {
-  const design = repoFile('specs/026-customer-centric-responsive-landing/15-design.md')
+  const design = evidenceArtifact('15-design.md')
   for (const heading of ['## Design Read', '## Dial Values', '## Design Laws']) {
     expect(design).toContain(heading)
   }
