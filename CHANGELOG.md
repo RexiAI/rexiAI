@@ -1,3 +1,10 @@
+# [1.17.0](https://github.com/RexiAI/rexiAI/compare/v1.16.0...v1.17.0) (2026-12-20)
+
+
+### Features
+
+* **024-b2b-dlp-automation-rebrand:** implement 024-b2b-dlp-automation-rebrand ([#145](https://github.com/RexiAI/rexiAI/issues/145)) ([228553f](https://github.com/RexiAI/rexiAI/commit/228553f71655b3e97be329ad23ee713fcb08c022))
+
 # [1.16.0](https://github.com/RexiAI/rexiAI/compare/v1.15.2...v1.16.0) (2026-12-10)
 
 
