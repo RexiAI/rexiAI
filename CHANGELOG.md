@@ -1,3 +1,10 @@
+# [1.18.0](https://github.com/RexiAI/rexiAI/compare/v1.17.0...v1.18.0) (2026-12-20)
+
+
+### Features
+
+* **025-remove-fixed-durations:** implement 025-remove-fixed-durations ([#146](https://github.com/RexiAI/rexiAI/issues/146)) ([61803c2](https://github.com/RexiAI/rexiAI/commit/61803c2296554ae0cfbbc25dacc25ec471062a39))
+
 # [1.17.0](https://github.com/RexiAI/rexiAI/compare/v1.16.0...v1.17.0) (2026-12-20)
 
 
