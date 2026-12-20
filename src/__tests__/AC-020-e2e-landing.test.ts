@@ -42,10 +42,10 @@ describe('AC-020 e2e landing registration', () => {
   it('AC-020-25: closed-scope engagement formats without public prices, no 30 EUR, no USD', () => {
     const src = journey()
     expect(src).toContain('AC-020-25')
-    expect(src).toContain('Duración: 2 semanas')
-    expect(src).toContain('Duración: 4-6 semanas')
-    expect(src).toContain('Duration: 2 weeks')
-    expect(src).toContain('Duration: 4-6 weeks')
+    expect(src).toContain('Solo lectura · Alcance cerrado')
+    expect(src).toContain('En producción · Alcance cerrado')
+    expect(src).toContain('Read-only · Closed scope')
+    expect(src).toContain('Production deployment · Closed scope')
     expect(src).toContain('30 EUR')
   })
 

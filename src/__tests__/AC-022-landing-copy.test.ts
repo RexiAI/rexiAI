@@ -58,8 +58,8 @@ describe('AC-022 landing copy', () => {
   it('AC-022-02-01: ES pricing figures use euros with NBSP', async () => {
     const { container } = await renderLanding({ locale: 'es' })
     const text = section(container, 'pricing').textContent ?? ''
-    expect(text).toContain('Duración: 2 semanas')
-    expect(text).toContain('Duración: 4-6 semanas')
+    expect(text).toContain('Solo lectura · Alcance cerrado')
+    expect(text).toContain('En producción · Alcance cerrado')
     expect(text).not.toMatch(/[€$]/)
   })
 
@@ -77,8 +77,8 @@ describe('AC-022 landing copy', () => {
   it('AC-022-02-04: EN uses closed-scope engagement formats and zero currency figures', async () => {
     const { container } = await renderLanding({ locale: 'en' })
     const text = container.textContent ?? ''
-    expect(text).toContain('Duration: 2 weeks')
-    expect(text).toContain('Duration: 4-6 weeks')
+    expect(text).toContain('Read-only · Closed scope')
+    expect(text).toContain('Production deployment · Closed scope')
     expect(text).not.toContain('$')
     expect(text).not.toContain('€')
   })

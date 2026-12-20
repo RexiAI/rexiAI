@@ -25,7 +25,7 @@ export const en: Dictionary = {
     eyebrow: 'DLP Cybersecurity · Secure Automation · B2B SMEs (Spain)',
     headline: 'Stop corporate data leaks without reports that sit in a drawer.',
     subtext:
-      'Specialists in Microsoft 365 and Purview; we also audit Google Workspace, hybrid environments, and ERPs. In 10 business days we diagnose DLP gaps, deploy real controls, and securely automate your critical processes.',
+      'Specialists in Microsoft 365 and Purview; we also audit Google Workspace, hybrid environments, and ERPs. We diagnose DLP gaps, deploy real controls, and securely automate your critical processes with fixed scope, price, and schedule agreed before work starts.',
     proof:
       'Ex-Santander (cybersecurity), BME & Verisure engineering · CISSP technical leadership · NDA & GDPR Art. 28 from day one.',
     ctaBooking: 'Book a technical call (30 min, free)',
@@ -45,7 +45,7 @@ export const en: Dictionary = {
         whatItSolves:
           'Silent data leaks across SharePoint, OneDrive, Teams, Exchange, and AI tools: ungoverned inherited permissions, non-expiring external links, and unlabeled confidential records.',
         deliverable:
-          'Prioritized diagnostic and executable remediation roadmap in 10 business days, with optional production implementation in Microsoft Purview and anti-exfiltration controls.',
+          'Read-only prioritized diagnostic and executable remediation roadmap on a fixed schedule, with optional production implementation in Microsoft Purview and anti-exfiltration controls.',
         backing:
           'Practice led alongside a CISSP-certified specialist experienced in auditing Microsoft environments.',
       },
@@ -92,23 +92,23 @@ export const en: Dictionary = {
   pricing: {
     title: 'Two engagement formats. Closed scope, no hourly retainers.',
     intro:
-      'We work with B2B SMEs of 25 to 250 employees. Specialists in Microsoft 365 and Purview, with tailored scope for Google Workspace, hybrid environments, and ERPs. Closed-scope proposal within 24 hours of the 30-minute technical session.',
+      'We work with B2B SMEs of 25 to 250 employees. Specialists in Microsoft 365 and Purview, with tailored scope for Google Workspace, hybrid environments, and ERPs. Closed-scope proposal and schedule within 48 hours of the 30-minute technical session.',
     diagnostic: {
-      tag: 'Format 01 · 2 weeks',
+      tag: 'Format 01 · Diagnostic',
       label: 'Data Loss Prevention (DLP) Diagnostic',
-      figure: 'Duration: 2 weeks',
+      figure: 'Read-only · Closed scope',
       scope:
         'For companies that need to know where sensitive data can leak before changing anything.',
-      note: 'Read-only audit across email, cloud storage, external permissions, and generative AI, with an executive report and prioritized roadmap. Native specialty in Microsoft 365 / Purview; scope defined on the call for Google Workspace and hybrid environments.',
+      note: 'Zero-change audit across email, cloud storage, external permissions, and generative AI, delivering an executive report and prioritized roadmap. Native specialty in Microsoft 365 / Purview; scope and schedule locked in writing after the call for Google Workspace and hybrid environments.',
       cta: 'Request technical session',
     },
     implementation: {
-      tag: 'Format 02 · 4-6 weeks',
+      tag: 'Format 02 · Execution',
       label: 'DLP Implementation + Secure Automation',
-      figure: 'Duration: 4-6 weeks',
+      figure: 'Production deployment · Closed scope',
       scope:
         'For teams ready to close real gaps and automate critical processes without opening new risks.',
-      note: 'Native deployment in Microsoft Purview / M365 or architecture tailored to your corporate stack, secure internal workflow automation without exposed data, technical documentation, and IT handover.',
+      note: 'Native deployment in Microsoft Purview / M365 or architecture tailored to your corporate stack, secure internal workflow automation without exposed data, technical documentation, and IT handover. Fixed price and schedule agreed before kickoff.',
       cta: 'Request technical session',
     },
     callout: {

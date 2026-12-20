@@ -52,7 +52,7 @@ describe('AC-011', () => {
     await waitFor(() =>
       expect(screen.getAllByText(/Sesión técnica de 30 minutos/i).length).toBeGreaterThan(0)
     )
-    expect(screen.getAllByText(/Duración: 2 semanas/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/Solo lectura · Alcance cerrado/i).length).toBeGreaterThan(0)
     expect(document.body.textContent).not.toMatch(/30 EUR|por hora|[€$]/i)
   })
 

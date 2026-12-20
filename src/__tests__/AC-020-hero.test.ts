@@ -52,7 +52,7 @@ describe('AC-020 hero', () => {
     )
     expect(enSubtext).toContain('microsoft 365')
     expect(enSubtext).toContain('dlp')
-    expect(enSubtext).toContain('10 business days')
+    expect(enSubtext).toContain('fixed scope, price, and schedule')
 
     localStorage.setItem('rexi-locale', 'es')
     const esPage = await renderLanding()
@@ -61,7 +61,7 @@ describe('AC-020 hero', () => {
     )
     expect(esSubtext).toContain('microsoft 365')
     expect(esSubtext).toContain('dlp')
-    expect(esSubtext).toContain('10 dias laborables')
+    expect(esSubtext).toContain('alcance, precio y calendario cerrados')
   })
 
   it('AC-020-04: the hero targets B2B SMEs in Spain with zero Salamanca or Miami', async () => {
