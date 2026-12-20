@@ -16,8 +16,8 @@ const SITE_URL = process.env.REXI_E2E_SITE_URL
 const TIMEOUT_MS = Number(process.env.REXI_E2E_TIMEOUT_MS || '45000')
 
 const ES_EYEBROW = 'Ciberseguridad DLP · Automatización segura · Pymes B2B (España)'
-const ES_HEADLINE = 'Frena fugas de datos en Microsoft 365 sin informes que se quedan en un cajón.'
-const EN_HEADLINE = 'Stop data leaks in Microsoft 365 without reports that sit in a drawer.'
+const ES_HEADLINE = 'Frena fugas de datos corporativos sin informes que se quedan en un cajón.'
+const EN_HEADLINE = 'Stop corporate data leaks without reports that sit in a drawer.'
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 

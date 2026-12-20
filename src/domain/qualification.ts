@@ -7,8 +7,8 @@ export const NOTES_MAX_LENGTH = 400
 export const COMPANY_SIZES = ['under_25', '25_50', '51_150', '151_250', 'over_250'] as const
 export type CompanySize = (typeof COMPANY_SIZES)[number]
 
-export const M365_OPTIONS = ['yes', 'migrating', 'no', 'unsure'] as const
-export type UsesM365 = (typeof M365_OPTIONS)[number]
+export const ENVIRONMENT_OPTIONS = ['m365', 'google_workspace', 'hybrid_erp', 'other'] as const
+export type WorkEnvironment = (typeof ENVIRONMENT_OPTIONS)[number]
 
 export const PRIMARY_NEEDS = ['dlp_audit', 'compliance', 'automation', 'both'] as const
 export type PrimaryNeed = (typeof PRIMARY_NEEDS)[number]
@@ -16,19 +16,19 @@ export type PrimaryNeed = (typeof PRIMARY_NEEDS)[number]
 export interface BookingQualification {
   company: string
   companySize: CompanySize
-  usesM365: UsesM365
+  environment: WorkEnvironment
   primaryNeed: PrimaryNeed
   notes?: string
 }
 
 export interface QualificationSummary {
-  status: 'QUALIFIED' | 'REVIEW'
+  status: 'QUALIFIED' | 'QUALIFIED_CUSTOM_STACK' | 'REVIEW'
   flags: string[]
   mxToolboxUrl: string
 }
 
 const QUALIFIED_SIZES = new Set<CompanySize>(['25_50', '51_150', '151_250'])
-const QUALIFIED_M365 = new Set<UsesM365>(['yes', 'migrating'])
+const CUSTOM_STACKS = new Set<WorkEnvironment>(['google_workspace', 'hybrid_erp'])
 const FREE_EMAIL_DOMAINS = new Set([
   'gmail.com',
   'googlemail.com',
@@ -52,11 +52,11 @@ const SIZE_LABELS: Record<CompanySize, string> = {
   over_250: '> 250 empleados',
 }
 
-const M365_LABELS: Record<UsesM365, string> = {
-  yes: 'Sí, Microsoft 365',
-  migrating: 'En migración / híbrido',
-  no: 'No (Google Workspace u otro)',
-  unsure: 'No estoy seguro',
+const ENVIRONMENT_LABELS: Record<WorkEnvironment, string> = {
+  m365: 'Microsoft 365',
+  google_workspace: 'Google Workspace',
+  hybrid_erp: 'Entorno híbrido (nube + servidores propios / ERP)',
+  other: 'Otro',
 }
 
 const NEED_LABELS: Record<PrimaryNeed, string> = {
@@ -80,9 +80,14 @@ function collectFlags(domain: string, q: BookingQualification): string[] {
   const flags: string[] = []
   if (q.companySize === 'under_25') flags.push('<25')
   if (q.companySize === 'over_250') flags.push('>250')
-  if (!QUALIFIED_M365.has(q.usesM365)) flags.push('NO_M365')
+  if (q.environment === 'other') flags.push('OTHER_STACK')
   if (domain && FREE_EMAIL_DOMAINS.has(domain)) flags.push('FREE_EMAIL')
   return flags
+}
+
+function resolveStatus(q: BookingQualification, flags: string[]): QualificationSummary['status'] {
+  if (!QUALIFIED_SIZES.has(q.companySize) || flags.length > 0) return 'REVIEW'
+  return CUSTOM_STACKS.has(q.environment) ? 'QUALIFIED_CUSTOM_STACK' : 'QUALIFIED'
 }
 
 export function evaluateQualification(
@@ -91,8 +96,7 @@ export function evaluateQualification(
 ): QualificationSummary {
   const domain = emailDomain(email)
   const flags = collectFlags(domain, q)
-  const isIcp = QUALIFIED_SIZES.has(q.companySize) && QUALIFIED_M365.has(q.usesM365)
-  const status = isIcp && flags.length === 0 ? 'QUALIFIED' : 'REVIEW'
+  const status = resolveStatus(q, flags)
   const mxToolboxUrl = domain
     ? `https://mxtoolbox.com/SuperTool.aspx?action=mx%3a${encodeURIComponent(domain)}`
     : ''
@@ -105,6 +109,9 @@ export function qualificationSubject(email: string, q: BookingQualification): st
   if (summary.status === 'QUALIFIED') {
     return `[QUALIFIED] Nueva sesión: ${q.company} (${sizeLabel})`
   }
+  if (summary.status === 'QUALIFIED_CUSTOM_STACK') {
+    return `[QUALIFIED - STACK A MEDIDA] Nueva sesión: ${q.company} (${sizeLabel})`
+  }
   const flagText = summary.flags.length > 0 ? `: ${summary.flags.join(', ')}` : ''
   return `[REVIEW${flagText}] Nueva sesión: ${q.company} (${sizeLabel})`
 }
@@ -114,7 +121,7 @@ export function qualificationEmailRows(email: string, q: BookingQualification): 
   const rows: BodyLine[] = [
     { label: 'Empresa', value: q.company },
     { label: 'Tamaño', value: SIZE_LABELS[q.companySize] },
-    { label: 'Microsoft 365', value: M365_LABELS[q.usesM365] },
+    { label: 'Entorno principal', value: ENVIRONMENT_LABELS[q.environment] },
     { label: 'Motivo principal', value: NEED_LABELS[q.primaryNeed] },
   ]
   if (q.notes) rows.push({ label: 'Contexto', value: q.notes })

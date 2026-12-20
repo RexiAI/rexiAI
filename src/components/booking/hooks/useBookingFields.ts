@@ -14,7 +14,7 @@ export function useBookingFields() {
   const [name, setName] = useState('')
   const [company, setCompany] = useState('')
   const [companySize, setCompanySize] = useState('')
-  const [usesM365, setUsesM365] = useState('')
+  const [environment, setEnvironment] = useState('')
   const [primaryNeed, setPrimaryNeed] = useState('')
   const [notes, setNotes] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -22,7 +22,7 @@ export function useBookingFields() {
   const [conflictError, setConflictError] = useState('')
   const [confirmation, setConfirmation] = useState<ConfirmationState | null>(null)
   // prettier-ignore
-  return { date, setDate, selectedSlot, setSelectedSlot, hours, setHours, email, setEmail, name, setName, company, setCompany, companySize, setCompanySize, usesM365, setUsesM365, primaryNeed, setPrimaryNeed, notes, setNotes, errors, setErrors, submitting, setSubmitting, conflictError, setConflictError, confirmation, setConfirmation }
+  return { date, setDate, selectedSlot, setSelectedSlot, hours, setHours, email, setEmail, name, setName, company, setCompany, companySize, setCompanySize, environment, setEnvironment, primaryNeed, setPrimaryNeed, notes, setNotes, errors, setErrors, submitting, setSubmitting, conflictError, setConflictError, confirmation, setConfirmation }
 }
 
 export type BookingFields = ReturnType<typeof useBookingFields>

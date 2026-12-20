@@ -1,6 +1,6 @@
 import {
   COMPANY_SIZES,
-  M365_OPTIONS,
+  ENVIRONMENT_OPTIONS,
   NOTES_MAX_LENGTH,
   PRIMARY_NEEDS,
 } from '../../domain/qualification'
@@ -152,13 +152,13 @@ export function BookingLayout({
           options={toOptions(COMPANY_SIZES, dict.booking.form.companySizeOptions)}
         />
         <SelectField
-          fieldId="usesM365"
-          value={fields.usesM365}
-          onChange={fields.setUsesM365}
-          error={fields.errors['usesM365']}
-          label={dict.booking.form.usesM365Label}
-          placeholder={dict.booking.form.usesM365Placeholder}
-          options={toOptions(M365_OPTIONS, dict.booking.form.usesM365Options)}
+          fieldId="environment"
+          value={fields.environment}
+          onChange={fields.setEnvironment}
+          error={fields.errors['environment']}
+          label={dict.booking.form.environmentLabel}
+          placeholder={dict.booking.form.environmentPlaceholder}
+          options={toOptions(ENVIRONMENT_OPTIONS, dict.booking.form.environmentOptions)}
         />
         <SelectField
           fieldId="primaryNeed"

@@ -9,13 +9,13 @@ import {
   COMPANY_MAX_LENGTH,
   COMPANY_MIN_LENGTH,
   COMPANY_SIZES,
-  M365_OPTIONS,
+  ENVIRONMENT_OPTIONS,
   NOTES_MAX_LENGTH,
   PRIMARY_NEEDS,
   type BookingQualification,
   type CompanySize,
   type PrimaryNeed,
-  type UsesM365,
+  type WorkEnvironment,
 } from '../../src/domain/qualification.js'
 import { isValidEmail, NAME_MAX_LENGTH } from '../../src/domain/validation.js'
 import { getWindowsForDate, isCovered } from '../bookings/calendar.js'
@@ -151,15 +151,15 @@ function trimmedField(raw: unknown, max: number): string {
 function extractQualification(b: Record<string, unknown>): BookingQualification | undefined {
   const company = trimmedField(b.company, COMPANY_MAX_LENGTH)
   const companySize = pickEnum<CompanySize>(b.companySize, COMPANY_SIZES)
-  const usesM365 = pickEnum<UsesM365>(b.usesM365, M365_OPTIONS)
+  const environment = pickEnum<WorkEnvironment>(b.environment, ENVIRONMENT_OPTIONS)
   const primaryNeed = pickEnum<PrimaryNeed>(b.primaryNeed, PRIMARY_NEEDS)
-  if (company.length < COMPANY_MIN_LENGTH || !companySize || !usesM365 || !primaryNeed) {
+  if (company.length < COMPANY_MIN_LENGTH || !companySize || !environment || !primaryNeed) {
     return undefined
   }
   const notes = trimmedField(b.notes, NOTES_MAX_LENGTH)
   return notes
-    ? { company, companySize, usesM365, primaryNeed, notes }
-    : { company, companySize, usesM365, primaryNeed }
+    ? { company, companySize, environment, primaryNeed, notes }
+    : { company, companySize, environment, primaryNeed }
 }
 
 function extractBookingFields(body: unknown): {

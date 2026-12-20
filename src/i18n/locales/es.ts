@@ -21,9 +21,9 @@ export const es = {
   },
   hero: {
     eyebrow: 'Ciberseguridad DLP · Automatización segura · Pymes B2B (España)',
-    headline: 'Frena fugas de datos en Microsoft 365 sin informes que se quedan en un cajón.',
+    headline: 'Frena fugas de datos corporativos sin informes que se quedan en un cajón.',
     subtext:
-      'Auditamos SharePoint, Teams, correo y uso de IA en 10 días laborables, implantamos controles DLP en Microsoft Purview y automatizamos tus procesos críticos con seguridad.',
+      'Especialistas en Microsoft 365 y Purview; también auditamos Google Workspace, entornos híbridos y ERP. En 10 días laborables diagnosticamos brechas DLP, implantamos controles reales y automatizamos tus procesos críticos con seguridad.',
     proof:
       'Ingeniería ex-Santander (ciberseguridad), BME y Verisure · Liderazgo técnico CISSP · NDA y RGPD art. 28 desde el día 1.',
     ctaBooking: 'Reservar llamada técnica (30 min, sin coste)',
@@ -90,13 +90,13 @@ export const es = {
   pricing: {
     title: 'Dos formatos de intervención. Alcance cerrado, sin bolsas de horas.',
     intro:
-      'Trabajamos con pymes de 25 a 250 empleados en Microsoft 365. Entregamos presupuesto cerrado en 24 h tras la sesión técnica de 30 minutos, en función del número de usuarios, licencias y alcance.',
+      'Trabajamos con pymes de 25 a 250 empleados. Especialistas en Microsoft 365 y Purview, con alcance a medida para Google Workspace, entornos híbridos y ERP. Entregamos presupuesto cerrado en 24 h tras la sesión técnica de 30 minutos.',
     diagnostic: {
       tag: 'Formato 01 · 2 semanas',
-      label: 'Diagnóstico DLP y Seguridad Microsoft 365',
+      label: 'Diagnóstico de Fuga de Datos (DLP)',
       figure: 'Duración: 2 semanas',
       scope: 'Para empresas que necesitan saber dónde se fuga su información antes de tocar nada.',
-      note: 'Auditoría de permisos y compartición en SharePoint, Teams y OneDrive, evaluación de políticas Microsoft Purview DLP y exposición ante IA/Copilot, informe ejecutivo y hoja de ruta priorizada. Presupuesto cerrado según usuarios y licencias.',
+      note: 'Auditoría en modo lectura sobre correo, nube, permisos externos e IA generativa, informe ejecutivo y hoja de ruta priorizada. Especialidad nativa en Microsoft 365 / Purview; alcance definido en llamada para Google Workspace y entornos híbridos.',
       cta: 'Solicitar sesión técnica',
     },
     implementation: {
@@ -105,12 +105,12 @@ export const es = {
       figure: 'Duración: 4-6 semanas',
       scope:
         'Para equipos que quieren cerrar brechas reales y automatizar procesos críticos sin abrir nuevos riesgos.',
-      note: 'Configuración de Microsoft Purview DLP y controles de acceso, automatización segura de flujos internos sin datos expuestos, documentación técnica y traspaso al equipo IT. Presupuesto cerrado según alcance y procesos.',
+      note: 'Despliegue nativo en Microsoft Purview / M365 o arquitectura adaptada a tu stack corporativo, automatización segura de flujos internos sin datos expuestos, documentación técnica y traspaso al equipo IT.',
       cta: 'Solicitar sesión técnica',
     },
     callout: {
       title: '¿Para quién no es este servicio?',
-      body: 'Si tu empresa tiene menos de 25 empleados, no utiliza Microsoft 365 o buscas mantenimiento IT reactivo, no somos el proveedor adecuado.',
+      body: 'Si tu empresa tiene menos de 25 empleados, buscas soporte IT reactivo del día a día o solo necesitas un PDF para «cumplir el trámite» sin corregir brechas reales, no somos el proveedor adecuado.',
     },
   },
   proof: {
@@ -230,13 +230,13 @@ export const es = {
         '151_250': '151-250 empleados',
         over_250: '> 250 empleados',
       },
-      usesM365Label: '¿Usáis Microsoft 365?',
-      usesM365Placeholder: 'Selecciona una opción',
-      usesM365Options: {
-        yes: 'Sí, Microsoft 365',
-        migrating: 'En migración / híbrido',
-        no: 'No (Google Workspace u otro)',
-        unsure: 'No estoy seguro',
+      environmentLabel: '¿Cuál es vuestro entorno principal de trabajo y datos?',
+      environmentPlaceholder: 'Selecciona vuestro entorno',
+      environmentOptions: {
+        m365: 'Microsoft 365 (SharePoint, Teams, correo)',
+        google_workspace: 'Google Workspace (Drive, correo)',
+        hybrid_erp: 'Entorno híbrido (nube + servidores propios / ERP)',
+        other: 'Otro entorno',
       },
       primaryNeedLabel: 'Motivo principal',
       primaryNeedPlaceholder: 'Selecciona una prioridad',

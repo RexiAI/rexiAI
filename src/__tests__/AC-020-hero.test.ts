@@ -50,7 +50,7 @@ describe('AC-020 hero', () => {
     const enSubtext = fold(
       section(enPage.container, 'hero').querySelector('.hero-subtext')?.textContent ?? ''
     )
-    expect(enSubtext).toContain('microsoft purview')
+    expect(enSubtext).toContain('microsoft 365')
     expect(enSubtext).toContain('dlp')
     expect(enSubtext).toContain('10 business days')
 
@@ -59,7 +59,7 @@ describe('AC-020 hero', () => {
     const esSubtext = fold(
       section(esPage.container, 'hero').querySelector('.hero-subtext')?.textContent ?? ''
     )
-    expect(esSubtext).toContain('microsoft purview')
+    expect(esSubtext).toContain('microsoft 365')
     expect(esSubtext).toContain('dlp')
     expect(esSubtext).toContain('10 dias laborables')
   })

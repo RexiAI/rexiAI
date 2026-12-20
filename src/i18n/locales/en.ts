@@ -23,9 +23,9 @@ export const en: Dictionary = {
   },
   hero: {
     eyebrow: 'DLP Cybersecurity · Secure Automation · B2B SMEs (Spain)',
-    headline: 'Stop data leaks in Microsoft 365 without reports that sit in a drawer.',
+    headline: 'Stop corporate data leaks without reports that sit in a drawer.',
     subtext:
-      'We audit SharePoint, Teams, email, and AI usage in 10 business days, deploy Microsoft Purview DLP controls, and securely automate your critical processes.',
+      'Specialists in Microsoft 365 and Purview; we also audit Google Workspace, hybrid environments, and ERPs. In 10 business days we diagnose DLP gaps, deploy real controls, and securely automate your critical processes.',
     proof:
       'Ex-Santander (cybersecurity), BME & Verisure engineering · CISSP technical leadership · NDA & GDPR Art. 28 from day one.',
     ctaBooking: 'Book a technical call (30 min, free)',
@@ -92,14 +92,14 @@ export const en: Dictionary = {
   pricing: {
     title: 'Two engagement formats. Closed scope, no hourly retainers.',
     intro:
-      'We work with B2B SMEs of 25 to 250 employees on Microsoft 365. We deliver a closed-scope proposal within 24 hours of the 30-minute technical session, based on user count, licensing, and scope.',
+      'We work with B2B SMEs of 25 to 250 employees. Specialists in Microsoft 365 and Purview, with tailored scope for Google Workspace, hybrid environments, and ERPs. Closed-scope proposal within 24 hours of the 30-minute technical session.',
     diagnostic: {
       tag: 'Format 01 · 2 weeks',
-      label: 'Microsoft 365 DLP & Security Diagnostic',
+      label: 'Data Loss Prevention (DLP) Diagnostic',
       figure: 'Duration: 2 weeks',
       scope:
         'For companies that need to know where sensitive data can leak before changing anything.',
-      note: 'Permission and sharing audit across SharePoint, Teams, and OneDrive, Microsoft Purview DLP policy review and AI/Copilot exposure check, executive report, and prioritized roadmap. Closed-scope quote based on users and licenses.',
+      note: 'Read-only audit across email, cloud storage, external permissions, and generative AI, with an executive report and prioritized roadmap. Native specialty in Microsoft 365 / Purview; scope defined on the call for Google Workspace and hybrid environments.',
       cta: 'Request technical session',
     },
     implementation: {
@@ -108,12 +108,12 @@ export const en: Dictionary = {
       figure: 'Duration: 4-6 weeks',
       scope:
         'For teams ready to close real gaps and automate critical processes without opening new risks.',
-      note: 'Production Microsoft Purview DLP and access-control configuration, secure internal workflow automation without exposed data, technical documentation, and IT handover. Closed-scope quote based on scope and processes.',
+      note: 'Native deployment in Microsoft Purview / M365 or architecture tailored to your corporate stack, secure internal workflow automation without exposed data, technical documentation, and IT handover.',
       cta: 'Request technical session',
     },
     callout: {
       title: 'Who is this service not for?',
-      body: 'If your company has fewer than 25 employees, does not use Microsoft 365, or is looking for reactive IT support, we are not the right fit.',
+      body: 'If your company has fewer than 25 employees, is looking for reactive day-to-day IT support, or only wants a compliance PDF without fixing real gaps, we are not the right fit.',
     },
   },
   proof: {
@@ -234,13 +234,13 @@ export const en: Dictionary = {
         '151_250': '151-250 employees',
         over_250: '> 250 employees',
       },
-      usesM365Label: 'Do you use Microsoft 365?',
-      usesM365Placeholder: 'Select an option',
-      usesM365Options: {
-        yes: 'Yes, Microsoft 365',
-        migrating: 'Migrating / hybrid',
-        no: 'No (Google Workspace or other)',
-        unsure: 'Not sure',
+      environmentLabel: 'What is your primary work and data environment?',
+      environmentPlaceholder: 'Select your environment',
+      environmentOptions: {
+        m365: 'Microsoft 365 (SharePoint, Teams, email)',
+        google_workspace: 'Google Workspace (Drive, Gmail)',
+        hybrid_erp: 'Hybrid environment (cloud + on-premise / ERP)',
+        other: 'Other environment',
       },
       primaryNeedLabel: 'Primary need',
       primaryNeedPlaceholder: 'Select a priority',

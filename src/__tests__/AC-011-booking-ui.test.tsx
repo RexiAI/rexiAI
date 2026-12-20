@@ -92,8 +92,8 @@ describe('AC-011', () => {
     fireEvent.change(document.getElementById('booking-companySize') as HTMLSelectElement, {
       target: { value: '51_150' },
     })
-    fireEvent.change(document.getElementById('booking-usesM365') as HTMLSelectElement, {
-      target: { value: 'yes' },
+    fireEvent.change(document.getElementById('booking-environment') as HTMLSelectElement, {
+      target: { value: 'm365' },
     })
     fireEvent.change(document.getElementById('booking-primaryNeed') as HTMLSelectElement, {
       target: { value: 'dlp_audit' },

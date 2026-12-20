@@ -26,7 +26,7 @@ async function postBooking(payload: {
   locale: Locale
   company?: string
   companySize?: string
-  usesM365?: string
+  environment?: string
   primaryNeed?: string
   notes?: string
 }) {
@@ -84,7 +84,7 @@ function qualificationPayload(fields: BookingFields) {
   return {
     ...(company ? { company } : {}),
     ...(fields.companySize ? { companySize: fields.companySize } : {}),
-    ...(fields.usesM365 ? { usesM365: fields.usesM365 } : {}),
+    ...(fields.environment ? { environment: fields.environment } : {}),
     ...(fields.primaryNeed ? { primaryNeed: fields.primaryNeed } : {}),
     ...(notes ? { notes } : {}),
   }
@@ -124,7 +124,7 @@ async function runBookingSubmit(
     name: fields.name,
     company: fields.company,
     companySize: fields.companySize,
-    usesM365: fields.usesM365,
+    environment: fields.environment,
     primaryNeed: fields.primaryNeed,
     notes: fields.notes,
   })

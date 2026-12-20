@@ -63,14 +63,14 @@ function notesError(dict: Dictionary, notes?: string): string | undefined {
     : undefined
 }
 
-const REQUIRED_QUAL_KEYS = ['companySize', 'usesM365', 'primaryNeed'] as const
+const REQUIRED_QUAL_KEYS = ['companySize', 'environment', 'primaryNeed'] as const
 
 function qualificationErrors(
   dict: Dictionary,
   v: {
     company?: string
     companySize?: string
-    usesM365?: string
+    environment?: string
     primaryNeed?: string
     notes?: string
   }
@@ -96,7 +96,7 @@ export function validateBookingForm(
     name: string
     company?: string
     companySize?: string
-    usesM365?: string
+    environment?: string
     primaryNeed?: string
     notes?: string
   }

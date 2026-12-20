@@ -76,10 +76,10 @@ describe('AC-024-03 & AC-024-04: Hero and Services B2B rebrand', () => {
     const headings = container.querySelectorAll('h1')
     expect(headings).toHaveLength(1)
     expect(headings[0].textContent).toBe(
-      'Frena fugas de datos en Microsoft 365 sin informes que se quedan en un cajón.'
+      'Frena fugas de datos corporativos sin informes que se quedan en un cajón.'
     )
     const subtext = fold(hero.querySelector('.hero-subtext')?.textContent ?? '')
-    expect(subtext).toContain('microsoft purview')
+    expect(subtext).toContain('microsoft 365')
     expect(subtext).toContain('dlp')
     expect(subtext).toContain('10 dias laborables')
     const proof = fold(hero.querySelector('.hero-proof')?.textContent ?? '')

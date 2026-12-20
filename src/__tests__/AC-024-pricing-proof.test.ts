@@ -36,8 +36,8 @@ function assertPricingCards(pricing: HTMLElement, locale: 'es' | 'en'): void {
   expect(textOf(cells[0], '.pricing__figure')).toBe(expected.diagnosticFigure)
 
   const featuredText = fold(cells[0].textContent ?? '')
-  expect(featuredText).toContain('sharepoint')
   expect(featuredText).toContain('purview')
+  expect(featuredText).toContain('google workspace')
   expect(cells[0].querySelector('a.pricing__cta')?.getAttribute('href')).toBe('#booking')
 
   expect(textOf(cells[1], '.pricing__figure')).toBe(expected.implFigure)
@@ -106,7 +106,8 @@ describe('AC-024-05 & AC-024-06: Pricing and Proof B2B rebrand', () => {
       expect(callout).not.toBeNull()
       const text = fold(callout?.textContent ?? '')
       expect(text).toContain('25')
-      expect(text).toContain('microsoft 365')
+      expect(text).toContain('pdf')
+      expect(text).not.toContain('microsoft 365')
       vi.unstubAllGlobals()
     }
   })
