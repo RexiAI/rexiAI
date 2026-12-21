@@ -1,3 +1,10 @@
+# [1.20.0](https://github.com/RexiAI/rexiAI/compare/v1.19.1...v1.20.0) (2026-12-21)
+
+
+### Features
+
+* **028-remove-technical-remediation-example:** implement 028-remove-technical-remediation-example ([#149](https://github.com/RexiAI/rexiAI/issues/149)) ([fa36423](https://github.com/RexiAI/rexiAI/commit/fa36423d52c03e3474fe6423e98bd66b85037b70))
+
 ## [1.19.1](https://github.com/RexiAI/rexiAI/compare/v1.19.0...v1.19.1) (2026-12-20)
 
 
