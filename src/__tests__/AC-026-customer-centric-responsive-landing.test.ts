@@ -163,11 +163,7 @@ describe('AC-026 customer-centric responsive landing', () => {
       expect(intro).toMatch(/tu|tus|your/i)
       expect(intro).not.toMatch(/Especialistas en|Specialists in/)
       expect(dict.services.capabilities.map((c) => c.id)).toEqual(['dlp-m365', 'secure-automation'])
-      expect(dict.services.examples.map((e) => e.id)).toEqual([
-        'dlp-control',
-        'technical-remediation',
-        'erp-operations',
-      ])
+      expect(dict.services.examples.map((e) => e.id)).toEqual(['dlp-control', 'erp-operations'])
       const dlp = fold(JSON.stringify(dict.services.capabilities[0]))
       for (const term of ['microsoft 365', 'dlp', 'purview', 'cissp']) expect(dlp).toContain(term)
       const erp = fold(JSON.stringify(dict.services.capabilities[1]))

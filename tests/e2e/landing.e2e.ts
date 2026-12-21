@@ -280,8 +280,8 @@ async function journey(page) {
     await page.setViewport(width)
     const lefts = await page.evaluate(PROBE.exampleTextLefts)
     assert(
-      lefts.rows === 3,
-      `AC-022-01: three B2B example rows render at ${width}px (got ${lefts.rows})`
+      lefts.rows === 2,
+      `AC-022-01: two B2B example rows render at ${width}px (got ${lefts.rows})`
     )
     assert(
       lefts.misaligned === 0,

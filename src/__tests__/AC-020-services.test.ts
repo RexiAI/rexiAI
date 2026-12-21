@@ -1,5 +1,5 @@
 // AC-020 Task 2 — services (20-acceptance/AC-020-02-services.md).
-// Migrated to Spec 024 2 integrated B2B capabilities + 3 B2B Before/After cases while preserving AC-020-07..09.
+// Migrated to Spec 024 2 integrated B2B capabilities + 2 B2B Before/After cases while preserving AC-020-07..09.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fold, renderLanding, section } from './landing-harness'
@@ -43,19 +43,15 @@ describe('AC-020 services', () => {
     }
   })
 
-  it('AC-020-08: three B2B before→after examples, not invented client cases', async () => {
+  it('AC-020-08: two B2B before→after examples, not invented client cases', async () => {
     localStorage.setItem('rexi-locale', 'es')
     const { container } = await renderLanding()
     const services = section(container, 'services')
     const pairs = examplePairs(services)
     const rowTrades = trades(services)
 
-    expect(pairs).toHaveLength(3)
-    expect(rowTrades).toEqual([
-      'control de datos (m365 / dlp)',
-      'remediacion tecnica',
-      'operacion y erp',
-    ])
+    expect(pairs).toHaveLength(2)
+    expect(rowTrades).toEqual(['control de datos (m365 / dlp)', 'operacion y erp'])
 
     const sectionText = fold(services.textContent ?? '')
     for (const word of CLIENT_CASE_WORDS) expect(sectionText).not.toContain(fold(word))

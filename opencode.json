@@ -9,6 +9,7 @@
     "spec-coder": { "model": "{env:SPEC_CODER_MODEL}" },
     "spec-refactorer": { "model": "{env:SPEC_REFACTORER_MODEL}" },
     "spec-pipeline": { "model": "{env:SPEC_PIPELINE_MODEL}" },
+    "spec-builder": { "model": "{env:SPEC_BUILDER_MODEL}" },
     "pr-review": { "model": "{env:SPEC_PR_REVIEW_MODEL}" }
   },
   "instructions": [
