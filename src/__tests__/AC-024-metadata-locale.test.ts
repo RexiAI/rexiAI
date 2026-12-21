@@ -109,6 +109,10 @@ describe('AC-024-02: Document head metadata and es_ES / en locale parity', () =>
       { name: 'index.html', text: repoFile('index.html') },
       { name: 'src/i18n/locales/es.ts', text: repoFile('src/i18n/locales/es.ts') },
       { name: 'src/i18n/locales/en.ts', text: repoFile('src/i18n/locales/en.ts') },
+      { name: 'src/i18n/locales/es/landing.ts', text: repoFile('src/i18n/locales/es/landing.ts') },
+      { name: 'src/i18n/locales/es/support.ts', text: repoFile('src/i18n/locales/es/support.ts') },
+      { name: 'src/i18n/locales/en/landing.ts', text: repoFile('src/i18n/locales/en/landing.ts') },
+      { name: 'src/i18n/locales/en/support.ts', text: repoFile('src/i18n/locales/en/support.ts') },
     ]
 
     for (const { name, text } of sources) {
@@ -121,7 +125,15 @@ describe('AC-024-02: Document head metadata and es_ES / en locale parity', () =>
   })
 
   it('AC-024-07: Zero em-dashes and zero en-dashes in rendered metadata and dictionaries', () => {
-    for (const file of ['index.html', 'src/i18n/locales/es.ts', 'src/i18n/locales/en.ts']) {
+    for (const file of [
+      'index.html',
+      'src/i18n/locales/es.ts',
+      'src/i18n/locales/en.ts',
+      'src/i18n/locales/es/landing.ts',
+      'src/i18n/locales/es/support.ts',
+      'src/i18n/locales/en/landing.ts',
+      'src/i18n/locales/en/support.ts',
+    ]) {
       const content = repoFile(file)
       expect(content, `em-dash found in ${file}`).not.toContain('\u2014')
       expect(content, `en-dash found in ${file}`).not.toContain('\u2013')
