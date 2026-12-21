@@ -10,7 +10,10 @@ export function loadConfigOrError(res: ApiResponse) {
   try {
     return loadConfig()
   } catch (e) {
-    res.status(500).json({ error: { code: 'CONFIG_ERROR', message: errorText(e) } })
+    console.error(`[bookings-config] config load failed: ${errorText(e)}`)
+    res.status(500).json({
+      error: { code: 'CONFIG_ERROR', message: 'Availability is temporarily unavailable' },
+    })
     return null
   }
 }

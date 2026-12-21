@@ -87,6 +87,7 @@ export const enLanding: Pick<Dictionary, keyof typeof esLanding> = {
     intro:
       'Your B2B SME (25 to 250 employees) sets the scope: we audit Microsoft 365 and Purview, plus Google Workspace, hybrid environments, and ERPs. After the 30-minute technical session you receive a closed-scope proposal and schedule within 48 hours.',
     diagnostic: {
+      recommended: 'Recommended starting point',
       tag: 'Format 01 · Diagnostic',
       label: 'Data Loss Prevention (DLP) Diagnostic',
       figure: 'Read-only · Closed scope',

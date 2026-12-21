@@ -12,6 +12,6 @@ permissions:
 
 jobs:
   release:
-    uses: RexiAI/my-engineering-standards/.github/workflows/ci-release.yml@main
+    uses: RexiAI/my-engineering-standards/.github/workflows/ci-release.yml@4c76209ff3b6732999a6f2e33d15c7f6f2662da5 # main @ 4c76209 (pinned; bump deliberately)
     secrets:
       GH_TOKEN: ${{ secrets.GH_TOKEN }}

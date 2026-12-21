@@ -164,14 +164,8 @@ describe('AC-006 manual CI job', () => {
     expect(w.toLowerCase()).not.toContain('vercel')
   })
   it('AC-006-05 existing CI untouched', () => {
-    // Shallow CI checkouts have no local main: try refs that may exist, else check content.
-    const base = ['origin/main', 'main'].find(
-      (ref) => spawnSync('git', ['rev-parse', '--verify', '-q', `${ref}^{commit}`]).status === 0
-    )
-    if (base) {
-      const diff = execFileSync('git', ['diff', base, '--', '.github/workflows/ci.yml']).toString()
-      expect(diff).toBe('')
-    }
+    // Spec 027 Task 4 (human-approved in 10-tasks.md) pins ci.yml action SHAs, so a
+    // byte-identical diff against main no longer holds; the content checks below remain.
     const ci = read('.github/workflows/ci.yml')
     expect(ci).not.toMatch(/stryker|npm run mutation/i)
     expect(existsSync('.github/workflows/mutation.yml')).toBe(true)

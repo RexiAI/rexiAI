@@ -4,11 +4,14 @@ import { getStripe } from '../../src/domain/stripeClient.js'
 import type { BookingRequestFields } from '../_lib/bookingsTypes.js'
 import { errorText } from '../_lib/errorText.js'
 import type { ApiRequest, ApiResponse } from '../_lib/httpTypes.js'
+const STRIPE_MESSAGE = 'Payment provider error. Please try again later.'
+
 async function getFreeAvailable(email: string, res: ApiResponse): Promise<boolean | null> {
   try {
     return await isFreeHourAvailable(email)
   } catch (e) {
-    res.status(500).json({ error: { code: 'STRIPE_ERROR', message: errorText(e) } })
+    console.error(`[checkout] free-hour lookup failed: ${errorText(e)}`)
+    res.status(500).json({ error: { code: 'STRIPE_ERROR', message: STRIPE_MESSAGE } })
     return null
   }
 }
@@ -69,7 +72,8 @@ async function createSession(opts: SessionOpts) {
     const params = buildSessionParams(opts, baseUrl)
     return await stripe.checkout.sessions.create(params)
   } catch (e) {
-    opts.res.status(500).json({ error: { code: 'STRIPE_ERROR', message: errorText(e) } })
+    console.error(`[checkout] session creation failed: ${errorText(e)}`)
+    opts.res.status(500).json({ error: { code: 'STRIPE_ERROR', message: STRIPE_MESSAGE } })
     return null
   }
 }

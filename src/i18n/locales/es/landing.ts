@@ -84,6 +84,7 @@ export const esLanding = {
     intro:
       'Tu pyme (entre 25 y 250 empleados) marca el alcance: auditamos Microsoft 365 y Purview, y también Google Workspace, entornos híbridos y ERP. Tras la sesión técnica de 30 minutos recibes presupuesto y calendario cerrados en 48 h.',
     diagnostic: {
+      recommended: 'Punto de partida recomendado',
       tag: 'Formato 01 · Diagnóstico',
       label: 'Diagnóstico de Fuga de Datos (DLP)',
       figure: 'Solo lectura · Alcance cerrado',

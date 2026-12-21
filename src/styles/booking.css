@@ -1,0 +1,116 @@
+/* booking */
+.booking {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .booking {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: var(--space-8);
+    padding-block: var(--space-20);
+  }
+}
+
+.booking__title {
+  margin-bottom: var(--space-3);
+  text-align: center;
+  color: var(--color-ink-900);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.booking__narrative,
+.booking__pending {
+  margin-bottom: var(--space-4);
+  color: var(--color-ink-600);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.booking-steps {
+  padding-left: 20px;
+  text-align: center;
+  list-style-position: inside;
+  color: var(--color-ink-700);
+  font-size: var(--text-sm2);
+}
+
+.booking-steps__item {
+  margin-bottom: 6px;
+}
+
+.booking-qualification {
+  margin-top: var(--space-6);
+  text-align: center;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-200);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-50);
+}
+
+.booking-qualification__title {
+  margin-bottom: var(--space-2);
+  color: var(--color-ink-900);
+  font-size: var(--text-sm2);
+  font-weight: 600;
+}
+
+.booking-qualification__list {
+  padding-left: 0;
+  list-style-position: inside;
+  color: var(--color-ink-600);
+  font-size: var(--text-sm2);
+}
+
+.booking-qualification__list li {
+  margin-bottom: var(--space-1);
+}
+
+/* contact: structured light surface band */
+.contact {
+  padding: var(--space-16) var(--space-6);
+  border-top: 1px solid var(--color-border-200);
+  background: var(--color-surface-50);
+  text-align: center;
+}
+
+.contact__title {
+  margin-bottom: var(--space-2);
+  color: var(--color-ink-900);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+}
+
+.contact__body {
+  max-width: 56ch;
+  margin: 0 auto 20px;
+  color: var(--color-ink-600);
+  font-size: var(--text-base);
+}
+
+.contact__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-white);
+  font-size: var(--text-sm2);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact__cta:hover {
+  background: var(--color-accent-hover);
+  text-decoration: none;
+}

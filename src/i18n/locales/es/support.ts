@@ -1,5 +1,6 @@
 export const esSupport = {
   faq: {
+    cta: '¿Sigues con dudas? Reserva la llamada técnica de 30 minutos',
     title: 'Preguntas frecuentes',
     items: [
       {

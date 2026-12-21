@@ -13,6 +13,9 @@ export function Faq() {
           </details>
         ))}
       </div>
+      <a href="#booking" className="faq__cta">
+        {dict.faq.cta}
+      </a>
     </section>
   )
 }

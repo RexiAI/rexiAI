@@ -1,0 +1,89 @@
+/* Property order: layout -> box model -> typography -> visual -> animation/misc.
+   Tokens come from :root in index.css (colors, spacing, radius, typography). */
+
+.landing {
+  background: var(--color-white);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  overflow-wrap: break-word;
+}
+
+/* keyboard skip link: hidden until focused, then sits over the sticky nav */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: var(--space-4);
+  z-index: 30;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-white);
+  font-size: var(--text-sm2);
+  text-decoration: none;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* nav */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--color-border-200);
+  background: var(--color-white);
+}
+
+.nav-links,
+.nav-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  row-gap: var(--space-2);
+  max-width: 100%;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ink-900);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-brand:hover {
+  text-decoration: none;
+}
+
+.nav-brand__logo {
+  border-radius: var(--radius-full);
+  height: var(--space-6);
+  width: var(--space-6);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--color-ink-600);
+  font-size: var(--text-sm2);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+}
