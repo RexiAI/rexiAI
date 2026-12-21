@@ -96,11 +96,11 @@ describe('landing units', () => {
   it('keeps one h1 and a continuous heading hierarchy', async () => {
     const { container } = await renderLanding({ billingEnabled: true })
     // One h1; one h2 per section (services, pricing, proof, about, booking,
-    // faq, contact); h3 for 2 capabilities + 3 examples + 2 pricing cards +
-    // 1 pricing callout + 3 proof pillars = 11.
+    // faq, contact); h3 for 2 capabilities + 2 examples + 2 pricing cards +
+    // 1 pricing callout + 3 proof pillars = 10.
     expect(container.querySelectorAll('h1')).toHaveLength(1)
     expect(container.querySelectorAll('h2')).toHaveLength(7)
-    expect(container.querySelectorAll('h3')).toHaveLength(11)
+    expect(container.querySelectorAll('h3')).toHaveLength(10)
     expect(container.querySelectorAll('h4, h5, h6')).toHaveLength(0)
   })
 

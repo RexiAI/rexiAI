@@ -16,14 +16,13 @@ describe('AC-002', () => {
     fireEvent.click(screen.getByRole('button', { name: /ES/i }))
     expect(screen.getByText(es.hero.headline)).toBeInTheDocument()
   })
-  it('AC-002-02: Services section lists the two B2B capabilities and three examples', async () => {
+  it('AC-002-02: Services section lists the two B2B capabilities and two examples', async () => {
     localStorage.clear()
     const { container } = await renderLanding({ locale: 'en' })
     expect(container.querySelectorAll('.capability-card')).toHaveLength(2)
-    expect(container.querySelectorAll('.example-row')).toHaveLength(3)
+    expect(container.querySelectorAll('.example-row')).toHaveLength(2)
     expect(en.services.examples.map((example) => example.id)).toEqual([
       'dlp-control',
-      'technical-remediation',
       'erp-operations',
     ])
     for (const capability of en.services.capabilities) {

@@ -1,5 +1,5 @@
 // AC-019 Task 4 — services section (20-acceptance/AC-019-04-services.md).
-// Migrated to Spec 024 2 integrated B2B capabilities + 3 Before/After cases while preserving AC-019-09 and AC-019-10.
+// Migrated to Spec 024 2 integrated B2B capabilities + 2 Before/After cases while preserving AC-019-09 and AC-019-10.
 import { cleanup } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -37,14 +37,14 @@ describe('AC-019 services', () => {
     setViewportWidth(1024)
   })
 
-  it('AC-019-09: the section carries two integrated B2B capabilities plus three Before/After cases', async () => {
+  it('AC-019-09: the section carries two integrated B2B capabilities plus two Before/After cases', async () => {
     const { container } = await renderLanding({ billingEnabled: true, locale: 'en' })
     const section = services(container)
 
     expect(section.querySelector('h2')?.textContent).toBe(en.services.title)
     expect(section.querySelectorAll('.capability-card')).toHaveLength(2)
     expect(tradeNames(section)).toEqual(EN_TRADES)
-    expect(section.querySelectorAll('.example-row')).toHaveLength(3)
+    expect(section.querySelectorAll('.example-row')).toHaveLength(2)
     expect(section.querySelectorAll('article')).toHaveLength(2)
     expect(section.querySelectorAll('.service-card')).toHaveLength(0)
   })
@@ -59,7 +59,7 @@ describe('AC-019 services', () => {
     expect(tradeNames(section)).toEqual(ES_TRADES)
   })
 
-  it('AC-019-10: both capabilities and all three examples render at 375, 768 and 1440', async () => {
+  it('AC-019-10: both capabilities and both examples render at 375, 768 and 1440', async () => {
     for (const width of [375, 768, 1440]) {
       cleanup()
       setViewportWidth(width)
@@ -67,7 +67,7 @@ describe('AC-019 services', () => {
       const section = services(container)
 
       expect(section.querySelectorAll('.capability-card')).toHaveLength(2)
-      expect(section.querySelectorAll('.example-row')).toHaveLength(3)
+      expect(section.querySelectorAll('.example-row')).toHaveLength(2)
       expect(tradeNames(section)).toEqual(EN_TRADES)
 
       const horizontal = Array.from(section.querySelectorAll<HTMLElement>('[style]')).filter(

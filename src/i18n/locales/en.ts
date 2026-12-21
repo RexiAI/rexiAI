@@ -72,14 +72,6 @@ export const en: Dictionary = {
           'Sensitivity labels, active Microsoft Purview DLP policies, and clear alerts on exfiltration attempts.',
       },
       {
-        id: 'technical-remediation',
-        trade: 'Technical remediation',
-        before:
-          'An 80-page PDF audit report sitting in a drawer because internal IT lacks bandwidth or guidance to apply it.',
-        after:
-          'Hardened permissions, production policies enforced, and documented changes ready for your IT team.',
-      },
-      {
         id: 'erp-operations',
         trade: 'Operations & ERP',
         before:

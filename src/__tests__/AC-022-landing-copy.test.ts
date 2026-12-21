@@ -24,7 +24,7 @@ describe('AC-022 landing copy', () => {
   it('AC-022-01-01: label and text are separate boxes in each cell', async () => {
     const { container } = await renderLanding({ locale: 'es' })
     const cells = section(container, 'services').querySelectorAll('.example-row__cell')
-    expect(cells.length).toBe(6)
+    expect(cells.length).toBe(4)
     const first = cells[0]
     expect(first.querySelector('.example-row__label')?.textContent).toBe('antes')
     const text = first.querySelector('.example-row__text')
@@ -52,7 +52,7 @@ describe('AC-022 landing copy', () => {
       (el) => el.textContent
     )
     expect(labels.slice(0, 2)).toEqual(['before', 'after'])
-    expect(container.querySelectorAll('.example-row__arrow').length).toBe(3)
+    expect(container.querySelectorAll('.example-row__arrow').length).toBe(2)
   })
 
   it('AC-022-02-01: ES pricing figures use euros with NBSP', async () => {
@@ -130,29 +130,29 @@ describe('AC-022 landing copy', () => {
     expect(proof.querySelectorAll('a')).toHaveLength(0)
   })
 
-  it('AC-022-05-01: ES third B2B example row covers Operations & ERP', async () => {
+  it('AC-022-05-01: ES second B2B example row covers Operations & ERP', async () => {
     const { container } = await renderLanding({ locale: 'es' })
     const rows = section(container, 'services').querySelectorAll('.example-row')
-    expect(rows).toHaveLength(3)
-    const row = rows[2]
+    expect(rows).toHaveLength(2)
+    const row = rows[1]
     expect(row.querySelector('.example-row__trade')?.textContent).toBe('Operación y ERP')
     expect(row.querySelector('.example-row__cell--before .example-row__text')?.textContent).toBe(
-      es.services.examples[2].before
+      es.services.examples[1].before
     )
     expect(row.querySelector('.example-row__cell--after .example-row__text')?.textContent).toBe(
-      es.services.examples[2].after
+      es.services.examples[1].after
     )
   })
 
-  it('AC-022-05-02: EN third B2B example row covers Operations & ERP', async () => {
+  it('AC-022-05-02: EN second B2B example row covers Operations & ERP', async () => {
     const { container } = await renderLanding({ locale: 'en' })
-    const row = section(container, 'services').querySelectorAll('.example-row')[2]
+    const row = section(container, 'services').querySelectorAll('.example-row')[1]
     expect(row.querySelector('.example-row__trade')?.textContent).toBe('Operations & ERP')
     expect(row.querySelector('.example-row__cell--before .example-row__text')?.textContent).toBe(
-      en.services.examples[2].before
+      en.services.examples[1].before
     )
     expect(row.querySelector('.example-row__cell--after .example-row__text')?.textContent).toBe(
-      en.services.examples[2].after
+      en.services.examples[1].after
     )
   })
 
@@ -160,7 +160,7 @@ describe('AC-022 landing copy', () => {
     for (const locale of ['es', 'en'] as const) {
       localStorage.clear()
       const { container } = await renderLanding({ locale })
-      const row = section(container, 'services').querySelectorAll('.example-row')[2]
+      const row = section(container, 'services').querySelectorAll('.example-row')[1]
       expect(row.querySelector('a')).toBeNull()
       expect(row.textContent).not.toMatch(/[\d$€]|Inglés Ejecutivo/)
       vi.unstubAllGlobals()
@@ -168,7 +168,7 @@ describe('AC-022 landing copy', () => {
   })
 
   it('AC-022-05-04: example ids agree across locales', () => {
-    const ids = ['dlp-control', 'technical-remediation', 'erp-operations']
+    const ids = ['dlp-control', 'erp-operations']
     expect(es.services.examples.map((e) => e.id)).toEqual(ids)
     expect(en.services.examples.map((e) => e.id)).toEqual(ids)
   })

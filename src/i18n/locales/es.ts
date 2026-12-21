@@ -70,14 +70,6 @@ export const es = {
           'Etiquetas de sensibilidad, políticas DLP activas en Microsoft Purview y alertas claras sobre intentos de exfiltración.',
       },
       {
-        id: 'technical-remediation',
-        trade: 'Remediación técnica',
-        before:
-          'Un informe PDF de 80 páginas guardado en un cajón porque el equipo interno no tiene tiempo ni criterio para aplicarlo.',
-        after:
-          'Permisos endurecidos, políticas aplicadas en producción y cambios documentados listos para tu equipo IT.',
-      },
-      {
         id: 'erp-operations',
         trade: 'Operación y ERP',
         before:

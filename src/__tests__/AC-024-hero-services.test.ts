@@ -118,23 +118,19 @@ describe('AC-024-03 & AC-024-04: Hero and Services B2B rebrand', () => {
     }
   })
 
-  it('AC-024-12: Services renders exactly 3 B2B Before/After comparison cases', async () => {
-    const expectedIds = ['dlp-control', 'technical-remediation', 'erp-operations']
+  it('AC-024-12: Services renders exactly 2 B2B Before/After comparison cases', async () => {
+    const expectedIds = ['dlp-control', 'erp-operations']
     expect(es.services.examples.map((e) => e.id)).toEqual(expectedIds)
     expect(en.services.examples.map((e) => e.id)).toEqual(expectedIds)
 
     const { container } = await renderLanding({ locale: 'es' })
     const rows = section(container, 'services').querySelectorAll('ol.examples li.example-row')
-    expect(rows).toHaveLength(3)
+    expect(rows).toHaveLength(2)
 
     const headings = Array.from(rows).map(
       (row) => row.querySelector('.example-row__trade')?.textContent
     )
-    expect(headings).toEqual([
-      'Control de datos (M365 / DLP)',
-      'Remediación técnica',
-      'Operación y ERP',
-    ])
+    expect(headings).toEqual(['Control de datos (M365 / DLP)', 'Operación y ERP'])
   })
 
   it('AC-024-13: Before/After cells preserve accessible grid/flex separation and aria-hidden arrows', async () => {
@@ -145,7 +141,7 @@ describe('AC-024-03 & AC-024-04: Hero and Services B2B rebrand', () => {
       localStorage.clear()
       const { container } = await renderLanding({ locale })
       const rows = section(container, 'services').querySelectorAll('.example-row')
-      expect(rows).toHaveLength(3)
+      expect(rows).toHaveLength(2)
       const expectedLabels: [string, string] =
         locale === 'es' ? ['antes', 'después'] : ['before', 'after']
       for (const row of rows) {

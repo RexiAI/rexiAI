@@ -99,11 +99,7 @@ describe('AC-019 locale parity', () => {
   })
 
   it('AC-019-21: the example ids and proof pillar ids agree across locales', () => {
-    expect(es.services.examples.map((i) => i.id)).toEqual([
-      'dlp-control',
-      'technical-remediation',
-      'erp-operations',
-    ])
+    expect(es.services.examples.map((i) => i.id)).toEqual(['dlp-control', 'erp-operations'])
     expect(en.services.examples.map((i) => i.id)).toEqual(es.services.examples.map((i) => i.id))
 
     expect(es.proof.pillars.map((p) => p.id)).toEqual([
