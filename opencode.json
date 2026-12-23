@@ -73,9 +73,7 @@
     "AGENTS_REXIAI.md"
   ],
   "skills": {
-    "paths": [
-      ".agents/skills"
-    ]
+    "paths": [".agents/skills"]
   },
   "mcp": {
     "stripe": {
