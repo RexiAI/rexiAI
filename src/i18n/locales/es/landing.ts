@@ -2,7 +2,7 @@ export const esLanding = {
   head: {
     title: 'RexiAI | Ciberseguridad DLP (Microsoft 365) y Automatización Segura para Empresas',
     description:
-      'Auditorías DLP en Microsoft 365 y automatización segura para que los datos no se escapen de tu empresa. Diagnóstico y controles reales para pymes B2B en España, con respaldo de ingeniería ex-Santander, BME y Verisure y liderazgo técnico certificado CISSP.',
+      'Auditorías DLP en Microsoft 365 y automatización segura para que los datos no se escapen de tu empresa. Diagnóstico y controles reales para pymes B2B en España, por ingenieros de telecomunicaciones ex-Santander (ciberseguridad), BME y Verisure y especialista certificado CISSP.',
     locale: 'es_ES',
     alternate: 'en_GB',
   },
@@ -25,7 +25,7 @@ export const esLanding = {
     subtext:
       'Tú marcas dónde se escapan tus datos y qué procesos manuales te frenan; nosotros diagnosticamos las brechas DLP en Microsoft 365, Google Workspace o tu ERP e implantamos controles reales con alcance, precio y calendario cerrados antes de empezar.',
     proof:
-      'Respaldo técnico: ingeniería ex-Santander (ciberseguridad), BME y Verisure · Liderazgo técnico CISSP · NDA y RGPD art. 28 desde el día 1.',
+      'Ingenieros de Telecomunicaciones (ex-Santander ciberseguridad, BME y Verisure) · Especialista certificado CISSP · NDA y RGPD art. 28 desde el día 1.',
     ctaBooking: 'Reservar llamada técnica (30 min, sin coste)',
     ctaServices: 'Ver servicios y formatos',
   },
