@@ -41,7 +41,7 @@ describe('AC-030 Task 1 — Meta Pixel, attribution persistence & tracking helpe
     vi.restoreAllMocks()
   })
 
-  it('AC-030-01: index.html never loads Meta Pixel unconditionally; loadMetaPixel initializes 1896251891405618 only after explicit consent', () => {
+  it('AC-030-01: index.html never loads Meta Pixel unconditionally; loadMetaPixel initializes 997407506556234 only after explicit consent', () => {
     const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8')
     expect(html).not.toContain('connect.facebook.net')
     expect(html).not.toContain('facebook.com/tr')
