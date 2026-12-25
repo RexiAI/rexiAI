@@ -6,11 +6,11 @@
 // both when a fact changes.
 //
 // Every fact below was read off the code, not invented: the booking fields come
-// from api/bookings/checkout.ts, the recording chain from
-// docs/recording-pipeline.md, the processors from api/*.ts, and the "no cookies"
-// claim from the absence of any cookie/analytics call in src/.
+// from api/bookings/checkout.ts, the recording chain from docs/recording-pipeline.md,
+// the processors from api/*.ts, and the "no cookies" claim from src/ having no cookie call.
 import type { Locale } from '../i18n/dictionary'
 
+import { ANALYTICS_PARAGRAPHS } from './analyticsDisclosure'
 import { LEGAL_ENTITY } from './legalEntity'
 
 export { LEGAL_ENTITY }
@@ -188,7 +188,7 @@ const es: PrivacyDoc = {
       id: 'cookies',
       heading: '10. Cookies y almacenamiento local',
       paragraphs: [
-        'Este sitio no utiliza cookies propias ni de terceros, ni herramientas de analítica o de publicidad.',
+        ...ANALYTICS_PARAGRAPHS.es,
         'Guardamos una única entrada en el almacenamiento local del navegador, rexi-locale, para recordar el idioma que eliges. Es un almacenamiento técnico necesario para prestarte el servicio que solicitas, por lo que está exento del consentimiento del art. 22.2 de la LSSI-CE. Puedes borrarla desde la configuración de tu navegador.',
         'Cuando te redirigimos a la pasarela de pago de Stripe o entras en la sala de Jitsi, esos servicios pueden usar sus propias cookies; se rigen por sus propias políticas.',
       ],
@@ -357,7 +357,7 @@ const en: PrivacyDoc = {
       id: 'cookies',
       heading: '10. Cookies and local storage',
       paragraphs: [
-        'This site uses no first-party or third-party cookies, and no analytics or advertising tools.',
+        ...ANALYTICS_PARAGRAPHS.en,
         'We store a single entry in the browser local storage, rexi-locale, to remember the language you choose. It is technical storage necessary to provide the service you request, so it is exempt from consent under art. 22.2 LSSI-CE. You can delete it from your browser settings.',
         'When we redirect you to the Stripe payment gateway or you enter a Jitsi room, those services may use their own cookies, governed by their own policies.',
       ],

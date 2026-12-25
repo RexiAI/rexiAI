@@ -121,3 +121,13 @@ at: 2026-12-21T17:38:50Z
 Design-principles gate: 41 FAIL / 144 WARN are a pre-existing whole-tree baseline. The identical count reproduces with this round's changes stashed, and the FAILs sit in files outside this spec's scope (privacy, availability, email, locales, stripe-webhook structure). Not fixed here: refactoring them is out of scope for spec 027 and must be a follow-up spec. No gate threshold was changed.
 
 Verdict: FAIL (principles gate, pre-existing baseline); all other checks PASS.
+
+## Re-verification 2026-12-24
+- `npm test`: 138 files passed, 900 passed | 1 skipped (exit 0)
+- `check-scenario-traceability.sh 027-security-ux-competitive-review`: exit 0
+- `check-code-principles.sh -BaseRef main`: exit 0 (0 FAIL, 43 WARN)
+- `check-audit-trail.sh 027-security-ux-competitive-review`: exit 0
+- No missing work found; no code changes. Verdict: PASS (mutation block remains script-owned, exit 3 recorded).
+
+## Builder re-verification 2026-12-24T20:05:10Z
+All tasks checked against 20-acceptance/; only the privacy.ts SRP growth was missing a fix. npm test green (902 passed, 1 skipped); check-code-principles.sh -BaseRef main 0 FAIL; secrets and traceability exit 0.

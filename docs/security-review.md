@@ -159,3 +159,7 @@ All probes ran on 2026-12-21 with `curl` (read-only). Expected results derive fr
 
 - Per-lambda best-effort rate limiter and spoofable `x-forwarded-for` key (`src/domain/rateLimit.ts`). Accepted: the module documents that it raises the cost of casual spam but is not a distributed bound; a real bound needs a shared store or an edge WAF rule the project does not run. Impact is limited to booking spam, which creates no charge without Stripe payment and is bounded by calendar availability.
 - No inbound user authentication, password or JWT surfaces. N/A: the product has no accounts, so the Authentication, Password Hashing and JWT controls do not apply.
+
+## Open finding: session recording is opt-out, policy cites consent
+
+Justified open finding for human/legal review. `src/content/privacy.ts` names consent (art. 6.1.a GDPR) as the legal basis for session recording, but the code records by default and the attendee opts out by emailing before the meeting. Recording behaviour was deliberately not changed (out of approved scope), and the policy text was not rewritten to claim opt-in because the code does not implement it. Resolution options: implement explicit opt-in, or change the stated basis and wording after legal review.

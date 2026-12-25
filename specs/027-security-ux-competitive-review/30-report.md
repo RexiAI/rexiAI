@@ -33,6 +33,10 @@ The complexity-and-principles gate (`check-code-principles.sh -BaseRef main`) fa
 
 Evidence: `npm test` -> 137 files passed, 892 passed | 1 skipped; `tsc` (app + node) clean; `bash .standards/scripts/check-code-principles.sh -BaseRef main` -> 0 FAIL, 43 WARN; `vite build` succeeds.
 
+## Re-verification 2026-12-24
+
+npm test: 138 files, 900 passed | 1 skipped (exit 0). traceability exit 0. complexity-and-principles (-BaseRef main) exit 0, 0 FAIL/43 WARN. audit-trail exit 0. Remediation: none this run.
+
 ## Mutation testing
 
 command: /home/dbueno/projects/rexiAI-wt-027/.standards/scripts/run-mutation.sh --tier production --risk standard --evidence specs/027-security-ux-competitive-review/30-report.md
@@ -40,5 +44,38 @@ exit: 3
 at: 2026-12-21T20:53:53Z
 score_covered: n/a
 score_including_no_coverage: n/a
+threshold: 80
+verdict: FAIL
+
+## Mutation testing
+
+command: /home/dbueno/projects/rexiAI-wt-027/.standards/scripts/run-mutation.sh --tier production --risk high --evidence specs/027-security-ux-competitive-review/30-report.md
+exit: 3
+at: 2026-12-24T20:00:55Z
+score_covered: n/a
+score_including_no_coverage: n/a
+threshold: 80
+verdict: FAIL
+
+## Task 10 (human-approved scope addition, CMO P0): privacy policy accuracy
+
+- Policy ES and EN now disclose Vercel Web Analytics (cookieless, aggregated, processor Vercel Inc., purpose, legitimate interest); stale header comment fixed.
+- Test: src/__tests__/AC-027-privacy-analytics-disclosure.test.ts.
+- Recording opt-out vs consent mismatch: code is not opt-in, behaviour unchanged; recorded as open finding in docs/security-review.md.
+
+## Remediation record (builder re-run 2026-12-24T20:05:10Z)
+- Phase 1, attempt 1: complexity-and-principles (-BaseRef main) FAIL — src/content/privacy.ts grew 4 lines (god file). Fixed by moving analytics paragraphs to src/content/analyticsDisclosure.ts; gate now 0 FAIL.
+- Stale .stryker-tmp sandbox broke AC-005-39; removed (gitignored artifact). 
+- npm test: 139 files passed, 902 passed | 1 skipped.
+- secrets gate exit 0; traceability exit 0.
+- Mutation block above (exit 3, n/a score) is from scripts/run-mutation.sh and not edited.
+
+## Mutation testing
+
+command: /home/dbueno/projects/rexiAI-wt-027/.standards/scripts/run-mutation.sh --tier production --risk high --evidence specs/027-security-ux-competitive-review/30-report.md
+exit: 3
+at: 2026-12-24T20:14:54Z
+score_covered: 66.4
+score_including_no_coverage: 56.4
 threshold: 80
 verdict: FAIL
