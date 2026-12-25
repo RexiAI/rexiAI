@@ -18,15 +18,14 @@ Where are our differentiators defensible? Closed-scope fixed price and schedule,
 
 Category: independent Microsoft 365 DLP and secure automation for Spanish mid-sized SMEs, sitting between generalist managed IT and large Microsoft partners. Axes are `Technical credibility` (vertical) and `Commercial clarity` (horizontal). A pole score of 4 or more is high.
 
-| Quadrant | Occupants |
-|---|---|
-| Credible and clear (target) | RexiAI (4/4, self-assessed) |
-| Credible but opaque | Cloud Canary Services (5/3); RMR Technology Solutions (4/3); Prodware (4/3); Atmosera (5/3) |
-| Clear but light on technical proof | Apen (2/4); Make It Automate (3/4); Matrits (3/5) |
-| Neither yet | DA Services Tech (2/3); SCC En la Red España (3/2); Sintegia (2/3) |
+| Quadrant                           | Occupants                                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------------------------- |
+| Credible and clear (target)        | RexiAI (4/4, self-assessed)                                                                 |
+| Credible but opaque                | Cloud Canary Services (5/3); RMR Technology Solutions (4/3); Prodware (4/3); Atmosera (5/3) |
+| Clear but light on technical proof | Apen (2/4); Make It Automate (3/4); Matrits (3/5)                                           |
+| Neither yet                        | DA Services Tech (2/3); SCC En la Red España (3/2); Sintegia (2/3)                          |
 
 Tension plot (Technical credibility / Commercial clarity):
-
 
 - DA Services Tech: 2 / 3
 - Apen: 2 / 4
@@ -67,19 +66,19 @@ Target quadrant: Credible and clear. Only RexiAI (self-assessed) sits there; no 
 
 Heatmap legend: 5 = category-leading, 4 = strong, 3 = adequate, 2 = weak, 1 = absent. Cells are scored 1-5; no blended total is computed.
 
-| Name | Positioning | Voice | Visual | Offer | Evidence | Enterprise | Thought leadership | Pricing | Technical credibility | Commercial clarity |
-|---|---|---|---|---|---|---|---|---|---|---|
-| DA Services Tech | 2 | 2 | 2 | 3 | 2 | 2 | 3 | 2 | 2 | 3 |
-| Apen | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 4 | 2 | 4 |
-| Cloud Canary Services | 4 | 3 | 4 | 4 | 4 | 4 | 3 | 2 | 5 | 3 |
-| SCC En la Red España | 3 | 2 | 3 | 3 | 3 | 4 | 3 | 1 | 3 | 2 |
-| Make It Automate | 4 | 3 | 4 | 3 | 2 | 2 | 2 | 1 | 3 | 4 |
-| Matrits | 4 | 4 | 3 | 4 | 3 | 2 | 4 | 2 | 3 | 5 |
-| RMR Technology Solutions | 3 | 2 | 3 | 3 | 4 | 4 | 3 | 1 | 4 | 3 |
-| Sintegia | 2 | 2 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 3 |
-| Prodware | 3 | 3 | 4 | 3 | 4 | 5 | 4 | 2 | 4 | 3 |
-| Atmosera | 4 | 3 | 4 | 3 | 5 | 5 | 4 | 1 | 5 | 3 |
-| RexiAI (self-assessment) | 5 | 4 | 4 | 4 | 3 | 2 | 1 | 2 | 4 | 4 |
+| Name                     | Positioning | Voice | Visual | Offer | Evidence | Enterprise | Thought leadership | Pricing | Technical credibility | Commercial clarity |
+| ------------------------ | ----------- | ----- | ------ | ----- | -------- | ---------- | ------------------ | ------- | --------------------- | ------------------ |
+| DA Services Tech         | 2           | 2     | 2      | 3     | 2        | 2          | 3                  | 2       | 2                     | 3                  |
+| Apen                     | 2           | 2     | 2      | 3     | 3        | 3          | 3                  | 4       | 2                     | 4                  |
+| Cloud Canary Services    | 4           | 3     | 4      | 4     | 4        | 4          | 3                  | 2       | 5                     | 3                  |
+| SCC En la Red España     | 3           | 2     | 3      | 3     | 3        | 4          | 3                  | 1       | 3                     | 2                  |
+| Make It Automate         | 4           | 3     | 4      | 3     | 2        | 2          | 2                  | 1       | 3                     | 4                  |
+| Matrits                  | 4           | 4     | 3      | 4     | 3        | 2          | 4                  | 2       | 3                     | 5                  |
+| RMR Technology Solutions | 3           | 2     | 3      | 3     | 4        | 4          | 3                  | 1       | 4                     | 3                  |
+| Sintegia                 | 2           | 2     | 3      | 3     | 2        | 2          | 2                  | 2       | 2                     | 3                  |
+| Prodware                 | 3           | 3     | 4      | 3     | 4        | 5          | 4                  | 2       | 4                     | 3                  |
+| Atmosera                 | 4           | 3     | 4      | 3     | 5        | 5          | 4                  | 1       | 5                     | 3                  |
+| RexiAI (self-assessment) | 5           | 4     | 4      | 4     | 3        | 2          | 1                  | 2       | 4                     | 4                  |
 
 ## 5. Deep Dives
 
