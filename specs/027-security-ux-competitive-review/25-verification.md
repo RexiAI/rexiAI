@@ -134,3 +134,12 @@ All tasks checked against 20-acceptance/; only the privacy.ts SRP growth was mis
 
 ## Builder re-verification 2026-12-25T10:03:20Z
 All 20-acceptance/ files checked; nothing missing, no code changed. npm test 1036 passed | 1 skipped; traceability, audit-trail, secrets (exit 0), principles -BaseRef main (0 FAIL) green. Verdict: PASS (mutation evidence is script-owned).
+
+## Re-verification 2026-12-25 (builder)
+
+- npm test: exit 0, 142 files, 1036 passed | 1 skipped.
+- check-scenario-traceability.sh --spec: exit 0 (all scenarios traced).
+- check-code-principles.sh -BaseRef main: exit 0, 0 FAIL, 44 WARN.
+- check-no-hardcoded-secrets.sh: exit 0. check-audit-trail.sh: exit 0.
+- Mutation (script-written, 30-report.md): PASS 94.4% vs threshold 80.
+- Verdict: PASS. No code changes needed.

@@ -95,3 +95,13 @@ score_covered: 94.4
 score_including_no_coverage: 94.4
 threshold: 80
 verdict: PASS
+
+## Mutation testing
+
+command: /home/dbueno/projects/rexiAI-wt-027/.standards/scripts/run-mutation.sh --tier production --risk high --evidence specs/027-security-ux-competitive-review/30-report.md
+exit: 0
+at: 2026-12-25T10:10:52Z
+score_covered: 94.4
+score_including_no_coverage: 94.4
+threshold: 80
+verdict: PASS
