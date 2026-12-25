@@ -15,7 +15,7 @@ Añadir un funnel de diagnóstico gratuito (`/quiz` y `/resultado`) integrado de
 - Los CTAs principales de la landing y la sección de reserva pasan a dirigir a `/quiz` (y/o Cal.com), documentando la retirada del `BookingWidget` propio.
 
 ## Meta Pixel y atribución
-- **Meta Pixel ID:** `1896251891405618` (cargado en `index.html`, con `<noscript>`).
+- **Meta Pixel ID:** `997407506556234` (cargado en `index.html`, con `<noscript>`).
 - **Atribución persistente (`localStorage.diag_attrib`):** al aterrizar en cualquier ruta (`/`, `/quiz`, `/resultado`), guardar `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`, `landing_url`, `query_params`.
 - **Eventos del front:**
   - `PageView` en todas las páginas.
@@ -107,7 +107,7 @@ Quality constraints across all tasks:
 - `npm run lint`, `npm run test`, and `npm run build` must pass.
 
 ## Task 1 — Meta Pixel, attribution persistence & tracking helpers (`AC-001`)
-- `index.html` loads Meta Pixel `1896251891405618` in `<head>` (`fbq('init', '1896251891405618')`, `fbq('track', 'PageView')`) and includes the `<noscript>` pixel `<img>` fallback in `<body>`.
+- `index.html` loads Meta Pixel `997407506556234` in `<head>` (`fbq('init', '997407506556234')`, `fbq('track', 'PageView')`) and includes the `<noscript>` pixel `<img>` fallback in `<body>`.
 - Pure helper module `src/domain/quizTracking.ts` exports:
   - `captureAttribution(location, storage)`: extracts `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`, `landing_url`, `query_params` and persists them to `localStorage.diag_attrib`. Existing captured UTM/`fbclid` values are preserved when navigating to a URL without new attribution parameters.
   - `readAttribution(storage)`: returns stored attribution or safe empty defaults without throwing on corrupt JSON.
@@ -240,7 +240,7 @@ Status: **PASS**
 ## Tasks Completed
 
 1. **Task 1 — Meta Pixel (RGPD/LSSI opt-in consent), attribution persistence & tracking helpers (`AC-030-01`..`AC-030-05`)**
-   - Implemented RGPD/LSSI-CE opt-in cookie consent (`src/domain/cookieConsent.ts`, `src/domain/metaPixelLoader.ts`, `src/components/CookieConsentBanner.tsx`, `src/components/CookieConsentBanner.css`) so Meta Pixel `1896251891405618` (`fbevents.js`, `PageView`, `InitiateCheckout`, `VeCalendario`, `_fbp`/`_fbc`) never loads or fires without explicit user acceptance, with equally prominent Accept/Reject controls and updated `/privacidad` & `/privacy` disclosures.
+   - Implemented RGPD/LSSI-CE opt-in cookie consent (`src/domain/cookieConsent.ts`, `src/domain/metaPixelLoader.ts`, `src/components/CookieConsentBanner.tsx`, `src/components/CookieConsentBanner.css`) so Meta Pixel `997407506556234` (`fbevents.js`, `PageView`, `InitiateCheckout`, `VeCalendario`, `_fbp`/`_fbc`) never loads or fires without explicit user acceptance, with equally prominent Accept/Reject controls and updated `/privacidad` & `/privacy` disclosures.
    - Implemented `src/domain/quizTracking.ts` and `src/domain/quizMetaEvents.ts` (`captureAttribution`, `readAttribution`, `readMetaCookies`, `getWindowFbq`, `trackInitiateCheckout`, `trackViewCalendar`) with UTM/`fbclid` preservation across navigations, `_fbc` synthesis from `fbclid`, safe corrupt-JSON fallback, and zero client-side `CompleteRegistration`/`Schedule` firing.
 
 2. **Task 2 — Quiz domain: questions, scoring, `entorno_otro` & impact calculation (`AC-030-06`..`AC-030-11`)**
