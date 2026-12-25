@@ -105,3 +105,7 @@ score_covered: 94.4
 score_including_no_coverage: 94.4
 threshold: 80
 verdict: PASS
+
+## Remediation: Phase 2 round 3/3
+- Failing check: ci / Unit Tests. Cause: `AC-027-competitive-docs.test.ts` asserted on unformatted markdown tables; Prettier-padded tables broke 3 tests (AC-027-12, AC-027-15..17, AC-027-22).
+- Fix: test now normalizes table padding when reading docs (no gate config changed). `npm test`: 1036 passed, 1 skipped.

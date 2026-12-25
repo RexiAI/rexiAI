@@ -3,11 +3,18 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const read = (p: string) => readFileSync(p, 'utf8')
+// Prettier pads markdown tables; collapse padding so assertions are format-independent.
+const unpad = (md: string) =>
+  md
+    .split('\n')
+    .map((l) => (l.startsWith('|') ? l.replace(/-{3,}/g, '---').replace(/ {2,}/g, ' ') : l))
+    .join('\n')
+const readDoc = (p: string) => unpad(read(p))
 const sec = read('docs/security-review.md')
-const d1 = read('docs/competitive-ux/01-positioning-and-competitor-set.md')
-const d2 = read('docs/competitive-ux/02-benchmark-profiles.md')
-const d3 = read('docs/competitive-ux/03-competitive-report.md')
-const d4 = read('docs/competitive-ux/04-ux-implementation.md')
+const d1 = readDoc('docs/competitive-ux/01-positioning-and-competitor-set.md')
+const d2 = readDoc('docs/competitive-ux/02-benchmark-profiles.md')
+const d3 = readDoc('docs/competitive-ux/03-competitive-report.md')
+const d4 = readDoc('docs/competitive-ux/04-ux-implementation.md')
 
 const CONTROLS = [
   'Authentication',
@@ -96,7 +103,7 @@ describe('AC-027 competitive documents', () => {
     const matrix = d1.split('## Candidate Scoring Matrix')[1].split('## Scoped')[0]
     const rows = matrix
       .split('\n')
-      .filter((l) => l.startsWith('| ') && !l.startsWith('| Candidate') && !l.startsWith('|---'))
+      .filter((l) => l.startsWith('| ') && !l.startsWith('| Candidate') && !l.startsWith('| ---'))
     expect(rows.length).toBeGreaterThanOrEqual(10)
     expect(rows.length).toBeLessThanOrEqual(18)
     for (const r of rows) expect(r).toContain('http')
