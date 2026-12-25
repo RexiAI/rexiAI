@@ -1,3 +1,10 @@
+# [1.22.0](https://github.com/RexiAI/rexiAI/compare/v1.21.1...v1.22.0) (2026-12-25)
+
+
+### Features
+
+* **030-quiz-funnel:** implement 030-quiz-funnel ([#154](https://github.com/RexiAI/rexiAI/issues/154)) ([26a7fb6](https://github.com/RexiAI/rexiAI/commit/26a7fb63bf8b7d0b5063c555dc85f9d6c08a46be))
+
 ## [1.21.1](https://github.com/RexiAI/rexiAI/compare/v1.21.0...v1.21.1) (2026-12-25)
 
 
