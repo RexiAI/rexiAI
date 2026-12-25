@@ -60,7 +60,7 @@ describe('AC-030 Task 5 — SPA routing, landing CTAs & BookingWidget retirement
         empresa: 'Norte SA',
         email: 'marta@norte.es',
         telefono: '+34 611222333',
-      }),
+      })
     )
     window.history.pushState({}, '', '/resultado')
     render(createElement(App))
@@ -85,7 +85,7 @@ describe('AC-030 Task 5 — SPA routing, landing CTAs & BookingWidget retirement
     expect(bookingSection?.querySelector('.booking-widget')).toBeNull()
     expect(bookingSection?.querySelector('a[href="/quiz"]')).toBeTruthy()
     expect(
-      bookingSection?.querySelector('a[href="https://cal.com/daniel-bueno-pacheco-zysyj2"]'),
+      bookingSection?.querySelector('a[href="https://cal.com/daniel-bueno-pacheco-zysyj2"]')
     ).toBeTruthy()
   })
 })

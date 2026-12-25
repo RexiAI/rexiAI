@@ -37,7 +37,8 @@ export const QUIZ_QUESTIONS_PART_A: readonly QuizQuestion[] = [
   {
     id: 'ia_confidencial',
     title: '¿Cómo usa el equipo herramientas de IA (ChatGPT, Copilot, etc.) con datos internos?',
-    subtitle: 'El pegado de contratos, nóminas o código en IA pública es hoy la primera vía de fuga.',
+    subtitle:
+      'El pegado de contratos, nóminas o código en IA pública es hoy la primera vía de fuga.',
     weight: 0.2,
     options: [
       {
@@ -68,8 +69,10 @@ export const QUIZ_QUESTIONS_PART_A: readonly QuizQuestion[] = [
   },
   {
     id: 'frecuencia_fuga',
-    title: '¿Con qué frecuencia se comparten archivos sensibles fuera o por canales no controlados?',
-    subtitle: 'Enlaces abiertos de SharePoint/Drive, reenvíos externos, WhatsApp o correos personales.',
+    title:
+      '¿Con qué frecuencia se comparten archivos sensibles fuera o por canales no controlados?',
+    subtitle:
+      'Enlaces abiertos de SharePoint/Drive, reenvíos externos, WhatsApp o correos personales.',
     weight: 0.2,
     options: [
       {

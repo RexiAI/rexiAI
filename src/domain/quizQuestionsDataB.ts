@@ -35,8 +35,10 @@ export const QUIZ_QUESTIONS_PART_B: readonly QuizQuestion[] = [
   },
   {
     id: 'horas_manuales',
-    title: '¿Cuántas horas a la semana dedica el equipo a revisar permisos o tareas manuales de control?',
-    subtitle: 'Revisar permisos, incidencias de acceso o controlar manualmente dónde acaban los archivos.',
+    title:
+      '¿Cuántas horas a la semana dedica el equipo a revisar permisos o tareas manuales de control?',
+    subtitle:
+      'Revisar permisos, incidencias de acceso o controlar manualmente dónde acaban los archivos.',
     weight: 0.1,
     options: [
       {
@@ -72,7 +74,8 @@ export const QUIZ_QUESTIONS_PART_B: readonly QuizQuestion[] = [
   {
     id: 'empleados',
     title: '¿Cuántas personas trabajan actualmente en tu empresa?',
-    subtitle: 'Nuestro programa DLP y automatización está diseñado para pymes B2B a partir de 20 personas.',
+    subtitle:
+      'Nuestro programa DLP y automatización está diseñado para pymes B2B a partir de 20 personas.',
     weight: 0.1,
     options: [
       {

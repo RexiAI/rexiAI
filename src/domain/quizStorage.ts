@@ -50,7 +50,7 @@ export function buildStoredQuizResult(
   evaluation: QuizEvaluation,
   answers: QuizAnswers,
   rol: RolValue,
-  contact: QuizContactSummary,
+  contact: QuizContactSummary
 ): StoredQuizResult {
   return {
     score: evaluation.score,

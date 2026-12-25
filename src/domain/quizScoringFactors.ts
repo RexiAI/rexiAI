@@ -12,7 +12,7 @@ import type { EvaluatedFactor, QuizAnswers } from './quizScoringReport.js'
 function buildStandardFactor(
   id: QuestionId,
   option: QuizOption | undefined,
-  weight: number,
+  weight: number
 ): EvaluatedFactor {
   if (!option) {
     return { id, score: 0, flag: 'red', weight, disqualify: false, horasSemana: 0, diasSemana: 0 }
@@ -31,7 +31,7 @@ function buildStandardFactor(
 function evaluateEntornoFactor(
   option: QuizOption | undefined,
   weight: number,
-  entornoOtro: string,
+  entornoOtro: string
 ): EvaluatedFactor {
   if (option?.value !== 'otro') {
     return buildStandardFactor('entorno', option, weight)
@@ -64,7 +64,7 @@ function evaluateRolFactor(rol: RolValue): EvaluatedFactor {
 export function collectFactors(
   answers: QuizAnswers,
   rol: RolValue,
-  trimmedEntornoOtro: string,
+  trimmedEntornoOtro: string
 ): Record<QuestionId | 'rol', EvaluatedFactor> {
   const result = {} as Record<QuestionId | 'rol', EvaluatedFactor>
   for (const question of QUIZ_QUESTIONS) {

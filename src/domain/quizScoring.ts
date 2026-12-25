@@ -29,7 +29,7 @@ const MULTI_RED_FLAG_CAP = 20
 export function applyScoreCaps(
   rawScore: number,
   redFlags: number,
-  hasDisqualifier: boolean,
+  hasDisqualifier: boolean
 ): number {
   if (hasDisqualifier) {
     return 0
@@ -51,7 +51,7 @@ export function isQualified(score: number, hasDisqualifier: boolean): boolean {
 export function evaluateQuiz(
   answers: QuizAnswers,
   rol: RolValue,
-  entornoOtro = '',
+  entornoOtro = ''
 ): QuizEvaluation {
   const trimmedEntornoOtro = answers.entorno === 'otro' ? entornoOtro.trim() : ''
   const factors = collectFactors(answers, rol, trimmedEntornoOtro)

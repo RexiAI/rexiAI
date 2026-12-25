@@ -1,8 +1,7 @@
 import type { ExposureCategory } from '../../domain/quizScoring'
 import type { StoredQuizResult } from '../../domain/quizStorage'
 
-export const DEFAULT_CALENDAR_EMBED_URL =
-  'https://cal.com/daniel-bueno-pacheco-zysyj2?embed=true'
+export const DEFAULT_CALENDAR_EMBED_URL = 'https://cal.com/daniel-bueno-pacheco-zysyj2?embed=true'
 
 export const CALENDAR_PROMISE_COPY =
   'Gratuita · 15–30 min · Diagnóstico DLP en 10 días (modo lectura, auditor CISSP)'

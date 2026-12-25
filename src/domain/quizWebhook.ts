@@ -31,7 +31,7 @@ export interface NoEncajaWebhookInput {
 function attributionFields(
   attribution: AttributionData,
   metaCookies: MetaCookies,
-  eventSourceUrl: string,
+  eventSourceUrl: string
 ): Record<string, unknown> {
   return {
     utm_source: attribution.utm_source,
@@ -95,10 +95,7 @@ export interface PostWebhookOptions {
   readonly timeoutMs?: number
 }
 
-function buildWebhookRequestInit(
-  payload: Record<string, unknown>,
-  timeoutMs: number,
-): RequestInit {
+function buildWebhookRequestInit(payload: Record<string, unknown>, timeoutMs: number): RequestInit {
   const signal = createTimeoutSignal(timeoutMs)
   return {
     method: 'POST',
@@ -125,7 +122,7 @@ function resolveWebhookOptions(options?: PostWebhookOptions): {
 export async function postWebhook(
   url: string | undefined,
   payload: Record<string, unknown>,
-  options?: PostWebhookOptions,
+  options?: PostWebhookOptions
 ): Promise<boolean> {
   const target = normalizeTargetUrl(url)
   if (!target) {

@@ -8,12 +8,7 @@ import { LegalNotice } from './pages/LegalNotice'
 import { Privacy } from './pages/Privacy'
 import { Quiz } from './pages/Quiz'
 import { Resultado } from './pages/Resultado'
-import {
-  isLegalNoticePath,
-  isPrivacyPath,
-  isQuizPath,
-  isResultadoPath,
-} from './pages/routing'
+import { isLegalNoticePath, isPrivacyPath, isQuizPath, isResultadoPath } from './pages/routing'
 import './App.css'
 
 export {

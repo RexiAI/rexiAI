@@ -28,7 +28,7 @@ function seedQualifiedResult() {
       empresa: 'Iberia Tech',
       email: 'carlos@iberia.es',
       telefono: '+34 600111222',
-    }),
+    })
   )
 }
 
@@ -41,7 +41,7 @@ function seedSmallCompanyResult() {
       empresa: 'Micro Studio',
       email: 'lucia@micro.es',
       telefono: '',
-    }),
+    })
   )
 }
 
@@ -92,7 +92,7 @@ describe('AC-030 Task 4 — Result page (/resultado): Cal.com embed, VSL & no-en
     expect(screen.getByText('Carga manual y tamaño')).toBeInTheDocument()
     expect(screen.getByText(CALENDAR_PROMISE_COPY)).toBeInTheDocument()
 
-    const calendarIframe = screen.getByTitle(/Cal\.com/i)
+    const calendarIframe = screen.getByTitle('Reservar sesión de diagnóstico en Cal.com')
     expect(calendarIframe).toHaveAttribute('src', DEFAULT_CALENDAR_EMBED_URL)
 
     expect(fbq).toHaveBeenCalledTimes(1)
@@ -121,7 +121,7 @@ describe('AC-030 Task 4 — Result page (/resultado): Cal.com embed, VSL & no-en
 
     render(createElement(Resultado, { noEncajaWebhookUrl: '' }))
 
-    expect(screen.queryByTitle(/Cal\.com/i)).toBeNull()
+    expect(screen.queryByTitle('Reservar sesión de diagnóstico en Cal.com')).toBeNull()
     expect(fbq).not.toHaveBeenCalled()
     expect(screen.getByText(/<20 empleados/i)).toBeInTheDocument()
     expect(screen.getByText(/Pasos prácticos/i)).toBeInTheDocument()
@@ -133,7 +133,7 @@ describe('AC-030 Task 4 — Result page (/resultado): Cal.com embed, VSL & no-en
     vi.stubGlobal('fetch', fetchMock)
 
     render(
-      createElement(Resultado, { noEncajaWebhookUrl: 'https://n8n.example.com/webhook/noencaja' }),
+      createElement(Resultado, { noEncajaWebhookUrl: 'https://n8n.example.com/webhook/noencaja' })
     )
     fireEvent.change(screen.getByLabelText(/Cuéntanos brevemente tu contexto/i), {
       target: { value: 'Somos 18 pero crecemos a 30 este trimestre' },

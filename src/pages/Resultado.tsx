@@ -48,7 +48,7 @@ export function Resultado({
   vslEmbedUrl,
   noEncajaWebhookUrl,
   onRedirect,
-}: ResultadoProps = {}) {
+}: ResultadoProps) {
   const [result] = useState<StoredQuizResult | null>(() => readQuizResult())
   const trackedRef = useRef(false)
 

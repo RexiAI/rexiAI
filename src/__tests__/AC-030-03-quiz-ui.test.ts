@@ -105,9 +105,7 @@ describe('AC-030 Task 3 — Quiz UI (/quiz) & n8n webhook submission', () => {
     vi.stubGlobal('fetch', fetchMock)
     const onNavigate = vi.fn()
 
-    render(
-      createElement(Quiz, { webhookUrl: 'https://n8n.example.com/webhook/quiz', onNavigate }),
-    )
+    render(createElement(Quiz, { webhookUrl: 'https://n8n.example.com/webhook/quiz', onNavigate }))
     answerHighFitQuestions('Entre 50 y 150 empleados')
     fillContact({ phone: '600123456' })
     fireEvent.click(screen.getByRole('button', { name: /Ver mi diagnóstico/i }))
@@ -146,9 +144,7 @@ describe('AC-030 Task 3 — Quiz UI (/quiz) & n8n webhook submission', () => {
     vi.stubGlobal('fetch', fetchMock)
     const onNavigate = vi.fn()
 
-    render(
-      createElement(Quiz, { webhookUrl: 'https://n8n.example.com/webhook/quiz', onNavigate }),
-    )
+    render(createElement(Quiz, { webhookUrl: 'https://n8n.example.com/webhook/quiz', onNavigate }))
     answerHighFitQuestions('Entre 50 y 150 empleados')
     fillContact({ phone: '600123456' })
     fireEvent.click(screen.getByRole('button', { name: /Ver mi diagnóstico/i }))

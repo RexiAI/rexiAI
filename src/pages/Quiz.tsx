@@ -43,7 +43,7 @@ function QuestionStep({ flow }: { flow: QuizFlowState }) {
   )
 }
 
-export function Quiz(props: QuizProps = {}) {
+export function Quiz(props: QuizProps) {
   const flow = useQuizFlow(props)
   return (
     <div className="quiz-page">

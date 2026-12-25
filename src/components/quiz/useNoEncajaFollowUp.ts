@@ -1,0 +1,72 @@
+import { useState, type Dispatch, type FormEvent, type SetStateAction } from 'react'
+
+import { hasMarketingConsent } from '../../domain/cookieConsent'
+import type { StoredQuizResult } from '../../domain/quizStorage'
+import { readAttribution, readMetaCookies } from '../../domain/quizTracking'
+import { buildNoEncajaWebhookPayload, postWebhook } from '../../domain/quizWebhook'
+
+async function dispatchFollowUp(
+  webhookUrl: string,
+  result: StoredQuizResult,
+  fields: { nombre: string; email: string; mensaje: string }
+): Promise<void> {
+  const attribution = readAttribution()
+  const metaCookies = hasMarketingConsent()
+    ? readMetaCookies(document.cookie || '', attribution.fbclid)
+    : { fbp: '', fbc: '' }
+  const payload = buildNoEncajaWebhookPayload({
+    nombre: fields.nombre.trim(),
+    email: fields.email.trim(),
+    mensaje: fields.mensaje.trim(),
+    disqualifyReason: result.disqualifyReason,
+    score: result.score,
+    entornoOtro: result.entorno_otro ?? '',
+    answers: result.answers,
+    attribution,
+    metaCookies,
+    eventSourceUrl: window.location?.href ?? '',
+  })
+  await postWebhook(webhookUrl, payload)
+}
+
+function initialContactField(result: StoredQuizResult, key: 'nombre' | 'email'): string {
+  return result.contact ? result.contact[key] : ''
+}
+
+function initialFields(result: StoredQuizResult) {
+  return {
+    nombre: initialContactField(result, 'nombre'),
+    email: initialContactField(result, 'email'),
+    mensaje: '',
+  }
+}
+
+function makeFieldHandlers(
+  setFields: Dispatch<SetStateAction<{ nombre: string; email: string; mensaje: string }>>
+) {
+  const set = (key: 'nombre' | 'email' | 'mensaje') => (value: string) =>
+    setFields((prev) => ({ ...prev, [key]: value }))
+  return {
+    onChangeNombre: set('nombre'),
+    onChangeEmail: set('email'),
+    onChangeMensaje: set('mensaje'),
+  }
+}
+
+export function useNoEncajaFollowUp(result: StoredQuizResult, noEncajaWebhookUrl: string) {
+  const [fields, setFields] = useState(() => initialFields(result))
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setStatus('sending')
+    await dispatchFollowUp(noEncajaWebhookUrl, result, fields)
+    setStatus('sent')
+  }
+  const formProps = {
+    ...fields,
+    sending: status === 'sending',
+    ...makeFieldHandlers(setFields),
+    onSubmit,
+  }
+  return { submitted: status === 'sent', formProps }
+}

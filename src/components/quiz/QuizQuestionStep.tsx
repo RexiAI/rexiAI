@@ -74,7 +74,11 @@ export function QuizQuestionStep({
             placeholder="Ej.: Servidores on-premise + Nextcloud, AWS WorkDocs..."
             onChange={(event) => onChangeEntornoOtro(event.target.value)}
           />
-          <button type="button" className="quiz-btn quiz-btn--primary" onClick={onContinueCustomEnv}>
+          <button
+            type="button"
+            className="quiz-btn quiz-btn--primary"
+            onClick={onContinueCustomEnv}
+          >
             Continuar
           </button>
         </div>

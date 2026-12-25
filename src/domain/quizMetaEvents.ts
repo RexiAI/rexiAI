@@ -10,7 +10,7 @@ export interface MetaCookies {
 export type FbqFn = (
   command: 'track' | 'trackCustom',
   eventName: string,
-  params?: Record<string, unknown>,
+  params?: Record<string, unknown>
 ) => void
 
 interface PixelGlobal {

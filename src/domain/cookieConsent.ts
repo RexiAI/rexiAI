@@ -50,10 +50,7 @@ function notifyConsentChange(): void {
   }
 }
 
-export function saveCookieConsent(
-  decision: ConsentDecision,
-  storage?: StorageLike | null,
-): void {
+export function saveCookieConsent(decision: ConsentDecision, storage?: StorageLike | null): void {
   const store = storage === undefined ? defaultStorage() : storage
   if (store) {
     try {

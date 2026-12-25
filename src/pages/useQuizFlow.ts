@@ -33,17 +33,19 @@ function useQuizDocumentEffects() {
   }, [])
 }
 
-function useQuizState() {
+function useQuizStepState() {
   const [stepIndex, setStepIndex] = useState(0)
   const [answers, setAnswers] = useState<QuizAnswers>(INITIAL_ANSWERS)
   const [entornoOtro, setEntornoOtro] = useState('')
+  return { stepIndex, setStepIndex, answers, setAnswers, entornoOtro, setEntornoOtro }
+}
+
+function useQuizState() {
+  const step = useQuizStepState()
   const [contact, setContact] = useState<ContactFormValues>(INITIAL_CONTACT)
   const [errors, setErrors] = useState<ContactFormErrors>({})
   const [submitting, setSubmitting] = useState(false)
-  return {
-    stepIndex, setStepIndex, answers, setAnswers, entornoOtro, setEntornoOtro,
-    contact, setContact, errors, setErrors, submitting, setSubmitting,
-  }
+  return { ...step, contact, setContact, errors, setErrors, submitting, setSubmitting }
 }
 
 export function useQuizFlow({ webhookUrl, onNavigate }: QuizFlowOptions) {

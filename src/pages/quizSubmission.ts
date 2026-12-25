@@ -39,7 +39,7 @@ function resolveWebhookUrl(override?: string): string {
 export function previewRequiresPhone(
   answers: QuizAnswers,
   rol: RolValue | '',
-  entornoOtro: string,
+  entornoOtro: string
 ): boolean {
   return evaluateQuiz(answers, rol || 'yo', entornoOtro).encaja
 }

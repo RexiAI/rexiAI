@@ -29,7 +29,9 @@ function createMemoryStorage(): StorageLike {
 describe('AC-030 Task 1 — Meta Pixel, attribution persistence & tracking helpers', () => {
   beforeEach(() => {
     localStorage.clear()
-    document.head.querySelectorAll(`script[src="${META_PIXEL_SCRIPT_URL}"]`).forEach((el) => el.remove())
+    document.head
+      .querySelectorAll(`script[src="${META_PIXEL_SCRIPT_URL}"]`)
+      .forEach((el) => el.remove())
     delete (window as Window & { fbq?: unknown; __rexiMetaPixelLoaded?: boolean }).fbq
     delete (window as Window & { __rexiMetaPixelLoaded?: boolean }).__rexiMetaPixelLoaded
   })
@@ -89,12 +91,12 @@ describe('AC-030 Task 1 — Meta Pixel, attribution persistence & tracking helpe
         href: 'https://www.rexi-ai.com/quiz?utm_source=meta&fbclid=abc123',
         search: '?utm_source=meta&fbclid=abc123',
       },
-      storage,
+      storage
     )
 
     const preserved = captureAttribution(
       { href: 'https://www.rexi-ai.com/resultado', search: '' },
-      storage,
+      storage
     )
 
     expect(preserved.utm_source).toBe('meta')

@@ -1,46 +1,76 @@
 import { PhoneField, type ContactFieldsProps } from './QuizPhoneField'
 import { RolField } from './QuizRolField'
 
-function FieldError({ message }: { message?: string }) {
-  return message ? <p className="quiz-field__error" role="alert">{message}</p> : null
+interface TextFieldConfig {
+  id: string
+  name: 'nombre' | 'empresa' | 'email'
+  label: string
+  type: 'text' | 'email'
+  required: boolean
 }
 
-interface TextInputFieldProps {
-  id: string
-  name: string
-  label: string
-  type?: 'text' | 'email'
+interface TextFieldItemProps {
+  field: TextFieldConfig
   value: string
-  required?: boolean
   error?: string
   onChangeValue: (val: string) => void
 }
 
-function TextInputField(props: TextInputFieldProps) {
+const TEXT_FIELDS: readonly TextFieldConfig[] = [
+  { id: 'quiz-nombre', name: 'nombre', label: 'Nombre *', type: 'text', required: true },
+  {
+    id: 'quiz-empresa',
+    name: 'empresa',
+    label: 'Empresa (opcional)',
+    type: 'text',
+    required: false,
+  },
+  { id: 'quiz-email', name: 'email', label: 'Email corporativo *', type: 'email', required: true },
+]
+
+function TextFieldInput({ field, value, onChangeValue }: TextFieldItemProps) {
+  return (
+    <input
+      id={field.id}
+      name={field.name}
+      type={field.type}
+      className="quiz-input"
+      value={value}
+      onChange={(e) => onChangeValue(e.target.value)}
+      required={field.required}
+    />
+  )
+}
+
+function TextFieldItem(itemProps: TextFieldItemProps) {
+  const { field, error } = itemProps
   return (
     <div className="quiz-field">
-      <label htmlFor={props.id} className="quiz-field__label">{props.label}</label>
-      <input
-        id={props.id}
-        name={props.name}
-        type={props.type ?? 'text'}
-        className="quiz-input"
-        value={props.value}
-        onChange={(e) => props.onChangeValue(e.target.value)}
-        required={props.required}
-      />
-      <FieldError message={props.error} />
+      <label htmlFor={field.id} className="quiz-field__label">
+        {field.label}
+      </label>
+      <TextFieldInput {...itemProps} />
+      {error && (
+        <p className="quiz-field__error" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   )
 }
 
 export function QuizContactFields(props: ContactFieldsProps) {
-  const { values, errors, onChange } = props
   return (
     <>
-      <TextInputField id="quiz-nombre" name="nombre" label="Nombre *" value={values.nombre} error={errors.nombre} required onChangeValue={(nombre) => onChange({ nombre })} />
-      <TextInputField id="quiz-empresa" name="empresa" label="Empresa (opcional)" value={values.empresa} onChangeValue={(empresa) => onChange({ empresa })} />
-      <TextInputField id="quiz-email" name="email" type="email" label="Email corporativo *" value={values.email} error={errors.email} required onChangeValue={(email) => onChange({ email })} />
+      {TEXT_FIELDS.map((field) => (
+        <TextFieldItem
+          key={field.id}
+          field={field}
+          value={props.values[field.name]}
+          error={field.name === 'empresa' ? undefined : props.errors[field.name]}
+          onChangeValue={(val) => props.onChange({ [field.name]: val })}
+        />
+      ))}
       <PhoneField {...props} />
       <RolField {...props} />
     </>

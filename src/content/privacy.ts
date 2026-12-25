@@ -136,7 +136,10 @@ const es: PrivacyDoc = {
           ],
           ['Vercel Inc. (EE. UU.)', 'Alojamiento del sitio web y de las funciones del servidor'],
           ['8x8, Inc. / Jitsi (EE. UU.)', 'Sala de videollamada'],
-          ['GitHub, Inc. (EE. UU.)', 'Almacenamiento interno de los resúmenes de sesión, con acceso restringido a RexiAI'],
+          [
+            'GitHub, Inc. (EE. UU.)',
+            'Almacenamiento interno de los resúmenes de sesión, con acceso restringido a RexiAI',
+          ],
           ...QUIZ_PROCESSORS.es,
         ],
       },
@@ -186,11 +189,7 @@ const es: PrivacyDoc = {
     {
       id: 'cookies',
       heading: '10. Cookies y almacenamiento local',
-      paragraphs: [
-        ...ANALYTICS_PARAGRAPHS.es,
-        'Guardamos en el almacenamiento local del navegador rexi-locale (idioma elegido) y rexi_cookie_consent (tu decisión sobre cookies), así como diag_attrib y diag_result durante el cuestionario de diagnóstico. El almacenamiento técnico necesario para recordar idioma, preferencia de consentimiento o mostrar tu resultado está exento del art. 22.2 de la LSSI-CE. Puedes borrarlo en cualquier momento desde tu navegador.',
-        'Cuando reservas a través de Cal.com, te redirigimos a Stripe o entras en Jitsi, esos servicios pueden usar sus propias cookies; se rigen por sus propias políticas.',
-      ],
+      paragraphs: [...ANALYTICS_PARAGRAPHS.es],
     },
     {
       id: 'seguridad',
@@ -303,7 +302,10 @@ const en: PrivacyDoc = {
           ['Microsoft Corporation (USA)', 'Creating the calendar event and sending the invitation'],
           ['Vercel Inc. (USA)', 'Hosting the website and the server functions'],
           ['8x8, Inc. / Jitsi (USA)', 'Video-call room'],
-          ['GitHub, Inc. (USA)', 'Internal storage of session summaries, access restricted to RexiAI'],
+          [
+            'GitHub, Inc. (USA)',
+            'Internal storage of session summaries, access restricted to RexiAI',
+          ],
           ...QUIZ_PROCESSORS.en,
         ],
       },
@@ -353,11 +355,7 @@ const en: PrivacyDoc = {
     {
       id: 'cookies',
       heading: '10. Cookies and local storage',
-      paragraphs: [
-        ...ANALYTICS_PARAGRAPHS.en,
-        'We store rexi-locale (chosen language) and rexi_cookie_consent (your cookie choice) in browser local storage, as well as diag_attrib and diag_result during the diagnostic quiz. Technical storage needed to remember language, consent preference or display your quiz result is exempt under art. 22.2 LSSI-CE. You can clear it at any time in your browser settings.',
-        'When you book through Cal.com, are redirected to Stripe or enter a Jitsi room, those services may use their own cookies, governed by their own policies.',
-      ],
+      paragraphs: [...ANALYTICS_PARAGRAPHS.en],
     },
     {
       id: 'seguridad',

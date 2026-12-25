@@ -32,7 +32,12 @@ async function renderBookingPair(options: { billingEnabled: boolean; locale?: 'e
     createElement(
       I18nProvider,
       null,
-      createElement('section', { id: 'booking' }, createElement(BookingIntro), createElement(BookingWidget))
+      createElement(
+        'section',
+        { id: 'booking' },
+        createElement(BookingIntro),
+        createElement(BookingWidget)
+      )
     )
   )
   await waitFor(() => expect(view.container.querySelector('.booking__pending')).toBeNull())

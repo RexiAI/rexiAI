@@ -110,7 +110,7 @@ describe('AC-024-02: Document head metadata and es_ES / en locale parity', () =>
         name: 'index.html',
         text: repoFile('index.html').replace(
           'https://connect.facebook.net/en_US/fbevents.js',
-          'https://connect.facebook.net/fbevents.js',
+          'https://connect.facebook.net/fbevents.js'
         ),
       },
       { name: 'src/i18n/locales/es.ts', text: repoFile('src/i18n/locales/es.ts') },

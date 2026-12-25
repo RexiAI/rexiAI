@@ -38,7 +38,7 @@ export interface QuizEvaluation {
 
 export function resolveDisqualifyReason(
   answers: QuizAnswers,
-  factors: Record<QuestionId | 'rol', EvaluatedFactor>,
+  factors: Record<QuestionId | 'rol', EvaluatedFactor>
 ): DisqualifyReason {
   if (answers.empleados === 'menos_20' || factors.empleados.disqualify) {
     return 'menos_20_empleados'
@@ -73,7 +73,7 @@ function toExposureLevel(score: number): ExposureLevel {
 }
 
 export function buildCategories(
-  factors: Record<QuestionId | 'rol', EvaluatedFactor>,
+  factors: Record<QuestionId | 'rol', EvaluatedFactor>
 ): readonly ExposureCategory[] {
   const envScore = Math.round((factors.entorno.score + factors.ia_confidencial.score) / 2)
   const shareScore = factors.frecuencia_fuga.score
@@ -85,7 +85,8 @@ export function buildCategories(
       name: 'Entorno y control IA',
       score: envScore,
       level: toExposureLevel(envScore),
-      summary: 'Visibilidad sobre el tenant corporativo y el uso de herramientas de IA con datos internos.',
+      summary:
+        'Visibilidad sobre el tenant corporativo y el uso de herramientas de IA con datos internos.',
     },
     {
       name: 'Exposición y compartición',
@@ -112,7 +113,7 @@ export function buildTags(
   answers: QuizAnswers,
   encaja: boolean,
   nivel: FitLevel,
-  disqualifyReason: DisqualifyReason,
+  disqualifyReason: DisqualifyReason
 ): readonly string[] {
   const tags: string[] = [
     encaja ? 'encaja' : 'no_encaja',

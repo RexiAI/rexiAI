@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  applyScoreCaps,
-  evaluateQuiz,
-  isQualified,
-  type QuizAnswers,
-} from '../domain/quizScoring'
+import { applyScoreCaps, evaluateQuiz, isQualified, type QuizAnswers } from '../domain/quizScoring'
 
 const HIGH_FIT_ANSWERS: QuizAnswers = {
   entorno: 'm365',
@@ -37,7 +32,7 @@ describe('AC-030 Task 2 — Quiz domain scoring, entorno_otro & impact calculati
     const result = evaluateQuiz(
       { ...HIGH_FIT_ANSWERS, entorno: 'otro' },
       'yo',
-      '  Servidores on-premise + Nextcloud  ',
+      '  Servidores on-premise + Nextcloud  '
     )
 
     expect(result.factors.entorno.score).toBe(65)
@@ -80,7 +75,7 @@ describe('AC-030 Task 2 — Quiz domain scoring, entorno_otro & impact calculati
 
     const twoRed = evaluateQuiz(
       { ...HIGH_FIT_ANSWERS, ia_confidencial: 'invalid_value', frecuencia_fuga: 'invalid_value' },
-      'yo',
+      'yo'
     )
     expect(twoRed.score).toBeLessThanOrEqual(20)
     expect(twoRed.encaja).toBe(false)

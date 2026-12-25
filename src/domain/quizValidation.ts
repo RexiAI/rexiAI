@@ -32,7 +32,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 function validatePhone(phoneNumber: string, requiresPhone: boolean): string | undefined {
   const digits = phoneNumber.replace(/[^\d]/g, '')
   if (!digits) {
-    return requiresPhone ? 'Indica un teléfono de contacto para coordinar el diagnóstico.' : undefined
+    return requiresPhone
+      ? 'Indica un teléfono de contacto para coordinar el diagnóstico.'
+      : undefined
   }
   if (digits.length < 6) {
     return 'Introduce un número de teléfono válido.'
@@ -42,7 +44,7 @@ function validatePhone(phoneNumber: string, requiresPhone: boolean): string | un
 
 export function validateContactForm(
   values: ContactFormValues,
-  requiresPhone: boolean,
+  requiresPhone: boolean
 ): ContactFormErrors {
   const errors: ContactFormErrors = {}
   if (!values.nombre.trim()) {

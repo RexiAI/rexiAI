@@ -73,7 +73,7 @@ function resolveLandingUrl(existing: string, href: string, incoming: boolean): s
 
 export function captureAttribution(
   location?: LocationLike | null,
-  storage?: StorageLike | null,
+  storage?: StorageLike | null
 ): AttributionData {
   const loc = location === undefined ? defaultLocation() : location
   const store = storage === undefined ? defaultStorage() : storage
@@ -86,7 +86,7 @@ export function captureAttribution(
   merged.landing_url = resolveLandingUrl(
     existing.landing_url,
     loc.href,
-    hasIncomingAttribution(params),
+    hasIncomingAttribution(params)
   )
   merged.query_params = loc.search || existing.query_params
   persistAttribution(store, merged)
