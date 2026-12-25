@@ -8,7 +8,7 @@ export function Hero() {
       <h1 className="hero-title">{dict.hero.headline}</h1>
       <p className="hero-subtext">{dict.hero.subtext}</p>
       <div className="hero-ctas">
-        <a href="#booking" className="hero-cta--primary">
+        <a href="/quiz" className="hero-cta--primary">
           {dict.hero.ctaBooking}
         </a>
         <a href="#services" className="hero-cta--secondary">

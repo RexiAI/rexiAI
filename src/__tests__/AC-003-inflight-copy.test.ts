@@ -15,8 +15,9 @@ const PANEL_JOIN = 'https://meet.jit.si/rexi-003-flow'
 
 async function renderFreshApp(): Promise<void> {
   vi.resetModules()
-  const { default: App } = await import('../App')
-  render(createElement(App))
+  const { I18nProvider } = await import('../i18n/I18nContext')
+  const { BookingWidget } = await import('../components/BookingWidget')
+  render(createElement(I18nProvider, null, createElement(BookingWidget)))
 }
 
 function jsonResponse(body: unknown): Response {

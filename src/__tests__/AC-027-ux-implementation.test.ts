@@ -62,10 +62,10 @@ describe('AC-027-24 locale parity and copy invariants', () => {
     }
   })
 
-  it('primary hero CTA still targets #booking', async () => {
+  it('primary hero CTA targets /quiz', async () => {
     const { container } = await renderLanding({ locale: 'en' })
     expect(
       section(container, 'hero').querySelector('.hero-cta--primary')?.getAttribute('href')
-    ).toBe('#booking')
+    ).toBe('/quiz')
   })
 })

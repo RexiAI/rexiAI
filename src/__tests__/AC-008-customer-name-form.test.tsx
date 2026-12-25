@@ -8,8 +8,9 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import App from '../App'
+import { BookingWidget } from '../components/BookingWidget'
 import { es } from '../i18n/dictionary'
+import { I18nProvider } from '../i18n/I18nContext'
 
 const TOO_LONG = 'a'.repeat(201)
 
@@ -93,7 +94,11 @@ describe('AC-008 capture the customer name', () => {
 
   it('AC-008-01: empty name blocks submit', async () => {
     const fetchMock = stubFetch()
-    render(<App />)
+    render(
+      <I18nProvider>
+        <BookingWidget />
+      </I18nProvider>
+    )
     await fillForm('')
 
     await submit()
@@ -104,7 +109,11 @@ describe('AC-008 capture the customer name', () => {
 
   it('AC-008-02: whitespace-only name blocks submit', async () => {
     const fetchMock = stubFetch()
-    render(<App />)
+    render(
+      <I18nProvider>
+        <BookingWidget />
+      </I18nProvider>
+    )
     await fillForm('   ')
 
     await submit()
@@ -117,7 +126,11 @@ describe('AC-008 capture the customer name', () => {
     const fetchMock = stubFetch(() =>
       Promise.resolve(jsonResponse({ checkoutUrl: 'https://checkout.stripe.com/pay/cs_1' }))
     )
-    render(<App />)
+    render(
+      <I18nProvider>
+        <BookingWidget />
+      </I18nProvider>
+    )
     await fillForm('Ana López')
 
     await submit()
@@ -140,7 +153,11 @@ describe('AC-008 capture the customer name', () => {
 
   it('AC-008-20: a name longer than 200 characters is rejected client-side', async () => {
     const fetchMock = stubFetch()
-    render(<App />)
+    render(
+      <I18nProvider>
+        <BookingWidget />
+      </I18nProvider>
+    )
     await fillForm(TOO_LONG)
 
     await submit()

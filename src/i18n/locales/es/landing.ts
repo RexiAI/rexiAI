@@ -2,7 +2,7 @@ export const esLanding = {
   head: {
     title: 'RexiAI | Ciberseguridad DLP (Microsoft 365) y Automatización Segura para Empresas',
     description:
-      'Auditorías DLP en Microsoft 365 y automatización segura para que los datos no se escapen de tu empresa. Diagnóstico y controles reales para pymes B2B en España, con respaldo de ingeniería ex-Santander, BME y Verisure y liderazgo técnico certificado CISSP.',
+      'Auditorías DLP en Microsoft 365 y automatización segura para que los datos no se escapen de tu empresa. Diagnóstico y controles reales para pymes B2B en España, por ingenieros de telecomunicaciones ex-Santander (ciberseguridad), BME y Verisure y especialista certificado CISSP.',
     locale: 'es_ES',
     alternate: 'en_GB',
   },
@@ -25,7 +25,7 @@ export const esLanding = {
     subtext:
       'Tú marcas dónde se escapan tus datos y qué procesos manuales te frenan; nosotros diagnosticamos las brechas DLP en Microsoft 365, Google Workspace o tu ERP e implantamos controles reales con alcance, precio y calendario cerrados antes de empezar.',
     proof:
-      'Respaldo técnico: ingeniería ex-Santander (ciberseguridad), BME y Verisure · Liderazgo técnico CISSP · NDA y RGPD art. 28 desde el día 1.',
+      'Ingenieros de Telecomunicaciones (ex-Santander ciberseguridad, BME y Verisure) · Especialista certificado CISSP · NDA y RGPD art. 28 desde el día 1.',
     ctaBooking: 'Reservar llamada técnica (30 min, sin coste)',
     ctaServices: 'Ver servicios y formatos',
   },
@@ -82,7 +82,7 @@ export const esLanding = {
   pricing: {
     title: 'Dos formatos de intervención. Alcance cerrado, sin bolsas de horas.',
     intro:
-      'Tu pyme (entre 25 y 250 empleados) marca el alcance: auditamos Microsoft 365 y Purview, y también Google Workspace, entornos híbridos y ERP. Tras la sesión técnica de 30 minutos recibes presupuesto y calendario cerrados en 48 h.',
+      'Tu pyme (entre 20 y 250 empleados) marca el alcance: auditamos Microsoft 365 y Purview, y también Google Workspace, entornos híbridos y ERP. Tras la sesión técnica de 30 minutos recibes presupuesto y calendario cerrados en 48 h.',
     diagnostic: {
       recommended: 'Punto de partida recomendado',
       tag: 'Formato 01 · Diagnóstico',
@@ -103,7 +103,7 @@ export const esLanding = {
     },
     callout: {
       title: '¿Para quién no es este servicio?',
-      body: 'Si tu empresa tiene menos de 25 empleados, buscas soporte IT reactivo del día a día o solo necesitas un PDF para «cumplir el trámite» sin corregir brechas reales, no somos el proveedor adecuado.',
+      body: 'Si tu empresa tiene menos de 20 empleados, buscas soporte IT reactivo del día a día o solo necesitas un PDF para «cumplir el trámite» sin corregir brechas reales, no somos el proveedor adecuado.',
     },
   },
   proof: {

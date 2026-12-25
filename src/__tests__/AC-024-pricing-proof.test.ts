@@ -38,12 +38,12 @@ function assertPricingCards(pricing: HTMLElement, locale: 'es' | 'en'): void {
   const featuredText = fold(cells[0].textContent ?? '')
   expect(featuredText).toContain('purview')
   expect(featuredText).toContain('google workspace')
-  expect(cells[0].querySelector('a.pricing__cta')?.getAttribute('href')).toBe('#booking')
+  expect(cells[0].querySelector('a.pricing__cta')?.getAttribute('href')).toBe('/quiz')
 
   expect(textOf(cells[1], '.pricing__figure')).toBe(expected.implFigure)
   const implText = fold(cells[1].textContent ?? '')
   expect(implText).toContain('purview')
-  expect(cells[1].querySelector('a.pricing__cta')?.getAttribute('href')).toBe('#booking')
+  expect(cells[1].querySelector('a.pricing__cta')?.getAttribute('href')).toBe('/quiz')
 }
 
 function assertProofPillars(proof: HTMLElement, locale: 'es' | 'en'): void {
@@ -105,7 +105,7 @@ describe('AC-024-05 & AC-024-06: Pricing and Proof B2B rebrand', () => {
       const callout = section(container, 'pricing').querySelector('.pricing__callout')
       expect(callout).not.toBeNull()
       const text = fold(callout?.textContent ?? '')
-      expect(text).toContain('25')
+      expect(text).toContain('20')
       expect(text).toContain('pdf')
       expect(text).not.toContain('microsoft 365')
       vi.unstubAllGlobals()

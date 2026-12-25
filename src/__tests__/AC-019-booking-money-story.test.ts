@@ -1,12 +1,48 @@
 // AC-019 Task 7 — booking: one money story per mode
 // (20-acceptance/AC-019-07-booking-money-story.md).
 // Migrated to Spec 024 B2B 30-min diagnostic positioning while preserving AC-019-15 and AC-019-16.
-import { screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
+import { createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { en, es } from '../i18n/dictionary'
 
-import { elementTexts, renderLanding } from './landing-harness'
+import { elementTexts } from './landing-harness'
+
+async function renderBookingPair(options: { billingEnabled: boolean; locale?: 'es' | 'en' }) {
+  if (options.locale) localStorage.setItem('rexi-locale', options.locale)
+  vi.resetModules()
+  vi.stubGlobal(
+    'fetch',
+    vi.fn((url: unknown) => {
+      if (String(url).includes('/api/config')) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: async () => ({ billingEnabled: options.billingEnabled }),
+        } as Response)
+      }
+      return Promise.resolve({ ok: true, status: 200, json: async () => ({}) } as Response)
+    })
+  )
+  const { I18nProvider } = await import('../i18n/I18nContext')
+  const { BookingIntro } = await import('../components/BookingIntro')
+  const { BookingWidget } = await import('../components/BookingWidget')
+  const view = render(
+    createElement(
+      I18nProvider,
+      null,
+      createElement(
+        'section',
+        { id: 'booking' },
+        createElement(BookingIntro),
+        createElement(BookingWidget)
+      )
+    )
+  )
+  await waitFor(() => expect(view.container.querySelector('.booking__pending')).toBeNull())
+  return view
+}
 
 const STRIKE_CLASS = ['line', 'through'].join('-')
 
@@ -40,7 +76,7 @@ describe('AC-019 booking money story', () => {
   })
 
   it('AC-019-15: free mode tells the B2B diagnostic story and shows no price machinery', async () => {
-    const { container } = await renderLanding({ billingEnabled: false, locale: 'en' })
+    const { container } = await renderBookingPair({ billingEnabled: false, locale: 'en' })
     const section = booking(container)
 
     expect(narrative(section)).toBe(en.booking.narrativeFree)
@@ -58,7 +94,7 @@ describe('AC-019 booking money story', () => {
 
   it('AC-019-15: the Spanish free mode mirrors it', async () => {
     localStorage.setItem('rexi-locale', 'es')
-    const { container } = await renderLanding({ billingEnabled: false })
+    const { container } = await renderBookingPair({ billingEnabled: false })
     const section = booking(container)
 
     expect(narrative(section)).toBe(es.booking.narrativeFree)
@@ -67,7 +103,7 @@ describe('AC-019 booking money story', () => {
   })
 
   it('AC-019-16: paid mode tells the technical diagnostic story and shows one unstruck price line', async () => {
-    const { container } = await renderLanding({ billingEnabled: true, locale: 'en' })
+    const { container } = await renderBookingPair({ billingEnabled: true, locale: 'en' })
     const section = booking(container)
     const panel = card(container)
 
@@ -92,7 +128,7 @@ describe('AC-019 booking money story', () => {
 
   it('AC-019-16: the Spanish paid mode mirrors it', async () => {
     localStorage.setItem('rexi-locale', 'es')
-    const { container } = await renderLanding({ billingEnabled: true })
+    const { container } = await renderBookingPair({ billingEnabled: true })
     const section = booking(container)
 
     expect(narrative(section)).toBe(es.booking.narrativePaid)

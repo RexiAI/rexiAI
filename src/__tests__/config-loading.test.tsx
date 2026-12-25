@@ -33,8 +33,9 @@ describe('booking config loading', () => {
       })
     )
 
-    const { default: App } = await import('../App')
-    render(createElement(App))
+    const { I18nProvider } = await import('../i18n/I18nContext')
+    const { BookingWidget } = await import('../components/BookingWidget')
+    render(createElement(I18nProvider, null, createElement(BookingWidget)))
 
     expect(document.querySelector('.booking-pricing')?.textContent).toBe('Cargando la reserva…')
     expect(document.querySelector('.duration-group')).toBeNull()

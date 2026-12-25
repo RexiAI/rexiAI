@@ -1,6 +1,10 @@
 import { LanguageSwitcher } from './LanguageSwitcher'
 
-export function LegalPageNav() {
+interface LegalPageNavProps {
+  showLanguageSwitcher?: boolean
+}
+
+export function LegalPageNav({ showLanguageSwitcher = true }: LegalPageNavProps = {}) {
   return (
     <nav className="nav">
       <div className="nav-links">
@@ -9,7 +13,7 @@ export function LegalPageNav() {
           RexiAI
         </a>
       </div>
-      <LanguageSwitcher />
+      {showLanguageSwitcher && <LanguageSwitcher />}
     </nav>
   )
 }

@@ -36,8 +36,9 @@ function stubNetwork(billingEnabled: boolean): void {
 
 async function bookThrough(dict: typeof es | typeof en): Promise<HTMLElement> {
   vi.resetModules()
-  const { default: App } = await import('../App')
-  render(createElement(App))
+  const { I18nProvider } = await import('../i18n/I18nContext')
+  const { BookingWidget } = await import('../components/BookingWidget')
+  render(createElement(I18nProvider, null, createElement(BookingWidget)))
   fireEvent.change(document.getElementById('booking-date') as HTMLInputElement, {
     target: { value: '2027-03-01' },
   })

@@ -5,7 +5,7 @@ export const enLanding: Pick<Dictionary, keyof typeof esLanding> = {
   head: {
     title: 'RexiAI | Microsoft 365 DLP Cybersecurity & Secure Automation for B2B SMEs',
     description:
-      'DLP audits in Microsoft 365 and secure automation so data does not leak out of your company. Diagnostics and real controls for B2B SMEs in Spain, backed by ex-Santander, BME, and Verisure engineering and CISSP-certified technical leadership.',
+      'DLP audits in Microsoft 365 and secure automation so data does not leak out of your company. Diagnostics and real controls for B2B SMEs in Spain, led by ex-Santander (cybersecurity), BME, and Verisure telecommunications engineers and a CISSP-certified specialist.',
     locale: 'en_GB',
     alternate: 'es_ES',
   },
@@ -28,7 +28,7 @@ export const enLanding: Pick<Dictionary, keyof typeof esLanding> = {
     subtext:
       'You show us where your data leaks out and which manual processes slow you down; we diagnose DLP gaps across Microsoft 365, Google Workspace, or your ERP and deploy real controls with fixed scope, price, and schedule agreed before work starts.',
     proof:
-      'Technical backing: Ex-Santander (cybersecurity), BME & Verisure engineering · CISSP technical leadership · NDA & GDPR Art. 28 from day one.',
+      'Telecommunications engineers (ex-Santander cybersecurity, BME & Verisure) · CISSP-certified specialist · NDA & GDPR Art. 28 from day one.',
     ctaBooking: 'Book a technical call (30 min, free)',
     ctaServices: 'View services and formats',
   },
@@ -85,7 +85,7 @@ export const enLanding: Pick<Dictionary, keyof typeof esLanding> = {
   pricing: {
     title: 'Two engagement formats. Closed scope, no hourly retainers.',
     intro:
-      'Your B2B SME (25 to 250 employees) sets the scope: we audit Microsoft 365 and Purview, plus Google Workspace, hybrid environments, and ERPs. After the 30-minute technical session you receive a closed-scope proposal and schedule within 48 hours.',
+      'Your B2B SME (20 to 250 employees) sets the scope: we audit Microsoft 365 and Purview, plus Google Workspace, hybrid environments, and ERPs. After the 30-minute technical session you receive a closed-scope proposal and schedule within 48 hours.',
     diagnostic: {
       recommended: 'Recommended starting point',
       tag: 'Format 01 · Diagnostic',
@@ -107,7 +107,7 @@ export const enLanding: Pick<Dictionary, keyof typeof esLanding> = {
     },
     callout: {
       title: 'Who is this service not for?',
-      body: 'If your company has fewer than 25 employees, is looking for reactive day-to-day IT support, or only wants a compliance PDF without fixing real gaps, we are not the right fit.',
+      body: 'If your company has fewer than 20 employees, is looking for reactive day-to-day IT support, or only wants a compliance PDF without fixing real gaps, we are not the right fit.',
     },
   },
   proof: {

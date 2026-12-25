@@ -4,8 +4,9 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import App from '../App'
+import { BookingWidget } from '../components/BookingWidget'
 import { en, es } from '../i18n/dictionary'
+import { I18nProvider } from '../i18n/I18nContext'
 
 const JOIN_URL = 'https://meet.jit.si/rexi-test'
 
@@ -72,7 +73,11 @@ describe.each([
   })
 
   it('AC-002-17: panel renders inline instead of the form with dictionary copy', async () => {
-    render(<App />)
+    render(
+      <I18nProvider>
+        <BookingWidget />
+      </I18nProvider>
+    )
     await bookSession(dict)
 
     const panel = document.querySelector('.booking-confirmation')
@@ -102,7 +107,11 @@ describe.each([
   })
 
   it('AC-002-17: panel copy is dictionary-only — no internal-state words leak', async () => {
-    render(<App />)
+    render(
+      <I18nProvider>
+        <BookingWidget />
+      </I18nProvider>
+    )
     await bookSession(dict)
     const panel = document.querySelector('.booking-confirmation') as HTMLElement
     expect(panel.textContent).not.toMatch(/billing|stripe|disabled|checkout/i)

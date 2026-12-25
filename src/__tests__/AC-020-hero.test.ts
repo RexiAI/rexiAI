@@ -86,7 +86,7 @@ describe('AC-020 hero', () => {
       const hero = section(container, 'hero')
 
       const primary = hero.querySelector('a.hero-cta--primary') as HTMLAnchorElement
-      expect(primary.getAttribute('href')).toBe('#booking')
+      expect(primary.getAttribute('href')).toBe('/quiz')
 
       const secondary = hero.querySelector('a.hero-cta--secondary') as HTMLAnchorElement
       expect(secondary.getAttribute('href')).toBe('#services')

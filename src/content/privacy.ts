@@ -12,6 +12,7 @@ import type { Locale } from '../i18n/dictionary'
 
 import { ANALYTICS_PARAGRAPHS } from './analyticsDisclosure'
 import { LEGAL_ENTITY } from './legalEntity'
+import { QUIZ_PROCESSORS } from './quizProcessorsDisclosure'
 
 export { LEGAL_ENTITY }
 
@@ -139,6 +140,7 @@ const es: PrivacyDoc = {
             'GitHub, Inc. (EE. UU.)',
             'Almacenamiento interno de los resúmenes de sesión, con acceso restringido a RexiAI',
           ],
+          ...QUIZ_PROCESSORS.es,
         ],
       },
     },
@@ -187,11 +189,7 @@ const es: PrivacyDoc = {
     {
       id: 'cookies',
       heading: '10. Cookies y almacenamiento local',
-      paragraphs: [
-        ...ANALYTICS_PARAGRAPHS.es,
-        'Guardamos una única entrada en el almacenamiento local del navegador, rexi-locale, para recordar el idioma que eliges. Es un almacenamiento técnico necesario para prestarte el servicio que solicitas, por lo que está exento del consentimiento del art. 22.2 de la LSSI-CE. Puedes borrarla desde la configuración de tu navegador.',
-        'Cuando te redirigimos a la pasarela de pago de Stripe o entras en la sala de Jitsi, esos servicios pueden usar sus propias cookies; se rigen por sus propias políticas.',
-      ],
+      paragraphs: [...ANALYTICS_PARAGRAPHS.es],
     },
     {
       id: 'seguridad',
@@ -308,6 +306,7 @@ const en: PrivacyDoc = {
             'GitHub, Inc. (USA)',
             'Internal storage of session summaries, access restricted to RexiAI',
           ],
+          ...QUIZ_PROCESSORS.en,
         ],
       },
     },
@@ -356,11 +355,7 @@ const en: PrivacyDoc = {
     {
       id: 'cookies',
       heading: '10. Cookies and local storage',
-      paragraphs: [
-        ...ANALYTICS_PARAGRAPHS.en,
-        'We store a single entry in the browser local storage, rexi-locale, to remember the language you choose. It is technical storage necessary to provide the service you request, so it is exempt from consent under art. 22.2 LSSI-CE. You can delete it from your browser settings.',
-        'When we redirect you to the Stripe payment gateway or you enter a Jitsi room, those services may use their own cookies, governed by their own policies.',
-      ],
+      paragraphs: [...ANALYTICS_PARAGRAPHS.en],
     },
     {
       id: 'seguridad',

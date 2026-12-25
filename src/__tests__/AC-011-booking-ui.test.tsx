@@ -2,6 +2,16 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 import App from '../App'
+import { BookingWidget } from '../components/BookingWidget'
+import { I18nProvider } from '../i18n/I18nContext'
+
+function renderWidget() {
+  return render(
+    <I18nProvider>
+      <BookingWidget />
+    </I18nProvider>
+  )
+}
 
 describe('AC-011', () => {
   beforeEach(() => {
@@ -23,7 +33,7 @@ describe('AC-011', () => {
       return Promise.resolve({ ok: true, json: async () => ({}) } as any)
     })
     vi.stubGlobal('fetch', fetchMock)
-    render(<App />)
+    renderWidget()
     const dateInput = document.getElementById('booking-date') as HTMLInputElement
     expect(dateInput).toBeTruthy()
     fireEvent.change(dateInput, { target: { value: '2027-03-01' } })
@@ -37,7 +47,7 @@ describe('AC-011', () => {
   })
 
   it('AC-011-02: Duration control offers whole hours 1 to 4 only', async () => {
-    render(<App />)
+    renderWidget()
     // The duration selector waits for /api/config so a free-mode visitor never
     // sees paid duration choices flash before the mode is known.
     await waitFor(() => expect(screen.getByRole('button', { name: '1h' })).toBeInTheDocument())
@@ -75,7 +85,7 @@ describe('AC-011', () => {
     delete (window as any).location
     ;(window as any).location = { href: '' } as any
 
-    render(<App />)
+    renderWidget()
     const dateInput = document.getElementById('booking-date') as HTMLInputElement
     fireEvent.change(dateInput, { target: { value: '2027-03-01' } })
     await waitFor(() => screen.getByText('10:00'))
@@ -128,7 +138,7 @@ describe('AC-011', () => {
       .fn()
       .mockResolvedValue({ ok: true, json: async () => ({ checkoutUrl: 'https://x' }) } as any)
     vi.stubGlobal('fetch', fetchMock)
-    render(<App />)
+    renderWidget()
     const dateInput = document.getElementById('booking-date') as HTMLInputElement
     // need date and slot to not trigger missing fields first, but invalid email should still block
     // set date, mock availability quickly
@@ -163,7 +173,7 @@ describe('AC-011', () => {
   it('AC-011-06: Missing required fields block submission', async () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
-    render(<App />)
+    renderWidget()
     const submit = screen.getByRole('button', { name: /Reservar y pagar/i })
     fireEvent.click(submit)
     await new Promise((r) => setTimeout(r, 50))

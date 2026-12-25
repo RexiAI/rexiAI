@@ -1,11 +1,42 @@
 // Unit tests for landing boundary behaviours: unreadable-localStorage fallback,
 // duration selector / hours API contract, heading hierarchy, and contact copy.
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { en, es } from '../i18n/dictionary'
 
 import { renderLanding } from './landing-harness'
+
+async function renderBookingWidget(options: { billingEnabled: boolean; availability?: boolean }) {
+  vi.resetModules()
+  const fetchMock = vi.fn((url: unknown) => {
+    const u = String(url)
+    if (u.includes('/api/config')) {
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: async () => ({ billingEnabled: options.billingEnabled }),
+      } as Response)
+    }
+    if (options.availability && u.includes('/api/availability')) {
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: async () => ({ date: '2027-03-01', slots: ['10:00'] }),
+      } as Response)
+    }
+    return Promise.resolve({ ok: true, status: 200, json: async () => ({}) } as Response)
+  })
+  vi.stubGlobal('fetch', fetchMock as unknown as typeof fetch)
+  const { I18nProvider } = await import('../i18n/I18nContext')
+  const { BookingWidget } = await import('../components/BookingWidget')
+  render(createElement(I18nProvider, null, createElement(BookingWidget)))
+  await waitFor(() =>
+    expect(document.querySelector('.booking-pricing')?.textContent).not.toBe('Cargando la reserva…')
+  )
+  return { fetchMock }
+}
 
 const CONTACT_SELECTORS = ['#contact h2', '#contact .contact__body', '#contact .contact__cta']
 
@@ -73,7 +104,7 @@ describe('landing units', () => {
   })
 
   it('free mode booking request keeps the hours field', async () => {
-    const { fetchMock } = await renderLanding({ billingEnabled: false, availability: true })
+    const { fetchMock } = await renderBookingWidget({ billingEnabled: false, availability: true })
     await fillAndSubmit()
     await waitFor(() =>
       expect(fetchMock).toHaveBeenCalledWith(
@@ -85,7 +116,7 @@ describe('landing units', () => {
   })
 
   it('paid mode keeps the whole-hour selector', async () => {
-    await renderLanding({ billingEnabled: true })
+    await renderBookingWidget({ billingEnabled: true })
     expect(document.querySelector('.duration-group')).not.toBeNull()
     for (const hours of [1, 2, 3, 4]) {
       expect(screen.getByRole('button', { name: `${hours}h` })).toBeInTheDocument()

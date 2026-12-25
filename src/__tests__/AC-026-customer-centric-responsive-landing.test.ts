@@ -145,7 +145,7 @@ describe('AC-026 customer-centric responsive landing', () => {
       const hero = section(container, 'hero')
       const links = hero.querySelectorAll('.hero-ctas a')
       expect(links).toHaveLength(2)
-      expect(hero.querySelector('a.hero-cta--primary')?.getAttribute('href')).toBe('#booking')
+      expect(hero.querySelector('a.hero-cta--primary')?.getAttribute('href')).toBe('/quiz')
       expect(hero.querySelector('a.hero-cta--secondary')?.getAttribute('href')).toBe('#services')
       expect(hero.querySelector('a[href^="mailto:"]')).toBeNull()
       expect(hero.querySelector('a[href*="wa.me"]')).toBeNull()
