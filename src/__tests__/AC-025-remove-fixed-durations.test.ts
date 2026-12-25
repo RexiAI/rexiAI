@@ -80,7 +80,7 @@ describe('AC-025: Remove fixed delivery durations and unify 48h proposal turnaro
 
   it('AC-025-03: ES pricing intro unifies proposal turnaround to 48 h and removes 24 h', () => {
     expect(es.pricing.intro).toBe(
-      'Tu pyme (entre 25 y 250 empleados) marca el alcance: auditamos Microsoft 365 y Purview, y también Google Workspace, entornos híbridos y ERP. Tras la sesión técnica de 30 minutos recibes presupuesto y calendario cerrados en 48 h.'
+      'Tu pyme (entre 20 y 250 empleados) marca el alcance: auditamos Microsoft 365 y Purview, y también Google Workspace, entornos híbridos y ERP. Tras la sesión técnica de 30 minutos recibes presupuesto y calendario cerrados en 48 h.'
     )
     expect(es.pricing.intro).toContain('48 h')
     expect(es.pricing.intro).not.toMatch(/\b24\s*h\b/i)
@@ -88,7 +88,7 @@ describe('AC-025: Remove fixed delivery durations and unify 48h proposal turnaro
 
   it('AC-025-04: EN pricing intro unifies proposal turnaround to 48 hours and removes 24 hours', () => {
     expect(en.pricing.intro).toBe(
-      'Your B2B SME (25 to 250 employees) sets the scope: we audit Microsoft 365 and Purview, plus Google Workspace, hybrid environments, and ERPs. After the 30-minute technical session you receive a closed-scope proposal and schedule within 48 hours.'
+      'Your B2B SME (20 to 250 employees) sets the scope: we audit Microsoft 365 and Purview, plus Google Workspace, hybrid environments, and ERPs. After the 30-minute technical session you receive a closed-scope proposal and schedule within 48 hours.'
     )
     expect(en.pricing.intro).toContain('48 hours')
     expect(en.pricing.intro).not.toMatch(/\b24\s*hours\b/i)

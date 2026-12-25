@@ -45,5 +45,10 @@ export async function sendQuizResendEmail(
       html: email.html,
     }),
   })
+  if (!response.ok) {
+    const detail = typeof response.text === 'function' ? await response.text().catch(() => '') : ''
+    // eslint-disable-next-line no-console
+    console.error(`[quiz-email] Resend HTTP ${response.status}: ${detail.slice(0, 300)}`)
+  }
   return response.ok
 }

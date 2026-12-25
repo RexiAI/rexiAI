@@ -105,7 +105,7 @@ describe('AC-024-05 & AC-024-06: Pricing and Proof B2B rebrand', () => {
       const callout = section(container, 'pricing').querySelector('.pricing__callout')
       expect(callout).not.toBeNull()
       const text = fold(callout?.textContent ?? '')
-      expect(text).toContain('25')
+      expect(text).toContain('20')
       expect(text).toContain('pdf')
       expect(text).not.toContain('microsoft 365')
       vi.unstubAllGlobals()

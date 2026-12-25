@@ -1,3 +1,4 @@
+import { complianceSummary, envSummary } from './quizCategoryCopy.js'
 import type { QuestionFlag, QuestionId } from './quizQuestions.js'
 
 export type QuizAnswers = Record<QuestionId, string>
@@ -73,7 +74,9 @@ function toExposureLevel(score: number): ExposureLevel {
 }
 
 export function buildCategories(
-  factors: Record<QuestionId | 'rol', EvaluatedFactor>
+  factors: Record<QuestionId | 'rol', EvaluatedFactor>,
+  answers?: QuizAnswers,
+  entornoOtro = ''
 ): readonly ExposureCategory[] {
   const envScore = Math.round((factors.entorno.score + factors.ia_confidencial.score) / 2)
   const shareScore = factors.frecuencia_fuga.score
@@ -85,26 +88,27 @@ export function buildCategories(
       name: 'Entorno y control IA',
       score: envScore,
       level: toExposureLevel(envScore),
-      summary:
-        'Visibilidad sobre el tenant corporativo y el uso de herramientas de IA con datos internos.',
+      summary: envSummary(answers?.entorno ?? '', entornoOtro),
     },
     {
       name: 'Exposición y compartición',
       score: shareScore,
       level: toExposureLevel(shareScore),
-      summary: 'Frecuencia de salida de documentación sensible fuera de los canales controlados.',
+      summary:
+        'Uso de medios no controlados (enlaces abiertos, correo externo, WhatsApp o canales de terceros).',
     },
     {
       name: 'Cumplimiento y brechas',
       score: compScore,
       level: toExposureLevel(compScore),
-      summary: 'Nivel de presión regulatoria, contractual y exigencia de clientes enterprise.',
+      summary: complianceSummary(answers?.normativa_brechas ?? ''),
     },
     {
       name: 'Carga manual y tamaño',
       score: loadScore,
       level: toExposureLevel(loadScore),
-      summary: 'Horas semanales perdidas en tareas repetitivas y escala operativa del equipo.',
+      summary:
+        'Horas semanales perdidas en tareas manuales repetitivas y escala operativa del equipo.',
     },
   ]
 }

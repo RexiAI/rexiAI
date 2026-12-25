@@ -75,7 +75,7 @@ export function evaluateQuiz(
     disqualifyReason,
     entorno_otro: trimmedEntornoOtro,
     tags: buildTags(answers, encaja, nivel, disqualifyReason),
-    categories: buildCategories(factors),
+    categories: buildCategories(factors, answers, trimmedEntornoOtro),
     factors,
   }
 }

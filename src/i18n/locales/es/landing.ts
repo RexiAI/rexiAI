@@ -82,7 +82,7 @@ export const esLanding = {
   pricing: {
     title: 'Dos formatos de intervención. Alcance cerrado, sin bolsas de horas.',
     intro:
-      'Tu pyme (entre 25 y 250 empleados) marca el alcance: auditamos Microsoft 365 y Purview, y también Google Workspace, entornos híbridos y ERP. Tras la sesión técnica de 30 minutos recibes presupuesto y calendario cerrados en 48 h.',
+      'Tu pyme (entre 20 y 250 empleados) marca el alcance: auditamos Microsoft 365 y Purview, y también Google Workspace, entornos híbridos y ERP. Tras la sesión técnica de 30 minutos recibes presupuesto y calendario cerrados en 48 h.',
     diagnostic: {
       recommended: 'Punto de partida recomendado',
       tag: 'Formato 01 · Diagnóstico',
@@ -103,7 +103,7 @@ export const esLanding = {
     },
     callout: {
       title: '¿Para quién no es este servicio?',
-      body: 'Si tu empresa tiene menos de 25 empleados, buscas soporte IT reactivo del día a día o solo necesitas un PDF para «cumplir el trámite» sin corregir brechas reales, no somos el proveedor adecuado.',
+      body: 'Si tu empresa tiene menos de 20 empleados, buscas soporte IT reactivo del día a día o solo necesitas un PDF para «cumplir el trámite» sin corregir brechas reales, no somos el proveedor adecuado.',
     },
   },
   proof: {

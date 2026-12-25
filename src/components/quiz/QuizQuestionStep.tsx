@@ -27,6 +27,11 @@ export function QuizQuestionStep({
 
   return (
     <section className="quiz-card" aria-labelledby="quiz-question-title">
+      {stepIndex === 0 && (
+        <p className="quiz-intro-eyebrow">
+          Diagnóstico gratuito de fuga de datos e IA · 6 preguntas · 2 min · Auditor CISSP
+        </p>
+      )}
       <div className="quiz-progress" aria-label={`Pregunta ${stepIndex + 1} de ${totalSteps}`}>
         <span className="quiz-progress__label">
           Pregunta {stepIndex + 1} de {totalSteps}

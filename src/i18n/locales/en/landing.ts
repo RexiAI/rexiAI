@@ -85,7 +85,7 @@ export const enLanding: Pick<Dictionary, keyof typeof esLanding> = {
   pricing: {
     title: 'Two engagement formats. Closed scope, no hourly retainers.',
     intro:
-      'Your B2B SME (25 to 250 employees) sets the scope: we audit Microsoft 365 and Purview, plus Google Workspace, hybrid environments, and ERPs. After the 30-minute technical session you receive a closed-scope proposal and schedule within 48 hours.',
+      'Your B2B SME (20 to 250 employees) sets the scope: we audit Microsoft 365 and Purview, plus Google Workspace, hybrid environments, and ERPs. After the 30-minute technical session you receive a closed-scope proposal and schedule within 48 hours.',
     diagnostic: {
       recommended: 'Recommended starting point',
       tag: 'Format 01 · Diagnostic',
@@ -107,7 +107,7 @@ export const enLanding: Pick<Dictionary, keyof typeof esLanding> = {
     },
     callout: {
       title: 'Who is this service not for?',
-      body: 'If your company has fewer than 25 employees, is looking for reactive day-to-day IT support, or only wants a compliance PDF without fixing real gaps, we are not the right fit.',
+      body: 'If your company has fewer than 20 employees, is looking for reactive day-to-day IT support, or only wants a compliance PDF without fixing real gaps, we are not the right fit.',
     },
   },
   proof: {

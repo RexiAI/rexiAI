@@ -3,7 +3,7 @@ import type { QuizQuestion, RolOption } from './quizTypes.js'
 export const QUIZ_QUESTIONS_PART_B: readonly QuizQuestion[] = [
   {
     id: 'normativa_brechas',
-    title: '¿Qué presión normativa o de clientes tenéis en protección de datos y brechas?',
+    title: '¿Qué presión normativa o de clientes tiene tu empresa en protección de datos?',
     subtitle: 'Evalúa el impacto regulatorio o contractual ante una auditoría o incidente.',
     weight: 0.15,
     options: [
@@ -36,9 +36,9 @@ export const QUIZ_QUESTIONS_PART_B: readonly QuizQuestion[] = [
   {
     id: 'horas_manuales',
     title:
-      '¿Cuántas horas a la semana dedica el equipo a revisar permisos o tareas manuales de control?',
+      '¿Cuántas horas a la semana pierde tu equipo en tareas manuales repetitivas o control de archivos?',
     subtitle:
-      'Revisar permisos, incidencias de acceso o controlar manualmente dónde acaban los archivos.',
+      'Copiar datos entre correo/Excel/ERP, preparar auditorías o revisar dónde acaban los documentos.',
     weight: 0.1,
     options: [
       {
@@ -74,8 +74,7 @@ export const QUIZ_QUESTIONS_PART_B: readonly QuizQuestion[] = [
   {
     id: 'empleados',
     title: '¿Cuántas personas trabajan actualmente en tu empresa?',
-    subtitle:
-      'Nuestro programa DLP y automatización está diseñado para pymes B2B a partir de 20 personas.',
+    subtitle: 'Nos ayuda a dimensionar el alcance y las prioridades de tu diagnóstico.',
     weight: 0.1,
     options: [
       {

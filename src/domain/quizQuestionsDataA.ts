@@ -3,8 +3,9 @@ import type { QuizQuestion } from './quizTypes.js'
 export const QUIZ_QUESTIONS_PART_A: readonly QuizQuestion[] = [
   {
     id: 'entorno',
-    title: '¿Qué entorno de trabajo usáis principalmente en la empresa?',
-    subtitle: 'Esto nos indica qué controles técnicos DLP existen y dónde se concentra el riesgo.',
+    title: '¿Qué entorno de trabajo usa principalmente tu empresa?',
+    subtitle:
+      'Cada plataforma tiene puntos de fuga distintos (permisos, enlaces compartidos y correo).',
     weight: 0.15,
     options: [
       {
@@ -36,35 +37,33 @@ export const QUIZ_QUESTIONS_PART_A: readonly QuizQuestion[] = [
   },
   {
     id: 'ia_confidencial',
-    title:
-      '¿Cómo usa el equipo herramientas de IA pública (ChatGPT, Claude, Gemini en cuentas personales/gratuitas, etc.) con datos internos?',
+    title: '¿Cómo usa tu equipo ChatGPT, Claude o Gemini con datos internos?',
     subtitle:
-      'Pegar contratos, nóminas o código en IA pública saca datos fuera de tu entorno (a diferencia de Copilot corporativo, donde los datos permanecen en tu tenant y el riesgo principal son los permisos internos).',
+      'Pegar contratos, nóminas o código en IA pública saca datos fuera de tu empresa (a diferencia de Copilot corporativo en tu propio entorno).',
     weight: 0.2,
     options: [
       {
         value: 'sin_controles',
-        label: 'El equipo pega datos internos o de clientes en IA pública sin controles DLP',
+        label: 'Pegan datos de clientes o internos en IA pública sin control',
         score: 100,
         flag: 'green',
       },
       {
         value: 'uso_informal',
-        label: 'Probablemente usan IA pública por su cuenta, sin visibilidad ni bloqueo técnico',
+        label: 'Probablemente lo usan, pero no tenemos visibilidad',
         score: 95,
         flag: 'green',
       },
       {
         value: 'politica_papel',
-        label:
-          'Solo permitimos IA corporativa (p. ej. Copilot en el tenant) en papel, sin bloqueo técnico de IA pública',
+        label: 'Tenemos norma en papel, sin bloqueo técnico de IA pública',
         score: 80,
         flag: 'green',
       },
       {
         value: 'controlado',
         label:
-          'La IA pública está bloqueada técnicamente con políticas DLP activas (solo entorno corporativo gobernado)',
+          'Se aplican medidas técnicas que restringen el uso de IA pública (solo IA corporativa)',
         score: 30,
         flag: 'orange',
       },
@@ -73,35 +72,35 @@ export const QUIZ_QUESTIONS_PART_A: readonly QuizQuestion[] = [
   {
     id: 'frecuencia_fuga',
     title:
-      '¿Con qué frecuencia se comparten archivos sensibles fuera o por canales no controlados?',
+      '¿Se utilizan con frecuencia medios no controlados para trabajar o transmitir información?',
     subtitle:
-      'Enlaces abiertos de SharePoint/Drive, reenvíos externos, WhatsApp o correos personales.',
+      'Enlaces abiertos de SharePoint/Drive, reenvíos externos, WhatsApp, WeTransfer o correos personales.',
     weight: 0.2,
     options: [
       {
         value: 'todos_los_dias',
-        label: 'Todos los días (5+ días/semana)',
+        label: 'Sí, se utilizan medios no controlados de cualquier tipo',
         score: 100,
         flag: 'green',
         diasSemana: 5,
       },
       {
         value: 'varias_semana',
-        label: '3 a 4 días a la semana',
+        label: 'Sí, cuando los impone un cliente o proveedor externo',
         score: 90,
         flag: 'green',
         diasSemana: 3.5,
       },
       {
         value: 'ocasional',
-        label: '1 a 2 días a la semana',
+        label: 'Por política todo es corporativo, pero sin restricción técnica',
         score: 75,
         flag: 'green',
         diasSemana: 1.5,
       },
       {
         value: 'nunca',
-        label: 'Casi nunca / está todo restringido',
+        label: 'Todo está restringido a nivel técnico',
         score: 35,
         flag: 'orange',
         diasSemana: 0.5,

@@ -24,12 +24,25 @@ function verdictHeading(result: StoredQuizResult): string {
   return `${greeting} entorno encaja para un diagnóstico DLP preventivo en modo lectura`
 }
 
+function riskBadgeText(score: number): string {
+  if (score >= 80) {
+    return `Riesgo crítico · ${score}/100`
+  }
+  if (score >= 60) {
+    return `Prioridad alta · ${score}/100`
+  }
+  return `Prioridad media · ${score}/100`
+}
+
 function ResultMetrics({ result }: { result: StoredQuizResult }) {
+  const weeklyHours = Math.round((result.horasAnuales / 48) * 10) / 10
   return (
     <div className="resultado-metrics">
       <div className="resultado-metric">
         <span className="resultado-metric__value">{result.horasAnuales}</span>
-        <span className="resultado-metric__label">horas manuales perdidas al año</span>
+        <span className="resultado-metric__label">
+          horas manuales perdidas al año (~{weeklyHours} h/sem × 48 semanas)
+        </span>
       </div>
       <div className="resultado-metric">
         <span className="resultado-metric__value">{result.diasLaborablesAnuales}</span>
@@ -37,7 +50,7 @@ function ResultMetrics({ result }: { result: StoredQuizResult }) {
       </div>
       <div className="resultado-metric">
         <span className="resultado-metric__value">{result.score}/100</span>
-        <span className="resultado-metric__label">índice de prioridad DLP</span>
+        <span className="resultado-metric__label">índice de exposición</span>
       </div>
     </div>
   )
@@ -107,7 +120,7 @@ function ResultCalendarSection({ calendarUrl }: { calendarUrl: string }) {
 function ResultHero({ result }: { result: StoredQuizResult }) {
   return (
     <section className="resultado-hero" aria-labelledby="resultado-title">
-      <span className="resultado-badge">Diagnóstico cualificado · {result.score}/100</span>
+      <span className="resultado-badge">{riskBadgeText(result.score)}</span>
       <h1 id="resultado-title" className="resultado-hero__title">
         {verdictHeading(result)}
       </h1>

@@ -36,10 +36,10 @@ export function QuizContactForm({
       </div>
 
       <h1 id="quiz-contact-title" className="quiz-card__title">
-        ¿Dónde te mostramos tu informe de exposición DLP?
+        Recibe tu informe detallado y desbloquea tu puntuación ahora
       </h1>
       <p className="quiz-card__subtitle">
-        Calcularemos tus horas manuales perdidas al año y las 4 áreas críticas de tu entorno.
+        Te mostramos al instante tus horas perdidas al año y las 4 áreas críticas de tu entorno.
       </p>
 
       <form className="quiz-form" onSubmit={onSubmit} noValidate>
@@ -58,6 +58,15 @@ export function QuizContactForm({
             {submitting ? 'Calculando diagnóstico...' : 'Ver mi diagnóstico'}
           </button>
         </div>
+
+        <p className="quiz-rgpd-notice">
+          Responsable: RexiAI · Finalidad: preparar y enviarte tu diagnóstico · Puedes ejercer tus
+          derechos según nuestra{' '}
+          <a href="/privacidad" className="footer__link">
+            Política de privacidad
+          </a>
+          .
+        </p>
       </form>
     </section>
   )
