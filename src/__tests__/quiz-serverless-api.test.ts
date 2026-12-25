@@ -100,9 +100,40 @@ describe('Vercel serverless quiz endpoints (/api/quiz-submit & /api/quiz-noencaj
     expect(url).toBe('https://api.resend.com/emails')
     const sent = JSON.parse(init.body)
     expect(sent.to).toEqual(['info@rexi-ai.com'])
+    expect(sent.from).toBe('RexiAI <info@rexi-ai.com>')
     expect(sent.subject).toContain('CUALIFICADO (95/100)')
     expect(sent.html).not.toContain('<script>')
     expect(sent.html).toContain('&lt;script&gt;')
+  })
+
+  it('returns 502 with a bounded Resend diagnostic and stops before CAPI when Resend rejects the key', async () => {
+    process.env.META_CAPI_TOKEN = 'capi_test_token'
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const resendError = JSON.stringify({
+      statusCode: 400,
+      name: 'validation_error',
+      message: 'API key is invalid',
+    })
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 400,
+      text: vi.fn().mockResolvedValue(resendError),
+    })
+    const out = createMockRes()
+
+    await handleQuizSubmit({ method: 'POST', body: VALID_QUIZ_BODY }, out.res, fetchMock)
+
+    expect(out.getStatus()).toBe(502)
+    expect(out.getBody()).toEqual({
+      error: { code: 'EMAIL_ERROR', message: 'Failed to deliver quiz notification' },
+    })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(errorSpy).toHaveBeenCalledTimes(1)
+    const logged = String(errorSpy.mock.calls[0][0])
+    expect(logged).toContain('[quiz-email] Resend HTTP 400')
+    expect(logged).toContain('API key is invalid')
+    expect(logged).not.toContain('re_test_key')
+    expect(logged.length).toBeLessThan(340)
   })
 
   it('reuses the existing EMAIL_TO and EMAIL_FROM variables when quiz aliases are absent', async () => {
