@@ -105,6 +105,22 @@ describe('Vercel serverless quiz endpoints (/api/quiz-submit & /api/quiz-noencaj
     expect(sent.html).toContain('&lt;script&gt;')
   })
 
+  it('reuses the existing EMAIL_TO and EMAIL_FROM variables when quiz aliases are absent', async () => {
+    delete process.env.OPERATOR_EMAIL
+    delete process.env.RESEND_FROM
+    process.env.EMAIL_TO = 'info@rexi-ai.com'
+    process.env.EMAIL_FROM = 'RexiAI <info@rexi-ai.com>'
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true })
+    const out = createMockRes()
+
+    await handleQuizSubmit({ method: 'POST', body: VALID_QUIZ_BODY }, out.res, fetchMock)
+
+    expect(out.getStatus()).toBe(200)
+    const sent = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(sent.to).toEqual(['info@rexi-ai.com'])
+    expect(sent.from).toBe('RexiAI <info@rexi-ai.com>')
+  })
+
   it('also dispatches Meta CAPI CompleteRegistration with hashed email/phone when META_CAPI_TOKEN is set', async () => {
     process.env.META_CAPI_TOKEN = 'capi_test_token'
     const fetchMock = vi.fn().mockResolvedValue({ ok: true })
