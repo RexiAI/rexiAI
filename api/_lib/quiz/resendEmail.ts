@@ -16,11 +16,13 @@ function readEnv(key: string): string {
 
 export function readResendConfig(): ResendConfig | null {
   const apiKey = readEnv('RESEND_API_KEY')
-  const to = readEnv('OPERATOR_EMAIL')
+  // Reuse the project's existing Vercel email variables when the quiz-specific
+  // aliases are not configured.
+  const to = readEnv('OPERATOR_EMAIL') || readEnv('EMAIL_TO')
   if (!apiKey || !to) {
     return null
   }
-  const from = readEnv('RESEND_FROM') || DEFAULT_FROM
+  const from = readEnv('RESEND_FROM') || readEnv('EMAIL_FROM') || DEFAULT_FROM
   return { apiKey, from, to }
 }
 
