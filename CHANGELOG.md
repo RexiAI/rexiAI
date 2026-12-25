@@ -1,3 +1,10 @@
+## [1.21.1](https://github.com/RexiAI/rexiAI/compare/v1.21.0...v1.21.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** resolve cross-spawn, qs and minimatch advisories ([#153](https://github.com/RexiAI/rexiAI/issues/153)) ([3d764de](https://github.com/RexiAI/rexiAI/commit/3d764de314b90ce36375ee6ac3d4fa795e74be18))
+
 # [1.21.0](https://github.com/RexiAI/rexiAI/compare/v1.20.0...v1.21.0) (2026-12-25)
 
 
