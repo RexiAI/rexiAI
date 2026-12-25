@@ -1,3 +1,10 @@
+# [1.21.0](https://github.com/RexiAI/rexiAI/compare/v1.20.0...v1.21.0) (2026-12-25)
+
+
+### Features
+
+* **027-security-ux-competitive-review:** implement 027-security-ux-competitive-review ([#151](https://github.com/RexiAI/rexiAI/issues/151)) ([7184ca9](https://github.com/RexiAI/rexiAI/commit/7184ca97c6b620ddf2eb9e1e9d92856632031fdf))
+
 # [1.20.0](https://github.com/RexiAI/rexiAI/compare/v1.19.1...v1.20.0) (2026-12-21)
 
 
