@@ -1,10 +1,11 @@
 import type { ExposureCategory } from '../../domain/quizScoring'
 import type { StoredQuizResult } from '../../domain/quizStorage'
 
-export const DEFAULT_CALENDAR_EMBED_URL = 'https://cal.com/daniel-bueno-pacheco-zysyj2?embed=true'
+export const DEFAULT_CALENDAR_EMBED_URL =
+  'https://cal.com/daniel-bueno-pacheco-zysyj2/30min?embed=true'
 
 export const CALENDAR_PROMISE_COPY =
-  'Gratuita · 30–60 min · Diagnóstico DLP (modo lectura, auditor CISSP)'
+  'Gratuita · 30 min · Diagnóstico DLP (modo lectura, auditor CISSP)'
 
 interface ResultadoQualifiedProps {
   result: StoredQuizResult
@@ -36,12 +37,13 @@ function riskBadgeText(score: number): string {
 
 function ResultMetrics({ result }: { result: StoredQuizResult }) {
   const weeklyHours = Math.round((result.horasAnuales / 48) * 10) / 10
+  const weeklyLabel = weeklyHours.toString().replace('.', ',')
   return (
     <div className="resultado-metrics">
       <div className="resultado-metric">
         <span className="resultado-metric__value">{result.horasAnuales}</span>
         <span className="resultado-metric__label">
-          horas manuales perdidas al año (~{weeklyHours} h/sem × 48 semanas)
+          horas manuales perdidas al año (~{weeklyLabel} h/sem × 48 semanas)
         </span>
       </div>
       <div className="resultado-metric">
