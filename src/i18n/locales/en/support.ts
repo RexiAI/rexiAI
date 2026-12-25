@@ -3,6 +3,7 @@ import type { esSupport } from '../es/support'
 
 export const enSupport: Pick<Dictionary, keyof typeof esSupport> = {
   faq: {
+    cta: 'Still unsure? Book the 30-minute technical call',
     title: 'Frequently asked questions',
     items: [
       {

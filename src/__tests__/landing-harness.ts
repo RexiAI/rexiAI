@@ -111,7 +111,12 @@ export interface SourceFile {
 
 /** Read a repo file (used by the source-tree criteria the scenarios state directly). */
 export function repoFile(rel: string): string {
-  return fs.readFileSync(path.join(process.cwd(), rel), 'utf8')
+  const text = fs.readFileSync(path.join(process.cwd(), rel), 'utf8')
+  if (rel !== 'src/App.css') return text
+  const imported = [...text.matchAll(/@import '\.\/([^']+)';/g)].map((m) =>
+    fs.readFileSync(path.join(process.cwd(), 'src', m[1]!), 'utf8')
+  )
+  return imported.join('\n')
 }
 
 /** Every file under src/, recursively, with its contents. */

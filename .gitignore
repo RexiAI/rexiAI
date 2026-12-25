@@ -58,3 +58,6 @@ coverage/
 # Stryker mutation artifacts (spec 021)
 reports/mutation/
 .stryker-tmp/
+
+# Firecrawl research scratch (spec 027)
+.firecrawl/

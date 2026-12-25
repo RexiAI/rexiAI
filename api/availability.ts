@@ -72,8 +72,9 @@ function loadConfigOrError(res: ApiResponse) {
   try {
     return loadAvailabilityConfig()
   } catch (e) {
+    console.error(`[availability] config load failed: ${errorText(e)}`)
     res.status(500).json({
-      error: { code: 'CONFIG_ERROR', message: errorText(e) },
+      error: { code: 'CONFIG_ERROR', message: 'Availability is temporarily unavailable' },
     })
     return null
   }
