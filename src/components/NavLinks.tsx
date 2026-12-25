@@ -26,7 +26,7 @@ export function NavLinks() {
       <a href="#services" className="nav-link">
         {nav.services}
       </a>
-      <a href="#booking" className="nav-link">
+      <a href="/quiz" className="nav-link">
         {nav.booking}
       </a>
       <a href="#contact" className="nav-link">

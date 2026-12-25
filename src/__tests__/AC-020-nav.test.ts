@@ -7,8 +7,8 @@ import { en, es } from '../i18n/dictionary'
 import { renderLanding } from './landing-harness'
 
 function bookingLink(container: HTMLElement): HTMLAnchorElement {
-  const link = container.querySelector('nav a[href="#booking"]')
-  if (!link) throw new Error('no nav anchor to #booking')
+  const link = container.querySelector('nav a[href="/quiz"]')
+  if (!link) throw new Error('no nav anchor to /quiz')
   return link as HTMLAnchorElement
 }
 
@@ -25,17 +25,17 @@ describe('AC-020 nav', () => {
     const enPage = await renderLanding({ locale: 'en' })
     const enLink = bookingLink(enPage.container)
     expect(enLink.textContent).toBe("Let's talk")
-    expect(enLink.getAttribute('href')).toBe('#booking')
+    expect(enLink.getAttribute('href')).toBe('/quiz')
     expect(en.nav.booking).toBe("Let's talk")
 
     localStorage.setItem('rexi-locale', 'es')
     const esPage = await renderLanding()
     const esLink = bookingLink(esPage.container)
     expect(esLink.textContent).toBe('Hablemos')
-    expect(esLink.getAttribute('href')).toBe('#booking')
+    expect(esLink.getAttribute('href')).toBe('/quiz')
     expect(es.nav.booking).toBe('Hablemos')
 
     // No second booking control was added beside it.
-    expect(esPage.container.querySelectorAll('nav a[href="#booking"]')).toHaveLength(1)
+    expect(esPage.container.querySelectorAll('nav a[href="/quiz"]')).toHaveLength(1)
   })
 })

@@ -11,4 +11,8 @@ interface ImportMetaEnv {
   readonly VITE_LEGAL_NIF?: string
   readonly VITE_LEGAL_ADDRESS?: string
   readonly VITE_LEGAL_EMAIL?: string
+  readonly VITE_QUIZ_WEBHOOK_URL?: string
+  readonly VITE_QUIZ_NOENCAJE_WEBHOOK_URL?: string
+  readonly VITE_CALENDAR_EMBED_URL?: string
+  readonly VITE_VSL_EMBED_URL?: string
 }

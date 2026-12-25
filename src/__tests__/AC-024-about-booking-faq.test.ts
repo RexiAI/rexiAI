@@ -135,10 +135,10 @@ describe('AC-024-07 & AC-024-08: About, Contact, BookingSection, and FAQ B2B reb
       expect(qText).toMatch(/empleados|employee/)
       expect(qText).toContain('microsoft 365')
 
-      expect(booking.querySelector('input[type="date"]')).not.toBeNull()
-      expect(booking.querySelector('input[type="email"]')).not.toBeNull()
-      expect(booking.querySelector('input[name="name"], input[type="text"]')).not.toBeNull()
-      expect(booking.querySelector('button[type="submit"]')).not.toBeNull()
+      expect(booking.querySelector('a[href="/quiz"]')).not.toBeNull()
+      expect(
+        booking.querySelector('a[href="https://cal.com/daniel-bueno-pacheco-zysyj2"]')
+      ).not.toBeNull()
       vi.unstubAllGlobals()
     }
   })

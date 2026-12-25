@@ -23,7 +23,7 @@ function PricingCell({ tier, featured }: PricingCellProps) {
       <p className="pricing__figure">{tier.figure}</p>
       <p className="pricing__scope">{tier.scope}</p>
       <p className="pricing__note">{tier.note}</p>
-      <a href="#booking" className={`pricing__cta pricing__cta--${variant}`}>
+      <a href="/quiz" className={`pricing__cta pricing__cta--${variant}`}>
         {tier.cta}
       </a>
     </div>

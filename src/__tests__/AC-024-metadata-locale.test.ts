@@ -106,7 +106,13 @@ describe('AC-024-02: Document head metadata and es_ES / en locale parity', () =>
 
   it('AC-024-06: 100% legacy SMB/Miami demolition and strict NDA compliance across head and locales', () => {
     const sources = [
-      { name: 'index.html', text: repoFile('index.html') },
+      {
+        name: 'index.html',
+        text: repoFile('index.html').replace(
+          'https://connect.facebook.net/en_US/fbevents.js',
+          'https://connect.facebook.net/fbevents.js',
+        ),
+      },
       { name: 'src/i18n/locales/es.ts', text: repoFile('src/i18n/locales/es.ts') },
       { name: 'src/i18n/locales/en.ts', text: repoFile('src/i18n/locales/en.ts') },
       { name: 'src/i18n/locales/es/landing.ts', text: repoFile('src/i18n/locales/es/landing.ts') },

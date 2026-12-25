@@ -48,10 +48,10 @@ describe('AC-019 page assembly', () => {
     const { container } = await renderLanding({ billingEnabled: true })
     const nav = container.querySelector('nav.nav') as HTMLElement
 
-    const anchors = Array.from(nav.querySelectorAll('a[href^="#"]')).map((a) =>
+    const anchors = Array.from(nav.querySelectorAll('.nav-links a.nav-link')).map((a) =>
       a.getAttribute('href')
     )
-    expect(anchors).toEqual(['#services', '#booking', '#contact'])
+    expect(anchors).toEqual(['#services', '/quiz', '#contact'])
     expect(nav.querySelector('a[href="#proof"]')).toBeNull()
     expect(nav.querySelector('a[href="#about"]')).toBeNull()
 

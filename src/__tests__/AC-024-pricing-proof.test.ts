@@ -38,12 +38,12 @@ function assertPricingCards(pricing: HTMLElement, locale: 'es' | 'en'): void {
   const featuredText = fold(cells[0].textContent ?? '')
   expect(featuredText).toContain('purview')
   expect(featuredText).toContain('google workspace')
-  expect(cells[0].querySelector('a.pricing__cta')?.getAttribute('href')).toBe('#booking')
+  expect(cells[0].querySelector('a.pricing__cta')?.getAttribute('href')).toBe('/quiz')
 
   expect(textOf(cells[1], '.pricing__figure')).toBe(expected.implFigure)
   const implText = fold(cells[1].textContent ?? '')
   expect(implText).toContain('purview')
-  expect(cells[1].querySelector('a.pricing__cta')?.getAttribute('href')).toBe('#booking')
+  expect(cells[1].querySelector('a.pricing__cta')?.getAttribute('href')).toBe('/quiz')
 }
 
 function assertProofPillars(proof: HTMLElement, locale: 'es' | 'en'): void {

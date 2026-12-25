@@ -16,7 +16,7 @@ function attrOf(root: Element, selector: string, attr: string): string | null {
 
 function assertHeroCtas(hero: HTMLElement, locale: 'es' | 'en'): void {
   expect(hero.querySelectorAll('.hero-ctas a')).toHaveLength(2)
-  expect(attrOf(hero, '.hero-cta--primary', 'href')).toBe('#booking')
+  expect(attrOf(hero, '.hero-cta--primary', 'href')).toBe('/quiz')
   expect(attrOf(hero, '.hero-cta--secondary', 'href')).toBe('#services')
   const dict = locale === 'es' ? es : en
   expect(textOf(hero, '.hero-cta--primary')).toBe(dict.hero.ctaBooking)

@@ -26,9 +26,40 @@ export function isCancelPath(): boolean {
 // `/aviso-legal` is the Spanish alias of `/legal`; same defensive pathname read
 // as isPrivacyPath.
 export function isLegalNoticePath(): boolean {
-  if (typeof window === 'undefined') return false
+  if (typeof window === 'undefined') {
+    return false
+  }
   const pathname = window.location?.pathname
-  if (typeof pathname !== 'string') return false
+  if (typeof pathname !== 'string') {
+    return false
+  }
   const path = pathname.replace(/\/+$/, '')
   return path === '/legal' || path === '/aviso-legal'
+}
+
+function normalizedPathname(): string | null {
+  if (typeof window === 'undefined') {
+    return null
+  }
+  const pathname = window.location?.pathname
+  if (typeof pathname !== 'string') {
+    return null
+  }
+  return pathname.replace(/\/+$/, '')
+}
+
+export function isQuizPath(): boolean {
+  return normalizedPathname() === '/quiz'
+}
+
+export function isResultadoPath(): boolean {
+  return normalizedPathname() === '/resultado'
+}
+
+export function navigateTo(path: string): void {
+  if (typeof window === 'undefined') {
+    return
+  }
+  window.history.pushState({}, '', path)
+  window.dispatchEvent(new PopStateEvent('popstate'))
 }
