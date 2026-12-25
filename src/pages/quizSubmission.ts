@@ -32,8 +32,13 @@ export const INITIAL_CONTACT: ContactFormValues = {
   rol: '',
 }
 
+const DEFAULT_QUIZ_WEBHOOK_URL = '/api/quiz-submit'
+
 function resolveWebhookUrl(override?: string): string {
-  return override !== undefined ? override : (import.meta.env.VITE_QUIZ_WEBHOOK_URL ?? '')
+  if (override !== undefined) {
+    return override
+  }
+  return import.meta.env.VITE_QUIZ_WEBHOOK_URL?.trim() || DEFAULT_QUIZ_WEBHOOK_URL
 }
 
 export function previewRequiresPhone(

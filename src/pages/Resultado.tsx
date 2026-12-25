@@ -36,11 +36,13 @@ function resolveVslUrl(override?: string): string | null {
   return toSafeHttpsUrl(candidate)
 }
 
+const DEFAULT_NOENCAJE_WEBHOOK_URL = '/api/quiz-noencaja'
+
 function resolveNoEncajaUrl(override?: string): string {
   if (override !== undefined) {
     return override
   }
-  return import.meta.env.VITE_QUIZ_NOENCAJE_WEBHOOK_URL ?? ''
+  return import.meta.env.VITE_QUIZ_NOENCAJE_WEBHOOK_URL?.trim() || DEFAULT_NOENCAJE_WEBHOOK_URL
 }
 
 export function Resultado({
