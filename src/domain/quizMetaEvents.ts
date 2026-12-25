@@ -1,4 +1,4 @@
-export const META_PIXEL_ID = '1896251891405618'
+export const META_PIXEL_ID = '997407506556234'
 
 const CONTENT_NAME = 'Diagnostico RexiAI'
 
