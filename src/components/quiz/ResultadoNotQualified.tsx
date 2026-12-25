@@ -1,3 +1,4 @@
+import { LEGAL_ENTITY } from '../../content/legalEntity'
 import type { DisqualifyReason } from '../../domain/quizScoring'
 import type { StoredQuizResult } from '../../domain/quizStorage'
 
@@ -75,8 +76,18 @@ function FollowUpConfirmation() {
   )
 }
 
+function FollowUpError() {
+  const mailto = `mailto:${LEGAL_ENTITY.email}?subject=${encodeURIComponent('Consulta diagnóstico RexiAI')}`
+  return (
+    <p className="quiz-field__error" role="alert">
+      No hemos podido enviar tu consulta automáticamente. Inténtalo de nuevo o escríbenos
+      directamente a <a href={mailto}>{LEGAL_ENTITY.email}</a>.
+    </p>
+  )
+}
+
 function FollowUpCard({ result, noEncajaWebhookUrl }: ResultadoNotQualifiedProps) {
-  const { submitted, formProps } = useNoEncajaFollowUp(result, noEncajaWebhookUrl)
+  const { submitted, failed, formProps } = useNoEncajaFollowUp(result, noEncajaWebhookUrl)
   return (
     <section className="resultado-card" aria-labelledby="resultado-followup-title">
       <h2 id="resultado-followup-title" className="resultado-section-title">
@@ -86,6 +97,7 @@ function FollowUpCard({ result, noEncajaWebhookUrl }: ResultadoNotQualifiedProps
         Si tienes un caso particular (auditoría de cliente, entorno híbrido o crecimiento rápido),
         déjanos contexto y lo revisamos manualmente.
       </p>
+      {failed && <FollowUpError />}
       {submitted ? <FollowUpConfirmation /> : <ResultadoFollowUpForm {...formProps} />}
     </section>
   )

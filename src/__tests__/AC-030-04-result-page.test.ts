@@ -158,5 +158,23 @@ describe('AC-030 Task 4 — Result page (/resultado): Cal.com embed, VSL & no-en
       expect(screen.getByRole('status')).toHaveTextContent(/Hemos recibido tu solicitud/i)
     })
     expect(fetchUnset).not.toHaveBeenCalled()
+
+    cleanup()
+    const fetchFail = vi.fn().mockResolvedValue({ ok: false, status: 503 })
+    vi.stubGlobal('fetch', fetchFail)
+    render(createElement(Resultado, { noEncajaWebhookUrl: '/api/quiz-noencaja' }))
+    fireEvent.change(screen.getByLabelText(/Cuéntanos brevemente tu contexto/i), {
+      target: { value: 'Caso con error de servidor' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /Enviar consulta/i }))
+
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(/No hemos podido enviar tu consulta/i)
+    })
+    expect(screen.queryByRole('status')).toBeNull()
+    expect(screen.getByRole('link', { name: 'info@rexi-ai.com' })).toHaveAttribute(
+      'href',
+      expect.stringContaining('mailto:info@rexi-ai.com')
+    )
   })
 })

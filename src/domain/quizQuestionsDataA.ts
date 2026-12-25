@@ -36,32 +36,35 @@ export const QUIZ_QUESTIONS_PART_A: readonly QuizQuestion[] = [
   },
   {
     id: 'ia_confidencial',
-    title: '¿Cómo usa el equipo herramientas de IA (ChatGPT, Copilot, etc.) con datos internos?',
+    title:
+      '¿Cómo usa el equipo herramientas de IA pública (ChatGPT, Claude, Gemini en cuentas personales/gratuitas, etc.) con datos internos?',
     subtitle:
-      'El pegado de contratos, nóminas o código en IA pública es hoy la primera vía de fuga.',
+      'Pegar contratos, nóminas o código en IA pública saca datos fuera de tu entorno (a diferencia de Copilot corporativo, donde los datos permanecen en tu tenant y el riesgo principal son los permisos internos).',
     weight: 0.2,
     options: [
       {
         value: 'sin_controles',
-        label: 'El equipo pega datos internos o de clientes en IA sin controles DLP',
+        label: 'El equipo pega datos internos o de clientes en IA pública sin controles DLP',
         score: 100,
         flag: 'green',
       },
       {
         value: 'uso_informal',
-        label: 'Probablemente sí, pero no tenemos visibilidad ni bloqueo técnico',
+        label: 'Probablemente usan IA pública por su cuenta, sin visibilidad ni bloqueo técnico',
         score: 95,
         flag: 'green',
       },
       {
         value: 'politica_papel',
-        label: 'Tenemos normas internas, pero sin bloqueos técnicos reales',
+        label:
+          'Solo permitimos IA corporativa (p. ej. Copilot en el tenant) en papel, sin bloqueo técnico de IA pública',
         score: 80,
         flag: 'green',
       },
       {
         value: 'controlado',
-        label: 'Está bloqueado técnicamente con políticas DLP activas',
+        label:
+          'La IA pública está bloqueada técnicamente con políticas DLP activas (solo entorno corporativo gobernado)',
         score: 30,
         flag: 'orange',
       },

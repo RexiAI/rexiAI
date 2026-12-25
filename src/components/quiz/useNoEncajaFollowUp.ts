@@ -5,15 +5,21 @@ import type { StoredQuizResult } from '../../domain/quizStorage'
 import { readAttribution, readMetaCookies } from '../../domain/quizTracking'
 import { buildNoEncajaWebhookPayload, postWebhook } from '../../domain/quizWebhook'
 
+function resolveMetaCookies(fbclid: string) {
+  return hasMarketingConsent()
+    ? readMetaCookies(document.cookie || '', fbclid)
+    : { fbp: '', fbc: '' }
+}
+
 async function dispatchFollowUp(
   webhookUrl: string,
   result: StoredQuizResult,
   fields: { nombre: string; email: string; mensaje: string }
-): Promise<void> {
+): Promise<boolean> {
+  if (!webhookUrl.trim()) {
+    return true
+  }
   const attribution = readAttribution()
-  const metaCookies = hasMarketingConsent()
-    ? readMetaCookies(document.cookie || '', attribution.fbclid)
-    : { fbp: '', fbc: '' }
   const payload = buildNoEncajaWebhookPayload({
     nombre: fields.nombre.trim(),
     email: fields.email.trim(),
@@ -23,10 +29,10 @@ async function dispatchFollowUp(
     entornoOtro: result.entorno_otro ?? '',
     answers: result.answers,
     attribution,
-    metaCookies,
+    metaCookies: resolveMetaCookies(attribution.fbclid),
     eventSourceUrl: window.location?.href ?? '',
   })
-  await postWebhook(webhookUrl, payload)
+  return postWebhook(webhookUrl, payload)
 }
 
 function initialContactField(result: StoredQuizResult, key: 'nombre' | 'email'): string {
@@ -55,12 +61,12 @@ function makeFieldHandlers(
 
 export function useNoEncajaFollowUp(result: StoredQuizResult, noEncajaWebhookUrl: string) {
   const [fields, setFields] = useState(() => initialFields(result))
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setStatus('sending')
-    await dispatchFollowUp(noEncajaWebhookUrl, result, fields)
-    setStatus('sent')
+    const ok = await dispatchFollowUp(noEncajaWebhookUrl, result, fields)
+    setStatus(ok ? 'sent' : 'error')
   }
   const formProps = {
     ...fields,
@@ -68,5 +74,5 @@ export function useNoEncajaFollowUp(result: StoredQuizResult, noEncajaWebhookUrl
     ...makeFieldHandlers(setFields),
     onSubmit,
   }
-  return { submitted: status === 'sent', formProps }
+  return { submitted: status === 'sent', failed: status === 'error', formProps }
 }
