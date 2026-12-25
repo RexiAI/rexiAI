@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ApiRequest, ApiResponse } from '../../api/_lib/httpTypes'
 import { handleQuizNoEncaja } from '../../api/quiz-noencaja'
 import { handleQuizSubmit } from '../../api/quiz-submit'
+import { META_PIXEL_ID } from '../domain/quizMetaEvents'
 
 function createMockRes() {
   let statusCode = 0
@@ -115,7 +116,7 @@ describe('Vercel serverless quiz endpoints (/api/quiz-submit & /api/quiz-noencaj
     expect(out.getBody()).toEqual({ ok: true, capiSent: true })
     expect(fetchMock).toHaveBeenCalledTimes(2)
     const [capiUrl, capiInit] = fetchMock.mock.calls[1]
-    expect(capiUrl).toContain('https://graph.facebook.com/v21.0/1896251891405618/events')
+    expect(capiUrl).toContain(`https://graph.facebook.com/v21.0/${META_PIXEL_ID}/events`)
     const capiBody = JSON.parse(capiInit.body)
     expect(capiBody.data[0].event_name).toBe('CompleteRegistration')
     expect(capiBody.data[0].user_data.em[0]).toMatch(/^[a-f0-9]{64}$/)
