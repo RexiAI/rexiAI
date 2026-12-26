@@ -64,14 +64,14 @@ describe('AC-003 stryker config', () => {
     expect(conf().thresholds).toEqual({ high: 90, low: 80, break: 80 })
   })
   it('AC-003-04 production code is mutated', () => {
-    for (const f of ['src/domain/pricing.ts', 'src/App.tsx', 'api/_lib/routeGuards.ts']) {
+    for (const f of ['src/domain/quizScoring.ts', 'src/App.tsx', 'api/_lib/routeGuards.ts']) {
       expect(isMutated(f), f).toBe(true)
     }
   })
   it('AC-003-05 tests, copy and data excluded', () => {
     const excluded = [
       'src/__tests__/x.test.ts',
-      'src/domain/pricing.test.ts',
+      'src/domain/quizScoring.test.ts',
       'src/vite-env.d.ts',
       'src/i18n/locales/en.ts',
       'src/content/privacy.ts',

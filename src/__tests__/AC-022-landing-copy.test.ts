@@ -179,8 +179,6 @@ describe('AC-022 landing copy', () => {
       'src/__tests__/AC-020-faq.test.ts': ['AC-020-19'],
       'src/__tests__/AC-020-e2e-landing.test.ts': ['AC-020-25'],
       'tests/e2e/landing.e2e.ts': ['AC-020-25'],
-      'src/__tests__/AC-019-booking-money-story.test.ts': ['AC-019-15', 'AC-019-16'],
-      'src/__tests__/AC-011-booking-ui.test.tsx': ['AC-011-03'],
     }
     for (const [file, ids] of Object.entries(expected)) {
       const source = repoFile(file)
