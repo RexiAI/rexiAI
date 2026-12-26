@@ -9,6 +9,7 @@ import {
 } from '../components/quiz/ResultadoQualified'
 import { SkipLink } from '../components/SkipLink'
 import { hasMarketingConsent } from '../domain/cookieConsent'
+import { buildPrefilledCalendarUrl } from '../domain/quizCalendarUrl'
 import { readQuizResult, type StoredQuizResult } from '../domain/quizStorage'
 import { captureAttribution, getWindowFbq, trackViewCalendar } from '../domain/quizTracking'
 import { toSafeHttpsUrl } from '../domain/quizValidation'
@@ -86,7 +87,7 @@ export function Resultado({
         {result.encaja ? (
           <ResultadoQualified
             result={result}
-            calendarUrl={resolveCalendarUrl(calendarEmbedUrl)}
+            calendarUrl={buildPrefilledCalendarUrl(resolveCalendarUrl(calendarEmbedUrl), result)}
             vslUrl={resolveVslUrl(vslEmbedUrl)}
           />
         ) : (

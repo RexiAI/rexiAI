@@ -93,7 +93,17 @@ describe('AC-030 Task 4 — Result page (/resultado): Cal.com embed, VSL & no-en
     expect(screen.getByText(CALENDAR_PROMISE_COPY)).toBeInTheDocument()
 
     const calendarIframe = screen.getByTitle('Reservar sesión de diagnóstico en Cal.com')
-    expect(calendarIframe).toHaveAttribute('src', DEFAULT_CALENDAR_EMBED_URL)
+    const iframeSrc = calendarIframe.getAttribute('src') ?? ''
+    const parsedSrc = new URL(iframeSrc)
+    const defaultParsed = new URL(DEFAULT_CALENDAR_EMBED_URL)
+    expect(parsedSrc.origin).toBe(defaultParsed.origin)
+    expect(parsedSrc.pathname).toBe(defaultParsed.pathname)
+    expect(parsedSrc.searchParams.get('embed')).toBe('true')
+    expect(parsedSrc.searchParams.get('name')).toBe('Carlos')
+    expect(parsedSrc.searchParams.get('email')).toBe('carlos@iberia.es')
+    expect(parsedSrc.searchParams.get('phone')).toBe('+34 600111222')
+    expect(parsedSrc.searchParams.get('notes')).toContain('Iberia Tech')
+    expect(parsedSrc.searchParams.get('notes')).toContain('/100')
 
     expect(fbq).toHaveBeenCalledTimes(1)
     expect(fbq).toHaveBeenCalledWith('trackCustom', 'VeCalendario', {
