@@ -28,6 +28,6 @@ describe('AC-027-25 AC-027-26 SEC-027-05 browser security headers', () => {
   })
 
   it('keeps the SPA rewrite', () => {
-    expect(cfg.rewrites).toHaveLength(1)
+    expect(cfg.rewrites).toContainEqual({ source: '/(.*)', destination: '/index.html' })
   })
 })
