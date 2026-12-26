@@ -1,3 +1,10 @@
+# [1.26.0](https://github.com/RexiAI/rexiAI/compare/v1.25.0...v1.26.0) (2026-12-26)
+
+
+### Features
+
+* **booking:** make Cal.com links configurable via env ([#158](https://github.com/RexiAI/rexiAI/issues/158)) ([5c43606](https://github.com/RexiAI/rexiAI/commit/5c436063ec953fd87300965b24cf4f9bb71138ff))
+
 # [1.25.0](https://github.com/RexiAI/rexiAI/compare/v1.24.0...v1.25.0) (2026-12-26)
 
 
