@@ -1,3 +1,10 @@
+# [1.25.0](https://github.com/RexiAI/rexiAI/compare/v1.24.0...v1.25.0) (2026-12-26)
+
+
+### Features
+
+* **quiz:** format operator emails with scannable layout and reply_to ([#157](https://github.com/RexiAI/rexiAI/issues/157)) ([16d52f5](https://github.com/RexiAI/rexiAI/commit/16d52f5f854563cfab60e0b91e53065d8621fa05))
+
 # [1.24.0](https://github.com/RexiAI/rexiAI/compare/v1.23.0...v1.24.0) (2026-12-26)
 
 
