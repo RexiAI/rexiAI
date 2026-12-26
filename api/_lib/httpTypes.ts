@@ -28,4 +28,6 @@ export interface ApiResponse {
   json(body: unknown): void
   /** Optional: called defensively (`res.setHeader?.('Retry-After', …)`). */
   setHeader?(name: string, value: string | number | readonly string[]): void
+  /** Optional: closes a bodyless response (204). Older test stubs omit it. */
+  end?(): void
 }

@@ -56,6 +56,10 @@ export function isResultadoPath(): boolean {
   return normalizedPathname() === '/resultado'
 }
 
+export function isLoginPath(): boolean {
+  return normalizedPathname() === '/login'
+}
+
 export function navigateTo(path: string): void {
   if (typeof window === 'undefined') {
     return

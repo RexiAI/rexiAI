@@ -25,7 +25,7 @@ vi.mock('../domain/calendar', () => ({ getBusyIntervals: m.busy }))
 
 import availability, { filterSlotsByBusy, getBusyIntervals } from '../../api/availability'
 import { createCheckout } from '../../api/bookings/checkout'
-import { loadConfigOrError } from '../../api/bookings/config'
+import { loadConfigOrError } from '../../api/_lib/bookingsConfig'
 import { Pricing } from '../components/Pricing'
 import { madridToUtc } from '../domain/time'
 import { I18nProvider } from '../i18n/I18nContext'

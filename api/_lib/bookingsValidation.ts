@@ -19,7 +19,7 @@ import {
 } from '../../src/domain/qualification.js'
 import { isValidEmail, NAME_MAX_LENGTH } from '../../src/domain/validation.js'
 import { getWindowsForDate, isCovered } from '../bookings/calendar.js'
-import { loadConfigOrError } from '../bookings/config.js'
+import { loadConfigOrError } from './bookingsConfig.js'
 
 import type { ApiRequest, ApiResponse } from './httpTypes.js'
 

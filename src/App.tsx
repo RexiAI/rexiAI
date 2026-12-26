@@ -5,14 +5,22 @@ import { captureAttribution } from './domain/quizTracking'
 import { I18nProvider } from './i18n/I18nContext'
 import { Landing } from './pages/Landing'
 import { LegalNotice } from './pages/LegalNotice'
+import { Login } from './pages/Login'
 import { Privacy } from './pages/Privacy'
 import { Quiz } from './pages/Quiz'
 import { Resultado } from './pages/Resultado'
-import { isLegalNoticePath, isPrivacyPath, isQuizPath, isResultadoPath } from './pages/routing'
+import {
+  isLegalNoticePath,
+  isLoginPath,
+  isPrivacyPath,
+  isQuizPath,
+  isResultadoPath,
+} from './pages/routing'
 import './App.css'
 
 export {
   isCancelPath,
+  isLoginPath,
   isPrivacyPath,
   isQuizPath,
   isResultadoPath,
@@ -20,6 +28,9 @@ export {
 } from './pages/routing'
 
 function renderCurrentRoute() {
+  if (isLoginPath()) {
+    return <Login />
+  }
   if (isLegalNoticePath()) {
     return <LegalNotice />
   }
@@ -37,18 +48,21 @@ function renderCurrentRoute() {
 
 function App() {
   const [, setRouteTick] = useState(0)
+  const loginRoute = isLoginPath()
 
   useEffect(() => {
-    captureAttribution()
+    if (!loginRoute) {
+      captureAttribution()
+    }
     const onPopState = () => setRouteTick((tick) => tick + 1)
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
-  }, [])
+  }, [loginRoute])
 
   return (
     <I18nProvider>
       {renderCurrentRoute()}
-      <CookieConsentBanner />
+      {!loginRoute && <CookieConsentBanner />}
     </I18nProvider>
   )
 }
