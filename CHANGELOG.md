@@ -1,3 +1,10 @@
+# [1.24.0](https://github.com/RexiAI/rexiAI/compare/v1.23.0...v1.24.0) (2026-12-26)
+
+
+### Features
+
+* **quiz:** prefill Cal.com embed with quiz contact data ([#156](https://github.com/RexiAI/rexiAI/issues/156)) ([12c2fbe](https://github.com/RexiAI/rexiAI/commit/12c2fbeeb04a5d5ae55e64e68ed1f512136b85cc))
+
 # [1.23.0](https://github.com/RexiAI/rexiAI/compare/v1.22.0...v1.23.0) (2026-12-26)
 
 
