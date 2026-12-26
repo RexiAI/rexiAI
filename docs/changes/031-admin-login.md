@@ -1,3 +1,215 @@
+# 031-admin-login
+
+> Spec pipeline archive. Original source: `specs/031-admin-login/` (deleted by this script).
+> Archived: 2026-12-26
+
+## Original ask
+
+# 031 — Admin login + tabbed admin panel
+
+Private admin area for the site owner only.
+
+- Login reachable only at `/login`; not linked anywhere on the public site.
+- Credentials come from `.env`. Password is hashed with a salt ("seed") also in `.env`.
+- After login: a panel with several tabs, styled with a gradient (degradado).
+- Tabs: **Calendario** (week view of bookings fetched server-side from cal.diy), **Reservar** (embedded public cal.diy booking page), **Anuncios Meta** (manual ad notes stored in Neon Postgres with calculated CTR/CPC/CPM/CPL), and **Resumen** (monthly totals).
+
+Decisions taken with the owner (2026-12-25):
+- `.env` stores only the hash + salt (no plaintext password). Hash algorithm per
+  `docs/SECURITY.md §Password Hashing` (scrypt).
+- Durable brute-force lockout via Upstash Redis (fail closed if unconfigured/unreachable).
+- Session: HttpOnly, Secure, SameSite=Strict, HMAC-signed cookie, 8 h expiry, logout button.
+- Calendar: no admin-UI iframe (cal.diy `/auth/*` sends `X-Frame-Options: DENY`); split into server-proxied **Calendario** week view + **Reservar** `/embed` iframe (`ADMIN_CALENDAR_URL`).
+- Code reuse for `cuadra-web`: deferred to a future private package (`@rexiai/admin-kit`) via composition, not inheritance.
+- E2E coverage via Playwright / `skills/e2e-testing`.
+
+## Tasks
+
+# 031 — Admin login + tabbed admin panel: tasks
+
+Design: skipped (no UI surface)
+> Admin panel is excluded from `design-read` (skill §When to load). Visual criteria
+> for the tab gradient are written as checkable criteria in Task 6 instead.
+
+Scenario IDs: `AC-031-NN`, one file per task in `20-acceptance/` (file prefix = task number).
+
+Vercel function budget (current codebase): `api/` already contains 12 `.ts` files outside `api/_lib/`
+(including `api/quiz-submit.ts` and `api/quiz-noencaja.ts` from spec 030, plus the helper-only
+`api/bookings/config.ts` which has no default handler). To avoid adding 7 separate serverless
+functions, route all `/api/admin/*` endpoints through a single catch-all dispatcher
+`api/admin/[...route].ts` delegating to pure handler modules under `api/_lib/admin/`.
+(All relative imports in `api/**` must use `.js` extensions per `tsconfig.json` `nodenext`.)
+
+Env vars introduced (all server-side, none prefixed `VITE_`):
+`ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `ADMIN_PASSWORD_SALT`, `ADMIN_SESSION_SECRET`, `ADMIN_CALENDAR_URL`,
+`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `CALDIY_API_URL`, `CALDIY_API_KEY`, `DATABASE_URL`.
+(`ADMIN_CALENDAR_URL` = private-panel cal.diy booking link for the admin Reservar embed; separate from
+the existing public `VITE_CALENDAR_EMBED_URL` used on `/resultado`.)
+
+## Task 1 — Password hash verification (domain)
+- Pure module `src/domain/adminAuth.ts` exports `verifyPassword(candidate, salt, storedHash): Promise<boolean>`.
+- Uses scrypt (`node:crypto`, N≥2^15, r=8, p=1, 64-byte key) — memory-hard; MD5/SHA-1/SHA-256 not used anywhere in the module.
+- Comparison via `crypto.timingSafeEqual`; never `===` on digests.
+- Returns `false` (never throws) for empty candidate, or hash of wrong length.
+- `scripts/hash-admin-password.ts` (or `.mjs`) prints `ADMIN_PASSWORD_SALT=` and `ADMIN_PASSWORD_HASH=` lines from a password read on stdin; salt is 16 random bytes, hex.
+- `.env.example` documents all ten server-side admin vars listed above with placeholder values only.
+
+## Task 2 — Signed session token (domain)
+- `createSession(username, secret, now): string` and `verifySession(token, secret, now): {ok:true, username} | {ok:false}`.
+- Token = payload (username, `exp` = now + 8 h) + HMAC-SHA256 signature over the payload with `ADMIN_SESSION_SECRET`.
+- Signature compared with `timingSafeEqual`. Tampered, malformed, or expired (`now >= exp`) token → `{ok:false}`.
+
+## Task 3 — `POST /api/admin/login` and `POST /api/admin/logout`
+- Extend `ApiResponse` in `api/_lib/httpTypes.ts` with optional `end?(): void` for 204 responses (backward-compatible with existing test stubs).
+- Dispatcher `api/admin/[...route].ts` routes `/api/admin/login` → `api/_lib/admin/login.ts` and `/api/admin/logout` → `api/_lib/admin/logout.ts` (unknown subroutes → 404).
+- Method guard via `requireMethod(req, res, ['POST'])` and in-memory rate limit via `enforceRateLimit(req, res, 'admin-login')` from `api/_lib/routeGuards.ts`.
+- Any of `ADMIN_USERNAME`/`ADMIN_PASSWORD_HASH`/`ADMIN_PASSWORD_SALT`/`ADMIN_SESSION_SECRET` unset → 503 `{error:{code:'ADMIN_NOT_CONFIGURED'}}`, before body parsing (fail closed).
+- Wrong username OR wrong password → 401 `{error:{code:'INVALID_CREDENTIALS'}}` — same body for both.
+- Success → 204 with `Set-Cookie: admin_session=<token>; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800`.
+- `Origin` header not matching the site origin allowlist → 403 (CSRF, `docs/SECURITY.md §CSRF`).
+- Logout (`POST /api/admin/logout`): POST only, same Origin check; responds 204 with `admin_session` cookie `Max-Age=0`.
+- No response or log line contains the password, hash, salt, or token.
+
+## Task 4 — Durable brute-force lockout (Upstash Redis)
+- New dependency `@upstash/redis`; ADR `docs/adr/0001-upstash-admin-lockout.md` records it (alternatives: Vercel Firewall rule, TOTP).
+- Lockout logic behind a small interface `LoginAttemptStore { recordFailure(key), failures(key), reset(key) }`; Upstash implementation + in-memory test double. Keys expire (TTL 15 min, Redis `EXPIRE`).
+- Per-IP: ≥5 failures within 15 min → 429 `{error:{code:'TOO_MANY_ATTEMPTS'}}` and `Retry-After` header, checked BEFORE password verification.
+- Global: ≥20 failures within 15 min across all IPs → same 429 for every IP (protects against distributed guessing).
+- Successful login resets that IP's counter.
+- Upstash env unset or Redis unreachable → 503 `ADMIN_NOT_CONFIGURED` (fail closed, never skip the check).
+- The existing in-memory limiter (`enforceRateLimit`) stays as an extra layer, unchanged.
+
+## Task 5 — `GET /api/admin/session` and `GET /api/admin/config`
+- Routed via `api/admin/[...route].ts` → `api/_lib/admin/session.ts` and `api/_lib/admin/config.ts`.
+- `session`: valid cookie → 200 `{username}`; missing/invalid/expired → 401.
+- `config`: requires valid cookie (else 401); returns `{calendarUrl}` from `ADMIN_CALENDAR_URL`; unset → 503 `ADMIN_CALENDAR_NOT_CONFIGURED`.
+- `calendarUrl` must be `https:`; any other scheme → 503 same code.
+- All admin responses carry `Cache-Control: no-store`.
+
+## Task 6 — `/login` route and admin panel (SPA)
+- `src/pages/routing.ts` adds `isLoginPath()` using the existing `normalizedPathname() === '/login'` helper (trailing slash tolerated, defensive `window.location?.pathname` read matching `isQuizPath()`/`isResultadoPath()`); wire into `src/App.tsx` `renderCurrentRoute()` and re-export from `src/App.tsx`.
+- In `src/App.tsx`: when `isLoginPath()` is true, do NOT render `<CookieConsentBanner />` and do NOT call `captureAttribution()` (prevents marketing banner overlap and Meta Pixel loading on the private admin route).
+- No `<a href="/login">` or reference to `/login` in any public page/component under `src/` (grep-checkable, excluding `src/pages/routing.ts`, `src/App.tsx`, the login page, and `src/__tests__/`).
+- `/login` page: on mount calls `/api/admin/session`; 401 → login form (username, password, submit, labelled inputs); 200 → panel.
+- Failed login shows one generic message; never says which field was wrong.
+- No-index: inject `<meta name="robots" content="noindex">` when on `/login`, and add an `X-Robots-Tag: noindex, nofollow` header rule for `/login` in `vercel.json` (preserving all existing global security headers from spec 027).
+- Panel: tablist (`role="tablist"`, tabs `role="tab"` with `aria-selected`, panels `role="tabpanel"`), arrow-key navigation between tabs; tabs defined by an array config so adding a tab = adding one entry.
+- Tab styling: active tab background is a `linear-gradient` built only from existing tokens in `src/index.css` (`--color-accent` → `--color-accent-hover`); no raw hex in the new CSS; no inline `style={{}}`.
+- Logout button calls `/api/admin/logout` then shows the login form.
+
+## Task 7 — Calendar tabs (cal.diy): own bookings view + booking embed
+Decision (owner, 2026-12-25): no admin-UI iframe (cal.diy `/auth/*` is `X-Frame-Options: DENY`). Build options b + c.
+- 7a `GET /api/admin/bookings?from=YYYY-MM-DD&to=YYYY-MM-DD` (via `api/admin/[...route].ts` → `api/_lib/admin/bookings.ts`): auth cookie required (401 else); server calls cal.diy API v2 bookings endpoint at `CALDIY_API_URL` with `CALDIY_API_KEY` (key never sent to browser).
+  Returns `[{id, title, start, end, attendeeName, attendeeEmail, status}]` sorted by `start`. Range >62 days or `from > to` → 400 `INVALID_RANGE`.
+  Key/URL unset → 503 `ADMIN_CALENDAR_NOT_CONFIGURED`. Upstream error/timeout (5 s) → 502 `CALENDAR_UPSTREAM_ERROR`, upstream body never forwarded.
+- 7b Tab "Calendario": week view (Mon–Sun, Europe/Madrid) listing bookings per day; prev/next week buttons; empty week shows "Sin reservas esta semana"; 502/503 shows error text.
+- 7c Tab "Reservar": iframe of `calendarUrl` (`ADMIN_CALENDAR_URL`, https only) using the cal.diy `/embed` route, `title="Reservar cal.diy"`, sandboxed as before. (Existing `vercel.json` CSP has no `frame-src` directive so this iframe is permitted.)
+
+## Task 8 — Agentic E2E journeys (Playwright, `skills/e2e-testing`)
+- Follow existing `e2e.config.ts` / `tests/e2e/` conventions: add `tests/e2e/admin-login.e2e.ts` (zero-dep executable script + Playwright-MCP playbook header; no unapproved npm test runner dependency) targeting `REXI_E2E_ADMIN_URL` (Vercel preview with test env vars).
+- Credentials passed via environment variables as opaque secrets, never in journey text.
+- Journeys cover AC-031-43..AC-031-46.
+
+## Task 9 — Postgres foundation
+- ADR `docs/adr/0002-postgres-admin-data.md` (Neon via Vercel; alternatives Upstash JSON, Supabase).
+- Driver `@neondatabase/serverless`; migration file creating `ad_notes` (columns below); parameterized queries only.
+- `DATABASE_URL` unset → admin ads endpoints 503 `ADMIN_DB_NOT_CONFIGURED`.
+
+## Task 10 — Ad note domain + metrics
+`ad_notes`: id uuid, campaign_name text≤120 req, objective enum(AWARENESS, TRAFFIC, ENGAGEMENT, LEADS, SALES) req, start_date date req, end_date date null (≥ start_date),
+audience text≤500, placements text≤200, budget_daily_cents int≥0 null, spend_cents int≥0 req, impressions int≥0, clicks int≥0 (≤ impressions), leads int≥0,
+creative text≤500, learnings text≤2000, created_at, updated_at. Currency fixed EUR.
+- Pure `computeMetrics(note)` returns CTR = clicks/impressions·100, CPC = spend/clicks, CPM = spend/impressions·1000, CPL = spend/leads; denominator 0 → `null` (UI shows "—").
+- Money kept in integer cents; display `Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'})` with 2 decimals; never rounded to whole euros.
+- Validation returns field-level errors; invalid → 400 `VALIDATION_ERROR` with `{fields:{name:msg}}`.
+
+## Task 11 — Ads notes API + tab "Anuncios Meta"
+- `GET/POST /api/admin/ads`, `PUT/DELETE /api/admin/ads/:id` (routed via `api/admin/[...route].ts` → `api/_lib/admin/ads.ts`); all require cookie (401), POST/PUT/DELETE require same Origin (403); unknown id → 404 `NOT_FOUND`.
+- Tab lists notes newest `start_date` first: campaign, dates, spend, CTR, CPC, CPM, CPL. Row opens form; "Nueva nota" creates; delete asks confirmation.
+- Empty state: "Aún no hay anuncios. Cuando lances tu primera campaña en Meta Ads Manager, copia aquí sus cifras."
+- Example placeholders in form (real-life): campaign "Auditoría IA – Madrid", audience "30–55 años, Madrid +25 km, interés Pequeñas empresas", placements "Facebook + Instagram feed", budget 10,00 €/día, creative "Vídeo 15 s testimonio".
+
+## Task 12 — Monthly summary tab "Resumen"
+- Per calendar month (by `start_date`): total spend, impressions, clicks, leads, and month CTR/CPC/CPM/CPL computed from totals (not averaged ratios).
+- Month with no notes is omitted; ≥1 note required to render the table, else empty state.
+- Future (not this spec): Meta Marketing API import replacing manual entry.
+
+## Open questions
+- None blocking.
+- **Vercel Hobby 12-function cap**: `api/` currently has 12 `.ts` files outside `api/_lib/` (`api/bookings/config.ts` is a helper with no default export). Adding `api/admin/[...route].ts` makes 13; if the Vercel project is on Hobby, either move `api/bookings/config.ts` into `api/_lib/` (updating its callers in `api/availability.ts` / `api/bookings/*` with no public route change) or confirm Pro plan before deploying.
+- cal.diy API v2 exact bookings path/version header confirmed by builder against `calcom/cal.diy` before coding Task 7a.
+- Add `frame-ancestors https://<site>` on the cal.diy host (ops, outside this repo).
+
+## Acceptance scenarios
+
+## AC-031-01 — Correct password verifies
+## AC-031-02 — Wrong password rejected
+## AC-031-03 — Empty candidate rejected without throwing
+## AC-031-04 — Malformed stored hash rejected without throwing
+## AC-031-05 — Different salt, different hash
+## AC-031-06 — Fresh token verifies
+## AC-031-07 — Expired at exactly 8 h
+## AC-031-08 — Tampered payload rejected
+## AC-031-09 — Wrong secret rejected
+## AC-031-10 — Garbage input rejected
+## AC-031-11 — Valid credentials set session cookie
+## AC-031-12 — Wrong password
+## AC-031-13 — Wrong username gives identical response
+## AC-031-14 — Unconfigured fails closed
+## AC-031-15 — Non-POST rejected
+## AC-031-16 — Cross-origin rejected
+## AC-031-17 — Logout clears cookie
+## AC-031-18 — Secrets never echoed
+## AC-031-19 — Fifth failure locks the IP
+## AC-031-20 — Four failures still allow login
+## AC-031-21 — Lock expires
+## AC-031-22 — Global lock
+## AC-031-23 — Store unavailable fails closed
+## AC-031-24 — Session with valid cookie
+## AC-031-25 — Session without cookie
+## AC-031-26 — Config returns calendar URL
+## AC-031-27 — Config requires auth
+## AC-031-28 — Config with missing or non-https URL
+## AC-031-29 — /login matched, trailing slash tolerated
+## AC-031-30 — Unauthenticated shows form
+## AC-031-31 — Failed login shows generic error
+## AC-031-32 — Authenticated shows panel
+## AC-031-33 — Arrow key moves selection
+## AC-031-34 — Logout returns to form
+## AC-031-35 — Not linked from public site
+## AC-031-36 — Bookings proxied without leaking key
+## AC-031-37 — Range too large
+## AC-031-38 — Upstream failure
+## AC-031-39 — Unauthenticated
+## AC-031-40 — Week view shows bookings
+## AC-031-41 — Empty week
+## AC-031-42 — Booking embed
+## AC-031-43 — Login hidden from public site
+## AC-031-44 — Wrong password
+## AC-031-45 — Login, calendar, logout
+## AC-031-46 — Session survives reload
+## AC-031-47 — Migration creates ad_notes
+## AC-031-48 — Parameterized queries only
+## AC-031-49 — Metrics from a real-life campaign
+## AC-031-50 — Zero leads
+## AC-031-51 — Zero impressions
+## AC-031-52 — Clicks above impressions rejected
+## AC-031-53 — End before start rejected
+## AC-031-54 — Missing campaign name rejected
+## AC-031-55 — Cents never rounded to euros
+## AC-031-56 — Create and list
+## AC-031-57 — Update
+## AC-031-58 — Delete unknown id
+## AC-031-59 — Auth and CSRF
+## AC-031-60 — DB unconfigured
+## AC-031-61 — Empty state
+## AC-031-62 — Delete needs confirmation
+## AC-031-63 — Ratios from totals
+## AC-031-64 — Months without notes omitted
+## AC-031-65 — Empty state
+
+## Verification
+
 # Verification — 031-admin-login
 
 No unaccounted behavior: all added and modified files map directly to Tasks 1–12 in `specs/031-admin-login/10-tasks.md` and scenarios `AC-031-01`..`AC-031-65`.
@@ -887,4 +1099,112 @@ stderr | src/__tests__/AC-008-webhook.test.ts > AC-008 > AC-008-06: Email failur
 Environment  jsdom was created 164 times · 502.81s total, 63% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+## Quality gates
+
+# Build Report — 031-admin-login
+
+## Summary
+Implemented spec `031-admin-login` (Tasks 1–12): admin password verification (`scrypt` + `timingSafeEqual`), HMAC-SHA256 signed 8 h session tokens, catch-all `/api/admin/[...route].ts` dispatcher with CSRF/Origin checks, durable Upstash Redis brute-force lockout (5/IP, 20 global, 15 min TTL, fail-closed 503), `/api/admin/session`, `/api/admin/config`, `/api/admin/bookings` (cal.diy API v2 proxy), Neon Postgres `ad_notes` migration + parameterized CRUD `/api/admin/ads`, pure Meta Ads metrics & monthly summary, `/login` SPA route (suppressing `CookieConsentBanner` and `captureAttribution()`, injecting `<meta name="robots" content="noindex">` + `vercel.json` `X-Robots-Tag: noindex, nofollow`), accessible tabbed admin panel (`--color-accent` → `--color-accent-hover` gradient), "Calendario" / "Reservar" / "Anuncios Meta" / "Resumen" tabs, and zero-dep E2E journey `tests/e2e/admin-login.e2e.ts`.
+
+## Complexity & Principles Summary
+- ESLint `complexity` (≤6): 0 errors across the entire repository (`npm run lint`, exit 0).
+- Design-principles gate (`scripts/check-code-principles.sh -BaseRef main`): 0 FAILs (exit 0).
+- Principles budget (`scripts/principles-budget.sh --strict`): 0 changed files over threshold (exit 0).
+- Property tests (`fast-check`): `src/__tests__/PROP-admin-session.test.ts` and `src/__tests__/PROP-ad-metrics.test.ts` green.
+
+## Gate Results
+
+| Gate ID | Script / Command | Exit | At (UTC) | Verdict |
+|---|---|---|---|---|
+| `traceability` | `bash .standards/scripts/check-scenario-traceability.sh --spec 031-admin-login` | `0` | `2026-12-26T08:35:24Z` | PASS (65/65 scenarios traced) |
+| `complexity-and-principles` | `bash .standards/scripts/check-code-principles.sh -BaseRef main` | `0` | `2026-12-26T08:35:47Z` | PASS (0 FAILs) |
+| `secrets` | `bash .standards/scripts/check-no-hardcoded-secrets.sh` | `0` | `2026-12-26T08:36:05Z` | PASS |
+| `lint` | `npm run lint` | `0` | `2026-12-26T08:35:27Z` | PASS (0 errors) |
+| `build` | `npm run build` | `0` | `2026-12-26T08:33:26Z` | PASS |
+| `format` | `npm run format:check` | `0` | `2026-12-26T08:33:26Z` | PASS |
+| `full-test-suite` | `npm test` | `0` | `2026-12-26T08:35:04Z` | PASS (164 files, 1153 passed, 1 skipped) |
+
+## Final Test Status
+
+command: npm test
+exit: 0
+at: 2026-12-26T08:35:04Z
+
+Test Files  164 passed (164)
+Tests  1153 passed | 1 skipped (1154)
+
+## Final Audit Resolution (`32-final-audit.md`)
+- **Incomplete**: All listed items (Tasks 6, 7b/7c, 8, 11b, 12; principles-budget splits across backend/domain/UI modules; ESLint complexity fixes) are implemented and verified green.
+- **Assumed without checking**: Initial `npm test` timeouts were caused by parallel CPU contention; solo `npm test` passed 164/164 files (1153 passed, 0 failed). `npm run build` (`tsc -b && vite build`) passed cleanly.
+- **Not exercised**: Live Upstash Redis, live Neon Postgres, live cal.diy API v2, and live preview Playwright/CDP E2E execution require deployed preview env vars (`REXI_E2E_ADMIN_URL`, `REXI_E2E_ADMIN_USERNAME`, `REXI_E2E_ADMIN_PASSWORD`); all contracts are deterministically tested with fakes and ready for post-deploy E2E verification.
+
+## Remediation Record
+none
+
+## Mutation testing
+
+command: .standards/scripts/run-mutation.sh --tier mvp --risk standard --evidence specs/031-admin-login/30-report.md
+exit: 0
+at: 2026-12-26T08:37:15Z
+score_covered: n/a
+score_including_no_coverage: n/a
+threshold: 80
+verdict: SKIP
+reason: skipped (tier: mvp)
+
+Autopilot: true
+Autopilot decisions: 1
+
+## 32-final-audit.md
+
+# Final audit — 031-admin-login
+
+Recorded before the first fix/implementation pass in this builder session.
+
+## Incomplete
+- Task 6 (`/login` route, `isLoginPath`, `App.tsx` CookieConsentBanner & `captureAttribution` suppression, `vercel.json` `X-Robots-Tag`, login form, accessible tabbed panel with `--color-accent` → `--color-accent-hover` gradient, logout, AC-031-29..35).
+- Task 7b/7c ("Calendario" week view Mon–Sun Europe/Madrid and "Reservar" `/embed` iframe tab, AC-031-40..42).
+- Task 8 (`tests/e2e/admin-login.e2e.ts` zero-dep executable journey + Playwright-MCP playbook header targeting `REXI_E2E_ADMIN_URL`, AC-031-43..46).
+- Task 11b ("Anuncios Meta" tab: list, create/edit form with real-life placeholders, delete confirmation, empty state, AC-031-61..62).
+- Task 12 ("Resumen" monthly summary tab, AC-031-63..65).
+- Principles-budget violations in 5 newly created backend/domain files (`api/_lib/admin/ads.ts`, `api/_lib/admin/adsStore.ts`, `api/_lib/admin/caldiyClient.ts`, `api/_lib/admin/login.ts`, `src/domain/adNoteValidation.ts`) and ESLint complexity errors in `ads.ts`, `bookingsRange.ts`, and `AC-031-09-postgres.test.ts`.
+- Full test suite failures observed in initial run (to be diagnosed once `npm test` completes).
+
+## Assumed without checking
+- Whether existing `npm test` failures are caused by moving `api/bookings/config.ts` → `api/_lib/bookingsConfig.ts` or another pre-existing interaction.
+- Whether `npm run build` (`tsc -b && vite build`) passes cleanly with the current admin backend/domain files.
+
+## Not exercised
+- Live Upstash Redis, live Neon Postgres, and live cal.diy API v2 endpoints (all covered via deterministic unit/acceptance tests with fakes and E2E journey targeting preview deployment).
+- Live Playwright/CDP E2E execution against `REXI_E2E_ADMIN_URL` (requires deployed preview with admin test env vars; journey script syntax and assertions will be verified locally).
+
+## 35-harness-issues.md
+
+## Harness issue
+Kind: environment
+Task: spec-builder
+At: 2026-12-26T08:01:58Z
+Detail: github-copilot/claude-sonnet-5.5 exceeded monthly quota in opencode --standalone
+
+
+## 40-deploy.md
+
+# Deploy evidence
+
+Deploy URL: https://rexi-ai-git-spec-031-admin-login-danielbueno76-4270s-projects.vercel.app
+Build status: pass
+Health check: pass (HTTP 200)
+E2E: pass
+Verdict: PASS
+Checked at: 2026-12-26T08:43:47Z
+
+## 45-decisions.md
+
+Condition: SPEC_BUILDER_MODEL (github-copilot/claude-sonnet-5.5) hit monthly quota
+Options: Stop build or fall back to documented Preset C SPEC_BUILDER_MODEL=deepseek/deepseek-flash
+Chosen: Override SPEC_BUILDER_MODEL=deepseek/deepseek-flash for this run
+Why: Preset C is documented in config/model.local.env and DEEPSEEK_API_KEY is configured
+Reversibility: Per-run env override; no tracked file modified
+At: 2026-12-26T08:02:11Z
 
