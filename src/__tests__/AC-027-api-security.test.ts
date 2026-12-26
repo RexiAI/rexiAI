@@ -48,7 +48,7 @@ vi.mock('stripe', () => ({
 }))
 
 import availability from '../../api/availability'
-import { loadConfigOrError } from '../../api/bookings/config'
+import { loadConfigOrError } from '../../api/_lib/bookingsConfig'
 import { createCheckout } from '../../api/bookings/checkout'
 import recordedBilling from '../../api/bookings/recorded-billing'
 import webhook, { _resetEmailSent } from '../../api/stripe-webhook'
