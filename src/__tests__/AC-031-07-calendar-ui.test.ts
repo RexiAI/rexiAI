@@ -53,7 +53,7 @@ describe('AC-031 Task 7b & 7c — Calendar and Reservar tabs', () => {
     expect(await screen.findByRole('alert')).toBeTruthy()
   })
 
-  it('AC-031-42: Reservar tab renders sandboxed iframe with /embed src on configured https origin', async () => {
+  it('AC-031-42: Reservar tab renders sandboxed iframe with embed=true on configured https origin', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       jsonResponse(200, { calendarUrl: 'https://cal.example.com/dani/30min' })
     )
@@ -61,7 +61,7 @@ describe('AC-031 Task 7b & 7c — Calendar and Reservar tabs', () => {
     render(createElement(ReservarTab))
 
     const iframe = (await screen.findByTitle('Reservar cal.diy')) as HTMLIFrameElement
-    expect(iframe.src).toBe('https://cal.example.com/dani/30min/embed')
+    expect(iframe.src).toBe('https://cal.example.com/dani/30min?embed=true')
     expect(iframe.getAttribute('sandbox')).toBeTruthy()
   })
 })

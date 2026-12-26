@@ -12,7 +12,12 @@ function toEmbedUrl(rawUrl: string): string | null {
       return null
     }
     const trimmed = parsed.pathname.replace(/\/+$/, '')
-    parsed.pathname = trimmed.endsWith('/embed') ? trimmed : `${trimmed}/embed`
+    // Cal.com keeps its /embed page hidden inside a plain iframe unless the parent
+    // loads the official embed script. The same URL with ?embed=true renders inline.
+    parsed.pathname = trimmed.endsWith('/embed')
+      ? trimmed.slice(0, -'/embed'.length) || '/'
+      : trimmed || '/'
+    parsed.searchParams.set('embed', 'true')
     return parsed.toString()
   } catch {
     return null
