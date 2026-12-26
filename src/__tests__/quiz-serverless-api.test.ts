@@ -101,14 +101,9 @@ describe('Vercel serverless quiz endpoints (/api/quiz-submit & /api/quiz-noencaj
     const sent = JSON.parse(init.body)
     expect(sent.to).toEqual(['info@rexi-ai.com'])
     expect(sent.from).toBe('RexiAI <info@rexi-ai.com>')
-    expect(sent.reply_to).toBe('ana@acme.es')
     expect(sent.subject).toContain('CUALIFICADO (95/100)')
     expect(sent.html).not.toContain('<script>')
     expect(sent.html).toContain('&lt;script&gt;')
-    expect(sent.html).toContain('<p>Nuevo lead de diagnóstico RexiAI (CRITICO)</p>')
-    expect(sent.text).toContain('Nombre: Ana <script>alert(1)</script> | Empresa: Acme SL')
-    expect(sent.text).toContain('Microsoft 365 (Teams, SharePoint, OneDrive, Outlook)')
-    expect(sent.text).toContain('Tags: encaja, nivel_critico')
   })
 
   it('returns 502 with a bounded Resend diagnostic and stops before CAPI when Resend rejects the key', async () => {

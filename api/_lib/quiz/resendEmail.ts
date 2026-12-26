@@ -31,23 +31,19 @@ export async function sendQuizResendEmail(
   config: ResendConfig,
   fetchImpl: typeof fetch = fetch
 ): Promise<boolean> {
-  const payload: Record<string, unknown> = {
-    from: config.from,
-    to: [config.to],
-    subject: email.subject,
-    text: email.text,
-    html: email.html,
-  }
-  if (email.replyTo) {
-    payload.reply_to = email.replyTo
-  }
   const response = await fetchImpl(RESEND_API_URL, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${config.apiKey}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({
+      from: config.from,
+      to: [config.to],
+      subject: email.subject,
+      text: email.text,
+      html: email.html,
+    }),
   })
   if (!response.ok) {
     const detail = typeof response.text === 'function' ? await response.text().catch(() => '') : ''

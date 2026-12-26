@@ -1,6 +1,4 @@
-import { escapeHtml } from '../../../src/domain/emailHtml.js'
-import { QUIZ_QUESTIONS_PART_A } from '../../../src/domain/quizQuestionsDataA.js'
-import { QUIZ_QUESTIONS_PART_B, ROL_OPTIONS } from '../../../src/domain/quizQuestionsDataB.js'
+import { renderHtml, renderText, type BodyLine } from '../../../src/domain/emailHtml.js'
 
 import type { NoEncajaSubmitPayload, QuizSubmitPayload } from './parseQuizSubmit.js'
 
@@ -8,109 +6,68 @@ export interface RenderedEmail {
   subject: string
   text: string
   html: string
-  replyTo?: string
 }
 
-const QUESTION_LABELS: Record<string, string> = {
-  entorno: 'Entorno',
-  ia_confidencial: 'Uso de IA pública',
-  frecuencia_fuga: 'Medios no controlados',
-  normativa_brechas: 'Presión normativa',
-  horas_manuales: 'Horas manuales/semana',
-  empleados: 'Tamaño empresa',
-}
-
-const ALL_QUESTIONS = [...QUIZ_QUESTIONS_PART_A, ...QUIZ_QUESTIONS_PART_B]
-
-function str(value: string | undefined, fallback: string): string {
-  return value && value.trim() ? value.trim() : fallback
-}
-
-function toLinesHtml(lines: string[]): string {
-  return lines.map((line) => `<p>${escapeHtml(line)}</p>`).join('\n')
-}
-
-function optionLabel(questionId: string, value: string): string {
-  const question = ALL_QUESTIONS.find((q) => q.id === questionId)
-  const option = question?.options.find((o) => o.value === value)
-  return option ? option.label : value
-}
-
-function rolLabel(value: string): string {
-  const match = ROL_OPTIONS.find((o) => o.value === value)
-  return match ? match.label : str(value, 'No indicado')
-}
-
-function formatAnswerLines(answers: Record<string, string>): string[] {
+function formatAnswers(answers: Record<string, string>): string {
   const entries = Object.entries(answers)
-  if (entries.length === 0) return []
-  return [
-    'Respuestas:',
-    ...entries.map(([k, v]) => `• ${QUESTION_LABELS[k] ?? k}: ${optionLabel(k, v)}`),
-  ]
+  return entries.length > 0 ? entries.map(([k, v]) => `${k}=${v}`).join(', ') : '(sin respuestas)'
 }
 
-function formatEntorno(lead: QuizSubmitPayload): string {
-  const base = lead.answers.entorno ? optionLabel('entorno', lead.answers.entorno) : 'N/A'
-  return lead.entornoOtro ? `${base} (${lead.entornoOtro})` : base
+function optionalLine(label: string, value: string): BodyLine[] {
+  return value ? [{ label, value }] : []
 }
 
 function buildQuizSubject(lead: QuizSubmitPayload): string {
   const status = lead.encaja ? 'CUALIFICADO' : 'No encaja'
-  const org = str(lead.empresa, 'Sin empresa')
-  return `[RexiAI Quiz] ${status} (${lead.score}/100) — ${lead.nombre} (${org})`
-}
-
-function buildAttributionLines(utmSource: string, utmCampaign: string, url: string): string[] {
-  const utm = `${str(utmSource, 'directo')} / ${str(utmCampaign, '-')}`
-  const lines = [`UTM: ${utm}`]
-  if (url) lines.push(`URL origen: ${url}`)
-  return lines
-}
-
-function buildQuizSummaryLines(lead: QuizSubmitPayload): string[] {
-  const nivel = str(lead.nivel, 'desconocido').toUpperCase()
-  const tags = lead.tags.join(', ') || '-'
-  const lines = [
-    `Nuevo lead de diagnóstico RexiAI (${nivel})`,
-    `Nombre: ${lead.nombre} | Empresa: ${str(lead.empresa, 'Sin empresa')}`,
-    `Email: ${lead.email} | Teléfono: ${str(lead.telefono, 'No indicado')}`,
-    `Rol: ${rolLabel(lead.rol)}`,
-    `Score: ${lead.score}/100 | Encaja: ${lead.encaja ? 'Sí' : 'No'}`,
-    `Impacto estimado: ${lead.horasAnuales} h/año (${lead.diasLaborablesAnuales} días laborables)`,
-    `Entorno: ${formatEntorno(lead)}`,
-    `Tags: ${tags}`,
-    ...buildAttributionLines(lead.utmSource, lead.utmCampaign, lead.eventSourceUrl),
-  ]
-  if (lead.disqualifyReason) lines.push(`Motivo descarte: ${lead.disqualifyReason}`)
-  return [...lines, ...formatAnswerLines(lead.answers)]
+  const org = lead.empresa ? ` · ${lead.empresa}` : ''
+  return `[RexiAI Quiz] ${status} (${lead.score}/100) — ${lead.nombre}${org}`
 }
 
 export function buildQuizOperatorEmail(lead: QuizSubmitPayload): RenderedEmail {
-  const lines = buildQuizSummaryLines(lead)
-  return {
-    subject: buildQuizSubject(lead),
-    text: lines.join('\n'),
-    html: toLinesHtml(lines),
-    replyTo: lead.email || undefined,
-  }
+  const lines: BodyLine[] = [
+    { label: 'Nombre', value: lead.nombre },
+    ...optionalLine('Empresa', lead.empresa),
+    { label: 'Email', value: lead.email },
+    ...optionalLine('Teléfono', lead.telefono),
+    ...optionalLine('Rol', lead.rol),
+    {
+      label: 'Resultado',
+      value: `${lead.encaja ? 'Encaja' : 'No encaja'} · ${lead.score}/100 (${lead.nivel || 'n/a'})`,
+    },
+    {
+      label: 'Impacto estimado',
+      value: `${lead.horasAnuales} h/año (${lead.diasLaborablesAnuales} días laborables)`,
+    },
+    ...optionalLine('Motivo descarte', lead.disqualifyReason),
+    ...optionalLine('Entorno (otro)', lead.entornoOtro),
+    { label: 'Respuestas', value: formatAnswers(lead.answers) },
+    ...optionalLine(
+      'UTM Source / Campaign',
+      [lead.utmSource, lead.utmCampaign].filter(Boolean).join(' / ')
+    ),
+    ...optionalLine('URL origen', lead.eventSourceUrl),
+  ]
+  return { subject: buildQuizSubject(lead), text: renderText(lines), html: renderHtml(lines) }
 }
 
 export function buildNoEncajaOperatorEmail(lead: NoEncajaSubmitPayload): RenderedEmail {
-  const motivo = lead.disqualifyReason ? ` | Motivo: ${lead.disqualifyReason}` : ''
-  const lines = [
-    'Consulta desde rama no-encaja de RexiAI',
-    `Nombre: ${lead.nombre} | Email: ${lead.email}`,
-    `Score previo: ${lead.score}/100${motivo}`,
-    `Mensaje: ${lead.mensaje}`,
-    ...buildAttributionLines(lead.utmSource, lead.utmCampaign, lead.eventSourceUrl),
-    ...formatAnswerLines(lead.answers),
+  const lines: BodyLine[] = [
+    { label: 'Nombre', value: lead.nombre },
+    { label: 'Email', value: lead.email },
+    { label: 'Mensaje', value: lead.mensaje },
+    { label: 'Score previo', value: `${lead.score}/100` },
+    ...optionalLine('Motivo descarte', lead.disqualifyReason),
+    ...optionalLine('Entorno (otro)', lead.entornoOtro),
+    { label: 'Respuestas', value: formatAnswers(lead.answers) },
+    ...optionalLine(
+      'UTM Source / Campaign',
+      [lead.utmSource, lead.utmCampaign].filter(Boolean).join(' / ')
+    ),
+    ...optionalLine('URL origen', lead.eventSourceUrl),
   ]
-  if (lead.entornoOtro) lines.push(`Entorno (otro): ${lead.entornoOtro}`)
   return {
-    subject: `[RexiAI No-Encaja] Consulta de ${lead.nombre}`,
-    text: lines.join('\n'),
-    html: toLinesHtml(lines),
-    replyTo: lead.email || undefined,
+    subject: `[RexiAI Quiz · Consulta No-Encaja] ${lead.nombre}`,
+    text: renderText(lines),
+    html: renderHtml(lines),
   }
 }
