@@ -1,3 +1,10 @@
+# [1.23.0](https://github.com/RexiAI/rexiAI/compare/v1.22.0...v1.23.0) (2026-12-26)
+
+
+### Features
+
+* **031-admin-login:** implement 031-admin-login ([#155](https://github.com/RexiAI/rexiAI/issues/155)) ([acdca8d](https://github.com/RexiAI/rexiAI/commit/acdca8dbb9ee441aa49bd718f96888365ef05f0d))
+
 # [1.22.0](https://github.com/RexiAI/rexiAI/compare/v1.21.1...v1.22.0) (2026-12-25)
 
 
