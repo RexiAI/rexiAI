@@ -1,9 +1,14 @@
+import { toSafeHttpsUrl } from '../domain/quizValidation'
 import type { Locale } from '../i18n/dictionary'
 import { useI18n } from '../i18n/I18nContext'
 
 import { BookingIntro } from './BookingIntro'
 
-const CAL_DIRECT_URL = 'https://cal.com/daniel-bueno-pacheco-zysyj2'
+const DEFAULT_CAL_DIRECT_URL = 'https://cal.com/daniel-bueno-pacheco'
+
+function resolveCalDirectUrl(): string {
+  return toSafeHttpsUrl(import.meta.env.VITE_CALENDAR_DIRECT_URL) ?? DEFAULT_CAL_DIRECT_URL
+}
 
 const CTA_COPY = {
   es: {
@@ -27,7 +32,7 @@ function BookingCtaActions({ primary, secondary }: { primary: string; secondary:
         {primary}
       </a>
       <a
-        href={CAL_DIRECT_URL}
+        href={resolveCalDirectUrl()}
         className="booking-cta-card__secondary"
         target="_blank"
         rel="noopener noreferrer"

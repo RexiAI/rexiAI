@@ -14,5 +14,6 @@ interface ImportMetaEnv {
   readonly VITE_QUIZ_WEBHOOK_URL?: string
   readonly VITE_QUIZ_NOENCAJE_WEBHOOK_URL?: string
   readonly VITE_CALENDAR_EMBED_URL?: string
+  readonly VITE_CALENDAR_DIRECT_URL?: string
   readonly VITE_VSL_EMBED_URL?: string
 }

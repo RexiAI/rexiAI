@@ -136,9 +136,7 @@ describe('AC-024-07 & AC-024-08: About, Contact, BookingSection, and FAQ B2B reb
       expect(qText).toContain('microsoft 365')
 
       expect(booking.querySelector('a[href="/quiz"]')).not.toBeNull()
-      expect(
-        booking.querySelector('a[href="https://cal.com/daniel-bueno-pacheco-zysyj2"]')
-      ).not.toBeNull()
+      expect(booking.querySelector('a[href="https://cal.com/daniel-bueno-pacheco"]')).not.toBeNull()
       vi.unstubAllGlobals()
     }
   })
