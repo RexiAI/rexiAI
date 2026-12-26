@@ -4,9 +4,9 @@
 // WHY: the app's backend is api/*.ts (Vercel serverless, `export default
 // handler(req,res)`). `vite dev` serves only the SPA, and the Vercel CLI isn't
 // installed — so locally there is nothing to answer /api/*. This adapter mounts
-// the handlers on a plain Node http server so the recording processor (and
-// manual curl tests) can reach them. It is dev/test tooling, not for production
-// (production runs the real Vercel serverless functions).
+// the handlers on a plain Node http server so the SPA (and manual curl tests)
+// can reach them. It is dev/test tooling, not for production (production runs
+// the real Vercel serverless functions).
 //
 // Run: npx -y tsx scripts/dev-api-server.mjs   [PORT=3000]
 // Then `npm run dev` (Vite) proxies /api/* here — see vite.config.ts. Open the
@@ -17,11 +17,10 @@ import { existsSync, readFileSync } from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
 
-import availabilityHandler from '../api/availability.js'
-import bookingsHandler from '../api/bookings.js'
-import recordedBilling from '../api/bookings/recorded-billing.js'
+import adminHandler from '../api/admin.js'
 import configHandler from '../api/config.js'
-import webhookHandler from '../api/stripe-webhook.js'
+import quizNoEncajaHandler from '../api/quiz-noencaja.js'
+import quizSubmitHandler from '../api/quiz-submit.js'
 
 function loadEnv() {
   const envPath = path.resolve(process.cwd(), '.env')
@@ -35,20 +34,15 @@ function loadEnv() {
 }
 loadEnv()
 
-// "METHOD /path" → handler. These are the endpoints the SPA and the recording
-// processor call, so `vite dev` (proxied) and the processor both run against this.
+// "METHOD /path" → handler. These are the endpoints the SPA calls, so `vite dev`
+// (proxied) runs against this.
 const routes = {
   'GET /api/config': configHandler,
-  'GET /api/availability': availabilityHandler,
-  'POST /api/bookings': bookingsHandler,
-  'POST /api/bookings/recorded-billing': recordedBilling,
-  // Stripe webhook (forwarded by `stripe listen --forward-to localhost:3000/api/stripe-webhook`).
-  // Needs the RAW body for signature verification — see bodyRaw below.
-  'POST /api/stripe-webhook': webhookHandler,
+  'POST /api/quiz-submit': quizSubmitHandler,
+  'POST /api/quiz-noencaja': quizNoEncajaHandler,
 }
 
-// Returns both the raw body string (the Stripe webhook verifies its signature
-// over the exact bytes) and the JSON-parsed form (every other handler).
+// Returns both the raw body string and the JSON-parsed form.
 async function readBody(req) {
   let raw = ''
   for await (const chunk of req) raw += chunk
@@ -97,28 +91,39 @@ function respondUnrouted({ req, res, url }) {
   res.end(JSON.stringify({ error: { code: 'NOT_FOUND', message: `${req.method} ${urlPath}` } }))
 }
 
+function resolveRoute(req, url) {
+  const urlPath = url.pathname
+  const direct = routes[`${req.method} ${urlPath}`]
+  const query = Object.fromEntries(url.searchParams)
+  if (direct) return { handler: direct, query }
+  if (urlPath === '/api/admin' || urlPath.startsWith('/api/admin/')) {
+    return {
+      handler: adminHandler,
+      query: { ...query, route: urlPath.replace(/^\/api\/admin\/?/, '') },
+    }
+  }
+  return null
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', 'http://localhost')
-  const urlPath = url.pathname
-  const handler = routes[`${req.method} ${urlPath}`]
-  if (!handler) {
-    // Non-/api paths (e.g. the post-payment /booking/success redirect) belong to
-    // the SPA on the Vite port — bounce the browser there so the success/cancel
-    // view renders instead of 404ing on the API server.
+  const route = resolveRoute(req, url)
+  if (!route) {
+    // Non-/api paths belong to the SPA on the Vite port — bounce the browser
+    // there so client routes render instead of 404ing on the API server.
     respondUnrouted({ req, res, url })
     return
   }
-  const query = Object.fromEntries(url.searchParams)
   const { raw, parsed } = await readBody(req)
   const mockReq = {
     method: req.method,
     headers: req.headers,
     body: parsed,
     bodyRaw: raw,
-    query,
+    query: route.query,
   }
   try {
-    await handler(mockReq, makeRes(res))
+    await route.handler(mockReq, makeRes(res))
   } catch (e) {
     res.writeHead(500, { 'content-type': 'application/json' })
     res.end(

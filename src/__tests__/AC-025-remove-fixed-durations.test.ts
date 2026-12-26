@@ -10,7 +10,6 @@ const FORBIDDEN_24H = /\b24\s*h\b|\b24\s*hours\b/i
 const FORBIDDEN_CHARS = /[—–€$]|\bEUR\b/
 
 const MIGRATED_TEST_FILES = [
-  'src/__tests__/AC-011-booking-ui.test.tsx',
   'src/__tests__/AC-020-hero.test.ts',
   'src/__tests__/AC-020-pricing.test.ts',
   'src/__tests__/AC-020-e2e-landing.test.ts',

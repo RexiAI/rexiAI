@@ -12,8 +12,8 @@
     // TS2591/TS2503 while local and CI builds stayed green.
     "types": ["vite/client", "node"],
     "allowArbitraryExtensions": true,
-    // spec 004: src/__tests__ import the zero-dep units under scripts/recording/*.mjs.
-    // allowJs pulls those plain-ESM files into the program for export inference;
+    // allowJs lets src/ domain modules import the plain-ESM helper
+    // src/domain/adminScrypt.mjs (used by adminAuth.ts) for export inference;
     // checkJs stays off, so the JS itself is never type-asserted.
     "allowJs": true,
     "skipLibCheck": true,

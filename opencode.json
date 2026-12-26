@@ -74,12 +74,5 @@
   ],
   "skills": {
     "paths": [".agents/skills"]
-  },
-  "mcp": {
-    "stripe": {
-      "type": "remote",
-      "url": "https://mcp.stripe.com",
-      "enabled": false
-    }
   }
 }

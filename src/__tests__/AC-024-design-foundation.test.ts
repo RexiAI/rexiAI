@@ -29,15 +29,23 @@ describe('AC-024-01: B2B CSS design tokens, typography, and visual foundation', 
 
   it('AC-024-02: Primary CTAs use the B2B accent token, structured radius, and 44px minimum touch target', () => {
     const appCss = repoFile('src/App.css')
-    const bookingCss = repoFile('src/components/BookingWidget.css')
 
     const primaryHero = cssRule(appCss, '.hero-cta--primary')
     const secondaryHero = cssRule(appCss, '.hero-cta--secondary')
     const contactCta = cssRule(appCss, '.contact__cta')
     const faqSummary = cssRule(appCss, '.faq__summary')
-    const bookingSubmit = cssRule(bookingCss, '.booking-submit')
+    const bookingPrimary = cssRule(appCss, '.booking-cta-card__primary')
 
-    for (const rule of [primaryHero, contactCta, bookingSubmit]) {
+    expect(bookingPrimary).toContain('var(--color-accent)')
+    expect(bookingPrimary).toContain('var(--color-white)')
+    expect(appCss).toMatch(
+      /\.booking-cta-card__primary,\s*\n?\.booking-cta-card__secondary\s*\{[^}]*min-height:\s*44px/s
+    )
+    expect(appCss).toMatch(
+      /\.booking-cta-card__primary,\s*\n?\.booking-cta-card__secondary\s*\{[^}]*border-radius:\s*var\(--radius-md\)/s
+    )
+
+    for (const rule of [primaryHero, contactCta]) {
       expect(rule).toContain('var(--color-accent)')
       expect(rule).toContain('var(--color-white)')
       expect(rule).toContain('var(--radius-md)')
@@ -54,10 +62,8 @@ describe('AC-024-01: B2B CSS design tokens, typography, and visual foundation', 
 
   it('AC-024-03: Reduced-motion guard and single light theme lock', () => {
     const appCss = repoFile('src/App.css')
-    const bookingCss = repoFile('src/components/BookingWidget.css')
 
     expect(appCss).toMatch(/@media\s*\(prefers-reduced-motion:\s*(no-preference|reduce)\)/)
-    expect(bookingCss).toMatch(/@media\s*\(prefers-reduced-motion:\s*(no-preference|reduce)\)/)
 
     // No landing section flips to a dark inverted background mid-page
     for (const selector of [
