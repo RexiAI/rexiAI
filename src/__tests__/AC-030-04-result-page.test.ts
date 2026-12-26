@@ -102,8 +102,7 @@ describe('AC-030 Task 4 — Result page (/resultado): Cal.com embed, VSL & no-en
     expect(parsedSrc.searchParams.get('name')).toBe('Carlos')
     expect(parsedSrc.searchParams.get('email')).toBe('carlos@iberia.es')
     expect(parsedSrc.searchParams.get('phone')).toBe('+34 600111222')
-    expect(parsedSrc.searchParams.get('notes')).toContain('Iberia Tech')
-    expect(parsedSrc.searchParams.get('notes')).toContain('/100')
+    expect(parsedSrc.searchParams.get('notes')).toBeNull()
 
     expect(fbq).toHaveBeenCalledTimes(1)
     expect(fbq).toHaveBeenCalledWith('trackCustom', 'VeCalendario', {
