@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import adminHandler from '../../api/admin/[...route]'
+import adminHandler from '../../api/admin'
 import { handleConfig } from '../../api/_lib/admin/config'
 import { handleSession } from '../../api/_lib/admin/session'
 import { createSession } from '../domain/adminSession'

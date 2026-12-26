@@ -1,14 +1,14 @@
-// Single catch-all serverless function for every /api/admin/* route (spec 031
-// Task 3). Vercel Hobby caps serverless functions per deployment; one entry
-// dispatching to pure modules under api/_lib/admin/ keeps the budget at 12.
-import { handleAds } from '../_lib/admin/ads.js'
-import { handleBookings } from '../_lib/admin/bookings.js'
-import { handleConfig } from '../_lib/admin/config.js'
-import { errorResponse, noStore } from '../_lib/admin/envelope.js'
-import { handleLogin } from '../_lib/admin/login.js'
-import { handleLogout } from '../_lib/admin/logout.js'
-import { handleSession } from '../_lib/admin/session.js'
-import type { ApiRequest, ApiResponse } from '../_lib/httpTypes.js'
+// Single serverless function for every /api/admin/* route (spec 031 Task 3).
+// Vercel Hobby caps serverless functions per deployment; vercel.json rewrites
+// /api/admin/:path* -> /api/admin?route=:path*, keeping the budget at 12.
+import { handleAds } from './_lib/admin/ads.js'
+import { handleBookings } from './_lib/admin/bookings.js'
+import { handleConfig } from './_lib/admin/config.js'
+import { errorResponse, noStore } from './_lib/admin/envelope.js'
+import { handleLogin } from './_lib/admin/login.js'
+import { handleLogout } from './_lib/admin/logout.js'
+import { handleSession } from './_lib/admin/session.js'
+import type { ApiRequest, ApiResponse } from './_lib/httpTypes.js'
 
 type AdminHandler = (req: ApiRequest, res: ApiResponse) => void | Promise<void>
 

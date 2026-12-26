@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import adminHandler from '../../api/admin/[...route]'
+import adminHandler from '../../api/admin'
 import { MemoryAttemptStore } from '../../api/_lib/admin/attemptStore'
 import { handleLogin } from '../../api/_lib/admin/login'
 import { handleLogout } from '../../api/_lib/admin/logout'
