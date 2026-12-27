@@ -1,3 +1,10 @@
+# [1.27.0](https://github.com/RexiAI/rexiAI/compare/v1.26.0...v1.27.0) (2026-12-27)
+
+
+### Features
+
+* **032-quiz-cookie-redesign:** implement 032-quiz-cookie-redesign ([#160](https://github.com/RexiAI/rexiAI/issues/160)) ([d511f20](https://github.com/RexiAI/rexiAI/commit/d511f20d093a0c0b3da548ca5ef8ca1eff957d3e))
+
 # [1.26.0](https://github.com/RexiAI/rexiAI/compare/v1.25.0...v1.26.0) (2026-12-26)
 
 
