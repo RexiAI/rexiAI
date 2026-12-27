@@ -7,17 +7,19 @@ import type { ContactFieldsProps } from './QuizPhoneField'
 interface RolSelectProps {
   value: RolValue | ''
   placeholder: string
+  invalid: boolean
   options: ReturnType<typeof getRolOptions>
   onChange: (rol: RolValue | '') => void
 }
 
-function RolSelect({ value, placeholder, options, onChange }: RolSelectProps) {
+function RolSelect({ value, placeholder, invalid, options, onChange }: RolSelectProps) {
   return (
     <select
       id="quiz-rol"
       name="rol"
       className="quiz-select"
       value={value}
+      aria-invalid={invalid || undefined}
       onChange={(e) => onChange(e.target.value as RolValue | '')}
       required
     >
@@ -45,18 +47,18 @@ function RolError({ message }: { message?: string }) {
 export function RolField({ values, errors, onChange }: ContactFieldsProps) {
   const { locale } = useI18n()
   const copy = QUIZ_COPY[locale]
-  const selectProps: RolSelectProps = {
-    value: values.rol,
-    placeholder: copy.rolPlaceholder,
-    options: getRolOptions(locale),
-    onChange: (rol) => onChange({ rol }),
-  }
   return (
     <div className="quiz-field">
       <label htmlFor="quiz-rol" className="quiz-field__label">
         {copy.rolLabel}
       </label>
-      <RolSelect {...selectProps} />
+      <RolSelect
+        value={values.rol}
+        placeholder={copy.rolPlaceholder}
+        invalid={Boolean(errors.rol)}
+        options={getRolOptions(locale)}
+        onChange={(rol) => onChange({ rol })}
+      />
       <RolError message={errors.rol} />
     </div>
   )

@@ -38,12 +38,12 @@ describe('AC-032-01 — Cookie consent banner copy (ES/EN) & bilingual footer re
 
     expect(screen.getByRole('region', { name: 'Preferencias de cookies' })).toBeInTheDocument()
     expect(
-      screen.getByText('Usamos cookies analíticas para mejorar tu experiencia')
+      screen.getByText('Usamos cookies analíticas y de medición publicitaria')
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/Utilizamos cookies analíticas y de medición para entender cómo usas la web/)
+      screen.getByText(/Con tu permiso usamos Meta Pixel \(cookies analíticas y publicitarias\)/)
     ).toHaveTextContent(
-      'Utilizamos cookies analíticas y de medición para entender cómo usas la web, medir nuestras campañas y mejorar tu experiencia. Puedes aceptarlas o rechazarlas en cualquier momento.'
+      'Con tu permiso usamos Meta Pixel (cookies analíticas y publicitarias) para entender cómo usas la web y medir nuestras campañas. Puedes aceptarlas o rechazarlas en cualquier momento.'
     )
 
     const link = screen.getByRole('link', { name: 'Política de Privacidad' })
@@ -70,22 +70,25 @@ describe('AC-032-01 — Cookie consent banner copy (ES/EN) & bilingual footer re
 
     expect(screen.getByRole('region', { name: 'Cookie preferences' })).toBeInTheDocument()
     expect(
-      screen.getByText('We use analytics cookies to improve your experience')
+      screen.getByText('We use analytics and advertising measurement cookies')
     ).toBeInTheDocument()
     expect(
       screen.getByText(
-        /We use analytics and measurement cookies to understand how you use the site/
+        /With your permission, we use Meta Pixel \(analytics and marketing cookies\)/
       )
     ).toHaveTextContent(
-      'We use analytics and measurement cookies to understand how you use the site, measure our campaigns, and improve your experience. You can accept or reject them at any time.'
+      'With your permission, we use Meta Pixel (analytics and marketing cookies) to understand how you use the site and measure our campaigns. You can accept or reject them at any time.'
     )
     expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy')
     expect(screen.getByRole('button', { name: 'Reject' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Accept' })).toBeInTheDocument()
   })
 
-  it('AC-032-03: Meta Pixel stays blocked before consent and after rejection, and loads only after acceptance', () => {
+  it('AC-032-03: Meta Pixel stays blocked before consent and after rejection, signals revoke/grant once loaded, and loads only after acceptance', () => {
     const loadSpy = vi.spyOn(metaPixelLoader, 'loadMetaPixel').mockImplementation(() => true)
+    const fbqSpy = vi.fn()
+    const win = window as Window & { fbq?: unknown; __rexiMetaPixelLoaded?: boolean }
+    win.fbq = fbqSpy
 
     renderWithLocale('es', createElement(CookieConsentBanner))
     expect(loadSpy).not.toHaveBeenCalled()
@@ -95,14 +98,21 @@ describe('AC-032-01 — Cookie consent banner copy (ES/EN) & bilingual footer re
     expect(localStorage.getItem(CONSENT_STORAGE_KEY)).toBe('rejected')
     expect(screen.queryByRole('region', { name: 'Preferencias de cookies' })).toBeNull()
     expect(loadSpy).not.toHaveBeenCalled()
+    expect(fbqSpy).not.toHaveBeenCalled()
 
+    // Once Meta Pixel has been loaded in-session, revoking and re-granting emit fbq('consent', ...).
+    win.__rexiMetaPixelLoaded = true
     cleanup()
     clearCookieConsent()
+    expect(fbqSpy).toHaveBeenLastCalledWith('consent', 'revoke')
     renderWithLocale('es', createElement(CookieConsentBanner))
     fireEvent.click(screen.getByRole('button', { name: 'Aceptar' }))
     expect(localStorage.getItem(CONSENT_STORAGE_KEY)).toBe('accepted')
     expect(screen.queryByRole('region', { name: 'Preferencias de cookies' })).toBeNull()
     expect(loadSpy).toHaveBeenCalledTimes(1)
+    expect(fbqSpy).toHaveBeenLastCalledWith('consent', 'grant')
+    delete win.fbq
+    delete win.__rexiMetaPixelLoaded
   })
 
   it('AC-032-04: Footer trigger revokes consent and reopens the banner in ES and EN while preserving 2 anchor links', () => {

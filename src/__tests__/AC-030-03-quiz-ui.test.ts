@@ -8,7 +8,7 @@ import { Quiz } from '../pages/Quiz'
 
 function answerHighFitQuestions(employeesLabel = 'Entre 50 y 150 empleados') {
   fireEvent.click(screen.getByRole('button', { name: /^Microsoft 365/i }))
-  fireEvent.click(screen.getByRole('button', { name: /Pegan datos de clientes o internos/i }))
+  fireEvent.click(screen.getByRole('button', { name: /Pegan datos en IA pública/i }))
   fireEvent.click(screen.getByRole('button', { name: /Exigencia normativa/i }))
   fireEvent.click(screen.getByRole('button', { name: /Más de 10 horas/i }))
   fireEvent.click(screen.getByRole('button', { name: new RegExp(employeesLabel, 'i') }))
@@ -54,7 +54,7 @@ describe('AC-030 Task 3 — Quiz UI (/quiz) & n8n webhook submission', () => {
 
     render(createElement(Quiz, { webhookUrl: '' }))
     fireEvent.click(screen.getByRole('button', { name: /^Microsoft 365/i }))
-    fireEvent.click(screen.getByRole('button', { name: /Pegan datos de clientes o internos/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Pegan datos en IA pública/i }))
 
     expect(fbq).toHaveBeenCalledTimes(1)
     expect(fbq).toHaveBeenCalledWith('track', 'InitiateCheckout', {

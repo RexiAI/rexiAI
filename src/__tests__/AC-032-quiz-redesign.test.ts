@@ -18,7 +18,7 @@ function renderQuiz(locale: 'es' | 'en' = 'es', onNavigate?: (path: string) => v
 
 function answerFiveQuestions(employeesRegex = /Entre 50 y 150 empleados/i) {
   fireEvent.click(screen.getByRole('button', { name: /^Microsoft 365/i }))
-  fireEvent.click(screen.getByRole('button', { name: /Pegan datos de clientes o internos/i }))
+  fireEvent.click(screen.getByRole('button', { name: /Pegan datos en IA pública/i }))
   fireEvent.click(screen.getByRole('button', { name: /Exigencia normativa/i }))
   fireEvent.click(screen.getByRole('button', { name: /Más de 10 horas/i }))
   fireEvent.click(screen.getByRole('button', { name: employeesRegex }))
@@ -38,8 +38,8 @@ describe('AC-032-03 — Bilingual /quiz redesign matching automatizado.es light-
   it('AC-032-13: /quiz shows LanguageSwitcher, eyebrow pill, two-tone h1, exact subcopy, and h2 question titles', () => {
     const { container } = renderQuiz('es')
 
-    expect(screen.getByRole('button', { name: 'English' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Español' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('type', 'button')
+    expect(screen.getByRole('button', { name: 'Español' })).toHaveAttribute('type', 'button')
     expect(container.querySelector('.quiz-eyebrow-pill')).toHaveTextContent(
       'DIAGNÓSTICO GRATUITO DE FUGA DE DATOS Y AUTOMATIZACIÓN'
     )
@@ -69,7 +69,7 @@ describe('AC-032-03 — Bilingual /quiz redesign matching automatizado.es light-
 
     const expected: Array<[string, string, RegExp]> = [
       ['TU DIAGNÓSTICO · Pregunta 1 de 5', '17%', /^Microsoft 365/i],
-      ['TU DIAGNÓSTICO · Pregunta 2 de 5', '33%', /Pegan datos de clientes o internos/i],
+      ['TU DIAGNÓSTICO · Pregunta 2 de 5', '33%', /Pegan datos en IA pública/i],
       ['TU DIAGNÓSTICO · Pregunta 3 de 5', '50%', /Exigencia normativa/i],
       ['TU DIAGNÓSTICO · Pregunta 4 de 5', '67%', /Más de 10 horas/i],
       ['TU DIAGNÓSTICO · Pregunta 5 de 5', '83%', /Entre 50 y 150 empleados/i],
@@ -103,7 +103,7 @@ describe('AC-032-03 — Bilingual /quiz redesign matching automatizado.es light-
     expect(screen.getByText('YOUR DIAGNOSTIC · Question 2 of 5')).toBeInTheDocument()
     expect(screen.getByText('33%')).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
-      'How does your team use ChatGPT, Claude, or Gemini with internal data?'
+      'How do internal data leave your control today (public AI, open links, or WhatsApp)?'
     )
 
     fireEvent.click(screen.getByRole('button', { name: '← Previous question' }))
@@ -171,7 +171,14 @@ describe('AC-032-03 — Bilingual /quiz redesign matching automatizado.es light-
     })
     fireEvent.click(screen.getByRole('button', { name: 'See my report →' }))
     expect(screen.getByRole('alert')).toHaveTextContent(/phone number/i)
+    expect(screen.getByLabelText('Phone *')).toHaveAttribute('aria-invalid', 'true')
     expect(onNavigate).not.toHaveBeenCalled()
+
+    // Live ES <-> EN re-translates active validation errors
+    fireEvent.click(screen.getByRole('button', { name: 'Español' }))
+    expect(screen.getByRole('alert')).toHaveTextContent(/teléfono de contacto/i)
+    fireEvent.click(screen.getByRole('button', { name: 'English' }))
+    expect(screen.getByRole('alert')).toHaveTextContent(/phone number/i)
 
     fireEvent.change(screen.getByLabelText('Phone *'), { target: { value: '600123456' } })
     fireEvent.click(screen.getByRole('button', { name: 'See my report →' }))

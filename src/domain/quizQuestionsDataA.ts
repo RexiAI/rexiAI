@@ -37,33 +37,33 @@ export const QUIZ_QUESTIONS_PART_A: readonly QuizQuestion[] = [
   },
   {
     id: 'ia_confidencial',
-    title: '¿Cómo usa tu equipo ChatGPT, Claude o Gemini con datos internos?',
+    title:
+      '¿Cómo salen hoy datos internos fuera de vuestro control (IA pública, enlaces abiertos o WhatsApp)?',
     subtitle:
-      'Pegar contratos, nóminas o código en IA pública saca datos fuera de tu empresa (a diferencia de Copilot corporativo en tu propio entorno).',
+      'Pegar contratos, nóminas o código en IA pública o enviarlos por canales no corporativos saca datos fuera de tu empresa.',
     weight: 0.25,
     options: [
       {
         value: 'sin_controles',
-        label: 'Pegan datos de clientes o internos en IA pública sin control',
+        label: 'Pegan datos en IA pública o los envían por WhatsApp/correo personal sin control',
         score: 100,
         flag: 'green',
       },
       {
         value: 'uso_informal',
-        label: 'Probablemente lo usan, pero no tenemos visibilidad',
+        label: 'Probablemente ocurre cada semana, pero no tenemos visibilidad ni alertas',
         score: 95,
         flag: 'green',
       },
       {
         value: 'politica_papel',
-        label: 'Tenemos norma en papel, sin bloqueo técnico de IA pública',
+        label: 'Tenemos norma en papel, pero sin bloqueo técnico real',
         score: 80,
         flag: 'green',
       },
       {
         value: 'controlado',
-        label:
-          'Se aplican medidas técnicas que restringen el uso de IA pública (solo IA corporativa)',
+        label: 'Todo está restringido a nivel técnico (solo IA corporativa y permisos controlados)',
         score: 30,
         flag: 'orange',
       },

@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../../src/domain/emailHtml.js'
+import { formatEuroAmount } from '../../../src/domain/quizFormat.js'
 import { QUIZ_QUESTIONS_PART_A } from '../../../src/domain/quizQuestionsDataA.js'
 import { QUIZ_QUESTIONS_PART_B, ROL_OPTIONS } from '../../../src/domain/quizQuestionsDataB.js'
 
@@ -67,6 +68,11 @@ function buildAttributionLines(utmSource: string, utmCampaign: string, url: stri
   return lines
 }
 
+function formatImpactLine(lead: QuizSubmitPayload): string {
+  const cost = lead.costeOportunidad > 0 ? ` · ${formatEuroAmount(lead.costeOportunidad)}/año` : ''
+  return `Impacto estimado: ${lead.horasAnuales} h/año (${lead.diasLaborablesAnuales} días laborables)${cost}`
+}
+
 function buildQuizSummaryLines(lead: QuizSubmitPayload): string[] {
   const nivel = str(lead.nivel, 'desconocido').toUpperCase()
   const tags = lead.tags.join(', ') || '-'
@@ -76,7 +82,7 @@ function buildQuizSummaryLines(lead: QuizSubmitPayload): string[] {
     `Email: ${lead.email} | Teléfono: ${str(lead.telefono, 'No indicado')}`,
     `Rol: ${rolLabel(lead.rol)}`,
     `Score: ${lead.score}/100 | Encaja: ${lead.encaja ? 'Sí' : 'No'}`,
-    `Impacto estimado: ${lead.horasAnuales} h/año (${lead.diasLaborablesAnuales} días laborables)`,
+    formatImpactLine(lead),
     `Entorno: ${formatEntorno(lead)}`,
     `Tags: ${tags}`,
     ...buildAttributionLines(lead.utmSource, lead.utmCampaign, lead.eventSourceUrl),

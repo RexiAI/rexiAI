@@ -4,6 +4,7 @@
 //   npm run build && npm run preview   # then, in another shell:
 //   REXI_E2E_SITE_URL=http://localhost:4173 node tests/e2e/quiz-and-cookies.e2e.ts
 /* global process, WebSocket */
+/* eslint-disable no-console */
 import { spawn } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -143,7 +144,7 @@ async function openPage(url: string): Promise<PageClient> {
       '--window-size=1280,900',
       'about:blank',
     ],
-    { stdio: ['ignore', 'ignore', 'pipe'] }
+    { stdio: ['ignore', 'ignore', 'ignore'] }
   )
   const port = await readDevToolsPort(profileDir)
   const version = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()) as {
@@ -216,8 +217,29 @@ async function verifyCookieBanner(page: PageClient) {
   })()`)
   assert(info.href === '/privacy', `AC-032-25: banner link is /privacy (got ${info.href})`)
   assert(info.rejectHeight >= 44 && info.acceptHeight >= 44, 'AC-032-25: buttons >= 44px')
+  assert(
+    Math.abs(info.rejectHeight - info.acceptHeight) <= 1,
+    `AC-032-25: equal button heights (${info.rejectHeight} vs ${info.acceptHeight})`
+  )
   assert(!info.fbScript, 'AC-032-25: Meta Pixel absent before consent')
   await checkNoOverflow(page, '/ with banner')
+
+  await page.evaluate(`document.querySelector('.cookie-banner__btn--reject')?.click()`)
+  await page.waitFor(`!document.querySelector('.cookie-banner')`, 'banner dismissed on reject')
+  const rejected = await page.evaluate<string>(`localStorage.getItem('rexi_cookie_consent') || ''`)
+  assert(rejected === 'rejected', 'AC-032-25: consent persisted as rejected')
+  assert(
+    !(await page.evaluate<boolean>(
+      `!!document.querySelector('script[src*="connect.facebook.net"]')`
+    )),
+    'AC-032-25: Meta Pixel absent after rejection'
+  )
+
+  await page.evaluate(`(() => {
+    const btn = Array.from(document.querySelectorAll('footer button')).find(b => b.textContent?.includes('Preferencias de cookies'))
+    btn?.click()
+  })()`)
+  await page.waitFor(`!!document.querySelector('.cookie-banner')`, 'banner reopened after reject')
 
   await page.evaluate(`document.querySelector('.cookie-banner__btn--accept')?.click()`)
   await page.waitFor(`!document.querySelector('.cookie-banner')`, 'banner dismissed')
@@ -259,15 +281,18 @@ async function completeQuizToResult(page: PageClient, siteUrl: string) {
   await page.waitFor(`document.body.textContent.includes('Pregunta 2 de 5')`, 'question 2 ES')
 
   for (const label of [
-    'Pegan datos de clientes',
+    'Pegan datos en IA pública',
     'Exigencia normativa',
     'Más de 10 horas',
     'Entre 50 y 150',
   ]) {
-    await page.evaluate(`(() => {
+    const clicked = await page.evaluate<boolean>(`(() => {
       const btn = Array.from(document.querySelectorAll('.quiz-option')).find(b => b.textContent?.includes(${JSON.stringify(label)}))
-      btn?.click()
+      if (!btn) return false
+      btn.click()
+      return true
     })()`)
+    assert(clicked, `AC-032-26: option matched and clicked (${label})`)
     await sleep(120)
   }
 
@@ -300,12 +325,26 @@ async function verifyResultPage(page: PageClient, siteUrl: string) {
     await page.evaluate<boolean>(`!!document.querySelector('.resultado-embed--calendar iframe')`),
     'AC-032-27: Cal.com iframe present'
   )
+  const esFooterHrefs = await page.evaluate<string[]>(
+    `Array.from(document.querySelectorAll('footer a.footer__link')).map(a => a.getAttribute('href') || '')`
+  )
+  assert(
+    esFooterHrefs.includes('/privacy') && esFooterHrefs.includes('/legal'),
+    `AC-032-27: ES QuizFooter uses canonical /privacy & /legal (${JSON.stringify(esFooterHrefs)})`
+  )
 
   await page.evaluate(`document.querySelector('button[aria-label="English"]')?.click()`)
   await page.waitFor(`document.body.textContent.includes('Critical risk · 100/100')`, 'EN result')
   const enText = await page.evaluate<string>(`document.body.textContent || ''`)
   assert(enText.includes('Corporate environment'), 'AC-032-27: EN categories rendered')
   assert(enText.includes('Cookie preferences'), 'AC-032-27: EN QuizFooter rendered')
+  const enFooterHrefs = await page.evaluate<string[]>(
+    `Array.from(document.querySelectorAll('footer a.footer__link')).map(a => a.getAttribute('href') || '')`
+  )
+  assert(
+    enFooterHrefs.includes('/privacy') && enFooterHrefs.includes('/legal'),
+    `AC-032-27: EN QuizFooter uses canonical /privacy & /legal (${JSON.stringify(enFooterHrefs)})`
+  )
 
   await page.evaluate(`document.querySelector('button[aria-label="Español"]')?.click()`)
   await page.waitFor(`document.body.textContent.includes('Entorno corporativo')`, 'ES restored')

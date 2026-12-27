@@ -31,6 +31,7 @@ const VALID_QUIZ_BODY = {
   nivel: 'critico',
   horas_anuales: 576,
   dias_laborables_anuales: 72,
+  coste_oportunidad: 28800,
   disqualify_reason: '',
   entorno_otro: '',
   answers: { entorno: 'm365', empleados: '50_150' },
@@ -108,6 +109,7 @@ describe('Vercel serverless quiz endpoints (/api/quiz-submit & /api/quiz-noencaj
     expect(sent.html).toContain('<p>Nuevo lead de diagnóstico RexiAI (CRITICO)</p>')
     expect(sent.text).toContain('Nombre: Ana <script>alert(1)</script> | Empresa: Acme SL')
     expect(sent.text).toContain('Microsoft 365 (Teams, SharePoint, OneDrive, Outlook)')
+    expect(sent.text).toContain('28.800 €/año')
     expect(sent.text).toContain('Tags: encaja, nivel_critico')
   })
 

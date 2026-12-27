@@ -15,8 +15,8 @@ import './CookieConsentBanner.css'
 const COPY = {
   es: {
     region: 'Preferencias de cookies',
-    title: 'Usamos cookies analíticas para mejorar tu experiencia',
-    body: 'Utilizamos cookies analíticas y de medición para entender cómo usas la web, medir nuestras campañas y mejorar tu experiencia. Puedes aceptarlas o rechazarlas en cualquier momento.',
+    title: 'Usamos cookies analíticas y de medición publicitaria',
+    body: 'Con tu permiso usamos Meta Pixel (cookies analíticas y publicitarias) para entender cómo usas la web y medir nuestras campañas. Puedes aceptarlas o rechazarlas en cualquier momento.',
     policyLink: 'Política de Privacidad',
     policyHref: '/privacy',
     reject: 'Rechazar',
@@ -24,8 +24,8 @@ const COPY = {
   },
   en: {
     region: 'Cookie preferences',
-    title: 'We use analytics cookies to improve your experience',
-    body: 'We use analytics and measurement cookies to understand how you use the site, measure our campaigns, and improve your experience. You can accept or reject them at any time.',
+    title: 'We use analytics and advertising measurement cookies',
+    body: 'With your permission, we use Meta Pixel (analytics and marketing cookies) to understand how you use the site and measure our campaigns. You can accept or reject them at any time.',
     policyLink: 'Privacy Policy',
     policyHref: '/privacy',
     reject: 'Reject',

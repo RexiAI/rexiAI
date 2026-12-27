@@ -13,6 +13,7 @@ function LangButton({
 }) {
   return (
     <button
+      type="button"
       aria-pressed={active}
       aria-label={ariaLabel}
       onClick={onClick}

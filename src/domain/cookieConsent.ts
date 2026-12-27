@@ -9,6 +9,8 @@ export type ConsentStatus = ConsentDecision | null
 interface ConsentBrowserGlobal {
   localStorage?: StorageLike & { removeItem?: (key: string) => void }
   dispatchEvent?: (event: Event) => boolean
+  fbq?: (...args: unknown[]) => void
+  __rexiMetaPixelLoaded?: boolean
 }
 
 function browserGlobal(): ConsentBrowserGlobal {
@@ -50,6 +52,13 @@ function notifyConsentChange(): void {
   }
 }
 
+function syncMetaPixelConsent(action: 'grant' | 'revoke'): void {
+  const host = browserGlobal()
+  if (host.__rexiMetaPixelLoaded && typeof host.fbq === 'function') {
+    host.fbq('consent', action)
+  }
+}
+
 export function saveCookieConsent(decision: ConsentDecision, storage?: StorageLike | null): void {
   const store = storage === undefined ? defaultStorage() : storage
   if (store) {
@@ -58,6 +67,9 @@ export function saveCookieConsent(decision: ConsentDecision, storage?: StorageLi
     } catch {
       // Ignore storage failures in restricted browser contexts.
     }
+  }
+  if (storage === undefined) {
+    syncMetaPixelConsent(decision === 'accepted' ? 'grant' : 'revoke')
   }
   notifyConsentChange()
 }
@@ -71,5 +83,6 @@ export function clearCookieConsent(): void {
       // Ignore storage failures in restricted browser contexts.
     }
   }
+  syncMetaPixelConsent('revoke')
   notifyConsentChange()
 }

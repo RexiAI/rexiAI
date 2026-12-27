@@ -47,9 +47,17 @@ function useQuizStepState() {
 function useQuizState() {
   const step = useQuizStepState()
   const [contact, setContact] = useState<ContactFormValues>(INITIAL_CONTACT)
-  const [errors, setErrors] = useState<ContactFormErrors>({})
+  const [showValidation, setShowValidation] = useState(false)
   const [submitting, setSubmitting] = useState(false)
-  return { ...step, contact, setContact, errors, setErrors, submitting, setSubmitting }
+  return {
+    ...step,
+    contact,
+    setContact,
+    showValidation,
+    setShowValidation,
+    submitting,
+    setSubmitting,
+  }
 }
 
 interface SubmitQuizContext {
@@ -64,7 +72,7 @@ async function submitQuizStep(ctx: SubmitQuizContext) {
   const { state, requiresPhone, locale, webhookUrl, onNavigate } = ctx
   const validation = validateContactForm(state.contact, requiresPhone, locale)
   if (Object.keys(validation).length > 0 || !state.contact.rol) {
-    state.setErrors(validation)
+    state.setShowValidation(true)
     return
   }
   state.setSubmitting(true)
@@ -79,38 +87,60 @@ async function submitQuizStep(ctx: SubmitQuizContext) {
   ;(onNavigate ?? navigateTo)('/result')
 }
 
+function selectQuizOption(
+  state: ReturnType<typeof useQuizState>,
+  trackedRef: { current: boolean },
+  option: QuizOption
+) {
+  const question = QUIZ_QUESTIONS[state.stepIndex]
+  if (!trackedRef.current) {
+    trackedRef.current = true
+    if (hasMarketingConsent()) trackInitiateCheckout(getWindowFbq())
+  }
+  state.setAnswers((prev) => ({ ...prev, [question.id]: option.value }))
+  if (question.id !== 'entorno' || option.value !== 'otro') state.setStepIndex((p) => p + 1)
+}
+
+function deriveQuizMeta(state: ReturnType<typeof useQuizState>, locale: 'es' | 'en') {
+  const requiresPhone = previewRequiresPhone(state.answers, state.contact.rol, state.entornoOtro)
+  const errors: ContactFormErrors = state.showValidation
+    ? validateContactForm(state.contact, requiresPhone, locale)
+    : {}
+  return {
+    locale,
+    requiresPhone,
+    errors,
+    isContactStep: state.stepIndex >= QUIZ_QUESTIONS.length,
+  }
+}
+
+function submitQuizEvent(event: FormEvent<HTMLFormElement>, ctx: SubmitQuizContext) {
+  event.preventDefault()
+  return submitQuizStep(ctx)
+}
+
+function updateQuizContact(
+  state: ReturnType<typeof useQuizState>,
+  patch: Partial<ContactFormValues>
+) {
+  state.setContact((prev) => ({ ...prev, ...patch }))
+  state.setShowValidation(false)
+}
+
 export function useQuizFlow({ webhookUrl, onNavigate }: QuizFlowOptions) {
   const { locale } = useI18n()
   useQuizDocumentEffects(QUIZ_COPY[locale].documentTitle)
   const state = useQuizState()
   const trackedRef = useRef(false)
-  const requiresPhone = previewRequiresPhone(state.answers, state.contact.rol, state.entornoOtro)
-
-  function handleSelectOption(option: QuizOption) {
-    const question = QUIZ_QUESTIONS[state.stepIndex]
-    if (!trackedRef.current) {
-      trackedRef.current = true
-      if (hasMarketingConsent()) trackInitiateCheckout(getWindowFbq())
-    }
-    state.setAnswers((prev) => ({ ...prev, [question.id]: option.value }))
-    if (question.id !== 'entorno' || option.value !== 'otro') state.setStepIndex((p) => p + 1)
-  }
-
+  const meta = deriveQuizMeta(state, locale)
+  const ctx = { state, requiresPhone: meta.requiresPhone, locale, webhookUrl, onNavigate }
   return {
     ...state,
-    locale,
-    isContactStep: state.stepIndex >= QUIZ_QUESTIONS.length,
-    requiresPhone,
-    handleSelectOption,
+    ...meta,
+    handleSelectOption: (option: QuizOption) => selectQuizOption(state, trackedRef, option),
     handleContinueCustomEnv: () => state.setStepIndex((p) => p + 1),
     handleBack: () => state.setStepIndex((p) => Math.max(0, p - 1)),
-    handleContactChange: (patch: Partial<ContactFormValues>) => {
-      state.setContact((prev) => ({ ...prev, ...patch }))
-      state.setErrors({})
-    },
-    handleSubmit: async (event: FormEvent<HTMLFormElement>) => {
-      event.preventDefault()
-      await submitQuizStep({ state, requiresPhone, locale, webhookUrl, onNavigate })
-    },
+    handleContactChange: (patch: Partial<ContactFormValues>) => updateQuizContact(state, patch),
+    handleSubmit: (event: FormEvent<HTMLFormElement>) => submitQuizEvent(event, ctx),
   }
 }

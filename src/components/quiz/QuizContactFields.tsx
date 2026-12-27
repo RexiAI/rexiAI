@@ -33,7 +33,7 @@ function buildTextFields(copy: QuizCopy): readonly TextFieldConfig[] {
   ]
 }
 
-function TextFieldInput({ field, value, onChangeValue }: TextFieldItemProps) {
+function TextFieldInput({ field, value, error, onChangeValue }: TextFieldItemProps) {
   return (
     <input
       id={field.id}
@@ -41,6 +41,7 @@ function TextFieldInput({ field, value, onChangeValue }: TextFieldItemProps) {
       type={field.type}
       className="quiz-input"
       value={value}
+      aria-invalid={Boolean(error) || undefined}
       onChange={(e) => onChangeValue(e.target.value)}
       required={field.required}
     />

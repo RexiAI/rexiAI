@@ -18,14 +18,16 @@ export const QUIZ_QUESTIONS_EN: Readonly<Record<QuestionId, QuestionCopyEn>> = {
     },
   },
   ia_confidencial: {
-    title: 'How does your team use ChatGPT, Claude, or Gemini with internal data?',
+    title: 'How do internal data leave your control today (public AI, open links, or WhatsApp)?',
     subtitle:
-      'Pasting contracts, payroll, or source code into public AI sends data outside your company (unlike corporate Copilot inside your own tenant).',
+      'Pasting contracts, payroll, or source code into public AI or sharing via uncontrolled channels sends data outside your company.',
     options: {
-      sin_controles: 'They paste client or internal data into public AI with no controls',
-      uso_informal: 'They probably use it, but we have no visibility',
-      politica_papel: 'We have a written policy, with no technical block on public AI',
-      controlado: 'Technical controls restrict public AI use (corporate AI only)',
+      sin_controles:
+        'Data are pasted into public AI or sent via WhatsApp/personal email without controls',
+      uso_informal: 'It probably happens every week, but we have no visibility or alerts',
+      politica_papel: 'We have a written policy, with no technical blocking in place',
+      controlado:
+        'Everything is technically restricted (corporate AI and controlled permissions only)',
     },
   },
   normativa_brechas: {

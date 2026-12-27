@@ -54,7 +54,7 @@ export function QuizContactForm({
 
         <p className="quiz-rgpd-notice">
           {copy.rgpdLead}{' '}
-          <a href="/privacy" className="footer__link">
+          <a href="/privacy" className="quiz-rgpd-notice__link">
             {copy.rgpdLink}
           </a>
           .

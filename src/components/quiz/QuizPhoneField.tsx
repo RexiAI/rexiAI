@@ -41,10 +41,12 @@ function PhonePrefixSelect({
 function PhoneNumberInput({
   value,
   required,
+  invalid,
   onChange,
 }: {
   value: string
   required: boolean
+  invalid: boolean
   onChange: (v: string) => void
 }) {
   return (
@@ -55,6 +57,7 @@ function PhoneNumberInput({
       className="quiz-input quiz-phone-row__number"
       value={value}
       placeholder="600 123 456"
+      aria-invalid={invalid || undefined}
       onChange={(e) => onChange(e.target.value)}
       required={required}
     />
@@ -64,6 +67,7 @@ function PhoneNumberInput({
 function PhoneInputsRow({
   ariaLabel,
   values,
+  errors,
   requiresPhone,
   onChange,
 }: ContactFieldsProps & { ariaLabel: string }) {
@@ -77,6 +81,7 @@ function PhoneInputsRow({
       <PhoneNumberInput
         value={values.phoneNumber}
         required={requiresPhone}
+        invalid={Boolean(errors.telefono)}
         onChange={(phoneNumber) => onChange({ phoneNumber })}
       />
     </div>
