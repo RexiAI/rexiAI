@@ -1,5 +1,8 @@
 import type { FormEvent } from 'react'
 
+import { useI18n } from '../../i18n/I18nContext'
+import { RESULT_NOT_QUALIFIED_COPY } from '../../i18n/resultNotQualifiedCopy'
+
 export interface ResultadoFollowUpFormProps {
   nombre: string
   email: string
@@ -21,11 +24,14 @@ export function ResultadoFollowUpForm({
   onChangeMensaje,
   onSubmit,
 }: ResultadoFollowUpFormProps) {
+  const { locale } = useI18n()
+  const copy = RESULT_NOT_QUALIFIED_COPY[locale]
+
   return (
     <form className="quiz-form" onSubmit={onSubmit}>
       <div className="quiz-field">
         <label htmlFor="noencaja-nombre" className="quiz-field__label">
-          Nombre
+          {copy.nameLabel}
         </label>
         <input
           id="noencaja-nombre"
@@ -39,7 +45,7 @@ export function ResultadoFollowUpForm({
 
       <div className="quiz-field">
         <label htmlFor="noencaja-email" className="quiz-field__label">
-          Email
+          {copy.emailLabel}
         </label>
         <input
           id="noencaja-email"
@@ -53,20 +59,20 @@ export function ResultadoFollowUpForm({
 
       <div className="quiz-field">
         <label htmlFor="noencaja-mensaje" className="quiz-field__label">
-          Cuéntanos brevemente tu contexto
+          {copy.messageLabel}
         </label>
         <textarea
           id="noencaja-mensaje"
           className="quiz-textarea"
           value={mensaje}
           onChange={(event) => onChangeMensaje(event.target.value)}
-          placeholder="Entorno técnico, motivo de la consulta o plazo..."
+          placeholder={copy.messagePlaceholder}
           required
         />
       </div>
 
       <button type="submit" className="quiz-btn quiz-btn--primary" disabled={sending}>
-        {sending ? 'Enviando...' : 'Enviar consulta'}
+        {sending ? copy.sendingBtn : copy.submitBtn}
       </button>
     </form>
   )

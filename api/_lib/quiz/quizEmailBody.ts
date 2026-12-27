@@ -11,10 +11,9 @@ export interface RenderedEmail {
   replyTo?: string
 }
 
-const QUESTION_LABELS: Record<string, string> = {
+export const QUESTION_LABELS: Record<string, string> = {
   entorno: 'Entorno',
   ia_confidencial: 'Uso de IA pública',
-  frecuencia_fuga: 'Medios no controlados',
   normativa_brechas: 'Presión normativa',
   horas_manuales: 'Horas manuales/semana',
   empleados: 'Tamaño empresa',

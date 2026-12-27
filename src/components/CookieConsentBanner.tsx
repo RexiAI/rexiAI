@@ -15,18 +15,18 @@ import './CookieConsentBanner.css'
 const COPY = {
   es: {
     region: 'Preferencias de cookies',
-    title: 'Usamos cookies de medición solo con tu permiso',
-    body: 'Solo cargamos Meta Pixel para medir campañas si lo aceptas expresamente. Sin tu consentimiento no activamos cookies publicitarias.',
-    policyLink: 'Más información en la Política de Privacidad',
-    policyHref: '/privacidad',
+    title: 'Usamos cookies analíticas para mejorar tu experiencia',
+    body: 'Utilizamos cookies analíticas y de medición para entender cómo usas la web, medir nuestras campañas y mejorar tu experiencia. Puedes aceptarlas o rechazarlas en cualquier momento.',
+    policyLink: 'Política de Privacidad',
+    policyHref: '/privacy',
     reject: 'Rechazar',
     accept: 'Aceptar',
   },
   en: {
     region: 'Cookie preferences',
-    title: 'We only load marketing cookies with your consent',
-    body: 'We only load Meta Pixel for campaign measurement if you explicitly accept. Without your consent, no advertising cookies are activated.',
-    policyLink: 'More info in our Privacy Policy',
+    title: 'We use analytics cookies to improve your experience',
+    body: 'We use analytics and measurement cookies to understand how you use the site, measure our campaigns, and improve your experience. You can accept or reject them at any time.',
+    policyLink: 'Privacy Policy',
     policyHref: '/privacy',
     reject: 'Reject',
     accept: 'Accept',
@@ -94,7 +94,6 @@ export function CookieConsentBanner() {
         <a href={text.policyHref} className="cookie-banner__link">
           {text.policyLink}
         </a>
-        .
       </p>
       <ConsentBannerActions rejectLabel={text.reject} acceptLabel={text.accept} onChoose={choose} />
     </aside>

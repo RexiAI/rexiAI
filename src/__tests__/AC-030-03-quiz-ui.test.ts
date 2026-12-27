@@ -9,7 +9,6 @@ import { Quiz } from '../pages/Quiz'
 function answerHighFitQuestions(employeesLabel = 'Entre 50 y 150 empleados') {
   fireEvent.click(screen.getByRole('button', { name: /^Microsoft 365/i }))
   fireEvent.click(screen.getByRole('button', { name: /Pegan datos de clientes o internos/i }))
-  fireEvent.click(screen.getByRole('button', { name: /medios no controlados de cualquier tipo/i }))
   fireEvent.click(screen.getByRole('button', { name: /Exigencia normativa/i }))
   fireEvent.click(screen.getByRole('button', { name: /Más de 10 horas/i }))
   fireEvent.click(screen.getByRole('button', { name: new RegExp(employeesLabel, 'i') }))
@@ -73,7 +72,7 @@ describe('AC-030 Task 3 — Quiz UI (/quiz) & n8n webhook submission', () => {
     fireEvent.change(input, { target: { value: 'On-premise + Nextcloud' } })
     fireEvent.click(screen.getByRole('button', { name: /Continuar/i }))
 
-    expect(screen.getByText(/Pregunta 2 de 6/i)).toBeInTheDocument()
+    expect(screen.getByText(/Pregunta 2 de 5/i)).toBeInTheDocument()
   })
 
   it('AC-030-14: phone field is required when qualified and optional when not qualified (<20 empleados)', async () => {
@@ -82,7 +81,7 @@ describe('AC-030 Task 3 — Quiz UI (/quiz) & n8n webhook submission', () => {
 
     answerHighFitQuestions('Entre 50 y 150 empleados')
     fillContact()
-    fireEvent.click(screen.getByRole('button', { name: /Ver mi diagnóstico/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Ver mi informe →/i }))
 
     expect(screen.getByRole('alert')).toHaveTextContent(/teléfono/i)
     expect(onNavigate).not.toHaveBeenCalled()
@@ -92,14 +91,14 @@ describe('AC-030 Task 3 — Quiz UI (/quiz) & n8n webhook submission', () => {
     render(createElement(Quiz, { webhookUrl: '', onNavigate: onNavigateLow }))
     answerHighFitQuestions('Menos de 20 empleados')
     fillContact()
-    fireEvent.click(screen.getByRole('button', { name: /Ver mi diagnóstico/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Ver mi informe →/i }))
 
     await waitFor(() => {
-      expect(onNavigateLow).toHaveBeenCalledWith('/resultado')
+      expect(onNavigateLow).toHaveBeenCalledWith('/result')
     })
   })
 
-  it('AC-030-15: completing quiz saves diag_result, posts full JSON webhook payload, and navigates to /resultado', async () => {
+  it('AC-030-15: completing quiz saves diag_result, posts full JSON webhook payload, and navigates to /result', async () => {
     saveCookieConsent('accepted')
     const fetchMock = vi.fn().mockResolvedValue({ ok: true })
     vi.stubGlobal('fetch', fetchMock)
@@ -108,16 +107,17 @@ describe('AC-030 Task 3 — Quiz UI (/quiz) & n8n webhook submission', () => {
     render(createElement(Quiz, { webhookUrl: 'https://n8n.example.com/webhook/quiz', onNavigate }))
     answerHighFitQuestions('Entre 50 y 150 empleados')
     fillContact({ phone: '600123456' })
-    fireEvent.click(screen.getByRole('button', { name: /Ver mi diagnóstico/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Ver mi informe →/i }))
 
     await waitFor(() => {
-      expect(onNavigate).toHaveBeenCalledWith('/resultado')
+      expect(onNavigate).toHaveBeenCalledWith('/result')
     })
 
     const saved = JSON.parse(localStorage.getItem(RESULT_STORAGE_KEY) ?? '{}')
     expect(saved.score).toBe(100)
     expect(saved.encaja).toBe(true)
     expect(saved.horasAnuales).toBe(576)
+    expect(saved.costeOportunidad).toBe(28800)
     expect(saved.answers.entorno).toBe('m365')
 
     expect(fetchMock).toHaveBeenCalledTimes(1)
@@ -139,7 +139,7 @@ describe('AC-030 Task 3 — Quiz UI (/quiz) & n8n webhook submission', () => {
     expect(body.answers.empleados).toBe('50_150')
   })
 
-  it('AC-030-16: empty or failing webhook URL does not block saving diag_result or navigating to /resultado', async () => {
+  it('AC-030-16: empty or failing webhook URL does not block saving diag_result or navigating to /result', async () => {
     const fetchMock = vi.fn().mockRejectedValue(new Error('Network down'))
     vi.stubGlobal('fetch', fetchMock)
     const onNavigate = vi.fn()
@@ -147,10 +147,10 @@ describe('AC-030 Task 3 — Quiz UI (/quiz) & n8n webhook submission', () => {
     render(createElement(Quiz, { webhookUrl: 'https://n8n.example.com/webhook/quiz', onNavigate }))
     answerHighFitQuestions('Entre 50 y 150 empleados')
     fillContact({ phone: '600123456' })
-    fireEvent.click(screen.getByRole('button', { name: /Ver mi diagnóstico/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Ver mi informe →/i }))
 
     await waitFor(() => {
-      expect(onNavigate).toHaveBeenCalledWith('/resultado')
+      expect(onNavigate).toHaveBeenCalledWith('/result')
     })
     expect(localStorage.getItem(RESULT_STORAGE_KEY)).toBeTruthy()
   })

@@ -1,5 +1,7 @@
-import { complianceSummary, envSummary } from './quizCategoryCopy.js'
+import { buildCategories } from './quizCategoryCopy.js'
 import type { QuestionFlag, QuestionId } from './quizQuestions.js'
+
+export { buildCategories }
 
 export type QuizAnswers = Record<QuestionId, string>
 export type DisqualifyReason = 'menos_20_empleados' | 'entorno_sin_especificar' | null
@@ -61,56 +63,6 @@ export function resolveFitLevel(score: number, encaja: boolean): FitLevel {
     return 'alto'
   }
   return 'medio'
-}
-
-function toExposureLevel(score: number): ExposureLevel {
-  if (score >= 75) {
-    return 'alto'
-  }
-  if (score >= 45) {
-    return 'medio'
-  }
-  return 'bajo'
-}
-
-export function buildCategories(
-  factors: Record<QuestionId | 'rol', EvaluatedFactor>,
-  answers?: QuizAnswers,
-  entornoOtro = ''
-): readonly ExposureCategory[] {
-  const envScore = Math.round((factors.entorno.score + factors.ia_confidencial.score) / 2)
-  const shareScore = factors.frecuencia_fuga.score
-  const compScore = factors.normativa_brechas.score
-  const loadScore = Math.round((factors.horas_manuales.score + factors.empleados.score) / 2)
-
-  return [
-    {
-      name: 'Entorno y control IA',
-      score: envScore,
-      level: toExposureLevel(envScore),
-      summary: envSummary(answers?.entorno ?? '', entornoOtro),
-    },
-    {
-      name: 'Exposición y compartición',
-      score: shareScore,
-      level: toExposureLevel(shareScore),
-      summary:
-        'Uso de medios no controlados (enlaces abiertos, correo externo, WhatsApp o canales de terceros).',
-    },
-    {
-      name: 'Cumplimiento y brechas',
-      score: compScore,
-      level: toExposureLevel(compScore),
-      summary: complianceSummary(answers?.normativa_brechas ?? ''),
-    },
-    {
-      name: 'Carga manual y tamaño',
-      score: loadScore,
-      level: toExposureLevel(loadScore),
-      summary:
-        'Horas semanales perdidas en tareas manuales repetitivas y escala operativa del equipo.',
-    },
-  ]
 }
 
 export function buildTags(

@@ -79,11 +79,17 @@
   gap: var(--space-1);
 }
 
+.resultado-metric--highlight {
+  background: var(--color-accent-tint);
+  border-color: var(--color-accent-border);
+}
+
 .resultado-metric__value {
   color: var(--color-accent);
   font-size: var(--text-3xl);
   font-weight: 700;
   line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
 .resultado-metric__label {

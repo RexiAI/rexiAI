@@ -50,10 +50,12 @@ describe('privacy page', () => {
   it('serves Spanish by default and switches to English', () => {
     atPath('/privacy')
     render(<App />)
-    expect(screen.getByText(privacy.es.title)).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /EN/i }))
-    expect(screen.getByText(privacy.en.title)).toBeInTheDocument()
-    expect(screen.queryByText(privacy.es.title)).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: privacy.es.title })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'English' }))
+    expect(screen.getByRole('heading', { level: 1, name: privacy.en.title })).toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { level: 1, name: privacy.es.title })
+    ).not.toBeInTheDocument()
   })
 
   it('covers every mandatory section in both locales', () => {
@@ -106,7 +108,7 @@ describe('privacy page', () => {
     render(<App />)
     const link = screen.getByRole('link', { name: es.footer.privacy })
     expect(link.getAttribute('href')).toBe('/privacy')
-    fireEvent.click(screen.getByRole('button', { name: /EN/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'English' }))
     expect(screen.getByRole('link', { name: en.footer.privacy })).toBeInTheDocument()
   })
 

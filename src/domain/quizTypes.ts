@@ -1,12 +1,8 @@
 export type QuestionFlag = 'green' | 'orange' | 'red'
+export type QuizLocale = 'es' | 'en'
 
 export type QuestionId =
-  | 'entorno'
-  | 'ia_confidencial'
-  | 'frecuencia_fuga'
-  | 'normativa_brechas'
-  | 'horas_manuales'
-  | 'empleados'
+  'entorno' | 'ia_confidencial' | 'normativa_brechas' | 'horas_manuales' | 'empleados'
 
 export type RolValue = 'yo' | 'compartido' | 'influyo' | 'solo_informo'
 

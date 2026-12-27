@@ -5,7 +5,6 @@ import { applyScoreCaps, evaluateQuiz, isQualified, type QuizAnswers } from '../
 const HIGH_FIT_ANSWERS: QuizAnswers = {
   entorno: 'm365',
   ia_confidencial: 'sin_controles',
-  frecuencia_fuga: 'todos_los_dias',
   normativa_brechas: 'exigencia_normativa',
   horas_manuales: 'mas_10h',
   empleados: '50_150',
@@ -21,10 +20,10 @@ describe('AC-030 Task 2 — Quiz domain scoring, entorno_otro & impact calculati
     expect(result.diasLaborablesAnuales).toBe(72)
     expect(result.costeOportunidad).toBe(28800)
     expect(result.categories.map((c) => c.name)).toEqual([
-      'Entorno y control IA',
-      'Exposición y compartición',
+      'Entorno corporativo',
+      'Fuga en IA y canales externos',
       'Cumplimiento y brechas',
-      'Carga manual y tamaño',
+      'Carga manual y escala',
     ])
   })
 
@@ -74,17 +73,20 @@ describe('AC-030 Task 2 — Quiz domain scoring, entorno_otro & impact calculati
     expect(oneRed.encaja).toBe(false)
 
     const twoRed = evaluateQuiz(
-      { ...HIGH_FIT_ANSWERS, ia_confidencial: 'invalid_value', frecuencia_fuga: 'invalid_value' },
+      { ...HIGH_FIT_ANSWERS, ia_confidencial: 'invalid_value', normativa_brechas: 'invalid_value' },
       'yo'
     )
     expect(twoRed.score).toBeLessThanOrEqual(20)
     expect(twoRed.encaja).toBe(false)
   })
 
-  it('weights match 45-decisions.md (entorno 0.15, frecuencia_fuga 0.20, sum 1.0)', () => {
+  it('weights match spec 032 (entorno 0.20, ia_confidencial 0.25, sum 1.0)', () => {
     const result = evaluateQuiz(HIGH_FIT_ANSWERS, 'yo')
-    expect(result.factors.entorno.weight).toBe(0.15)
-    expect(result.factors.frecuencia_fuga.weight).toBe(0.2)
+    expect(result.factors.entorno.weight).toBe(0.2)
+    expect(result.factors.ia_confidencial.weight).toBe(0.25)
+    expect(result.factors.normativa_brechas.weight).toBe(0.2)
+    expect(result.factors.horas_manuales.weight).toBe(0.15)
+    expect(result.factors.empleados.weight).toBe(0.1)
     const totalWeight = Object.values(result.factors).reduce((sum, f) => sum + f.weight, 0)
     expect(totalWeight).toBeCloseTo(1.0, 6)
   })

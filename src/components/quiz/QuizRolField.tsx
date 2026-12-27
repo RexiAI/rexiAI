@@ -1,14 +1,17 @@
-import { ROL_OPTIONS, type RolValue } from '../../domain/quizQuestions'
+import { getRolOptions, type RolValue } from '../../domain/quizQuestions'
+import { useI18n } from '../../i18n/I18nContext'
+import { QUIZ_COPY } from '../../i18n/quizCopy'
 
 import type { ContactFieldsProps } from './QuizPhoneField'
 
-function RolSelect({
-  value,
-  onChange,
-}: {
+interface RolSelectProps {
   value: RolValue | ''
+  placeholder: string
+  options: ReturnType<typeof getRolOptions>
   onChange: (rol: RolValue | '') => void
-}) {
+}
+
+function RolSelect({ value, placeholder, options, onChange }: RolSelectProps) {
   return (
     <select
       id="quiz-rol"
@@ -18,8 +21,8 @@ function RolSelect({
       onChange={(e) => onChange(e.target.value as RolValue | '')}
       required
     >
-      <option value="">Selecciona una opción</option>
-      {ROL_OPTIONS.map((opt) => (
+      <option value="">{placeholder}</option>
+      {options.map((opt) => (
         <option key={opt.value} value={opt.value}>
           {opt.label}
         </option>
@@ -28,18 +31,33 @@ function RolSelect({
   )
 }
 
+function RolError({ message }: { message?: string }) {
+  if (!message) {
+    return null
+  }
+  return (
+    <p className="quiz-field__error" role="alert">
+      {message}
+    </p>
+  )
+}
+
 export function RolField({ values, errors, onChange }: ContactFieldsProps) {
+  const { locale } = useI18n()
+  const copy = QUIZ_COPY[locale]
+  const selectProps: RolSelectProps = {
+    value: values.rol,
+    placeholder: copy.rolPlaceholder,
+    options: getRolOptions(locale),
+    onChange: (rol) => onChange({ rol }),
+  }
   return (
     <div className="quiz-field">
       <label htmlFor="quiz-rol" className="quiz-field__label">
-        ¿Quién toma la decisión sobre seguridad y automatización? *
+        {copy.rolLabel}
       </label>
-      <RolSelect value={values.rol} onChange={(rol) => onChange({ rol })} />
-      {errors.rol && (
-        <p className="quiz-field__error" role="alert">
-          {errors.rol}
-        </p>
-      )}
+      <RolSelect {...selectProps} />
+      <RolError message={errors.rol} />
     </div>
   )
 }

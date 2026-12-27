@@ -1,9 +1,10 @@
 import type { QuizOption, QuizQuestion } from '../../domain/quizQuestions'
+import { useI18n } from '../../i18n/I18nContext'
+import { QUIZ_COPY } from '../../i18n/quizCopy'
 
 interface QuizQuestionStepProps {
   question: QuizQuestion
   stepIndex: number
-  totalSteps: number
   selectedValue: string
   entornoOtro: string
   onSelectOption: (option: QuizOption) => void
@@ -15,7 +16,6 @@ interface QuizQuestionStepProps {
 export function QuizQuestionStep({
   question,
   stepIndex,
-  totalSteps,
   selectedValue,
   entornoOtro,
   onSelectOption,
@@ -23,30 +23,15 @@ export function QuizQuestionStep({
   onContinueCustomEnv,
   onBack,
 }: QuizQuestionStepProps) {
+  const { locale } = useI18n()
+  const copy = QUIZ_COPY[locale]
   const showCustomInput = question.id === 'entorno' && selectedValue === 'otro'
 
   return (
     <section className="quiz-card" aria-labelledby="quiz-question-title">
-      {stepIndex === 0 && (
-        <p className="quiz-intro-eyebrow">
-          Diagnóstico gratuito de fuga de datos e IA · 6 preguntas · 2 min · Auditor CISSP
-        </p>
-      )}
-      <div className="quiz-progress" aria-label={`Pregunta ${stepIndex + 1} de ${totalSteps}`}>
-        <span className="quiz-progress__label">
-          Pregunta {stepIndex + 1} de {totalSteps}
-        </span>
-        <progress
-          className="quiz-progress__bar"
-          value={stepIndex + 1}
-          max={totalSteps + 1}
-          aria-label={`Progreso: pregunta ${stepIndex + 1} de ${totalSteps}`}
-        />
-      </div>
-
-      <h1 id="quiz-question-title" className="quiz-card__title">
+      <h2 id="quiz-question-title" className="quiz-card__title">
         {question.title}
-      </h1>
+      </h2>
       <p className="quiz-card__subtitle">{question.subtitle}</p>
 
       <div className="quiz-options" role="group" aria-label={question.title}>
@@ -60,6 +45,7 @@ export function QuizQuestionStep({
               aria-pressed={active}
               onClick={() => onSelectOption(option)}
             >
+              <span className="quiz-option__radio" aria-hidden="true" />
               <span className="quiz-option__text">{option.label}</span>
             </button>
           )
@@ -69,14 +55,14 @@ export function QuizQuestionStep({
       {showCustomInput && (
         <div className="quiz-custom-env">
           <label htmlFor="entorno-otro-input" className="quiz-field__label">
-            Cuéntanos qué entorno usáis para evaluarlo
+            {copy.customEnvLabel}
           </label>
           <input
             id="entorno-otro-input"
             type="text"
             className="quiz-input"
             value={entornoOtro}
-            placeholder="Ej.: Servidores on-premise + Nextcloud, AWS WorkDocs..."
+            placeholder={copy.customEnvPlaceholder}
             onChange={(event) => onChangeEntornoOtro(event.target.value)}
           />
           <button
@@ -84,7 +70,7 @@ export function QuizQuestionStep({
             className="quiz-btn quiz-btn--primary"
             onClick={onContinueCustomEnv}
           >
-            Continuar
+            {copy.continueBtn}
           </button>
         </div>
       )}
@@ -92,7 +78,7 @@ export function QuizQuestionStep({
       {stepIndex > 0 && (
         <div className="quiz-nav-actions">
           <button type="button" className="quiz-btn quiz-btn--ghost" onClick={onBack}>
-            ← Pregunta anterior
+            {copy.prevQuestion}
           </button>
         </div>
       )}

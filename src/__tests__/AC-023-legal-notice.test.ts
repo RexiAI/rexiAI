@@ -74,7 +74,7 @@ describe('content', () => {
   it('AC-023-03-03 language switch', () => {
     atPath('/legal')
     render(createElement(App))
-    fireEvent.click(screen.getByRole('button', { name: /EN/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'English' }))
     expect(screen.getByRole('heading', { level: 1, name: 'Legal notice' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { level: 1, name: 'Aviso legal' })).not.toBeInTheDocument()
   })
@@ -115,7 +115,7 @@ describe('footer', () => {
   })
   it('AC-023-04-03 English label, privacy link remains', () => {
     render(createElement(App))
-    fireEvent.click(screen.getByRole('button', { name: /EN/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'English' }))
     expectLegalFooter('Legal notice')
     expect(screen.getByRole('link', { name: en.footer.privacy })).toBeInTheDocument()
   })

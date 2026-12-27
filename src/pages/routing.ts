@@ -52,9 +52,12 @@ export function isQuizPath(): boolean {
   return normalizedPathname() === '/quiz'
 }
 
-export function isResultadoPath(): boolean {
-  return normalizedPathname() === '/resultado'
+export function isResultPath(): boolean {
+  const path = normalizedPathname()
+  return path === '/result' || path === '/resultado'
 }
+
+export const isResultadoPath = isResultPath
 
 export function isLoginPath(): boolean {
   return normalizedPathname() === '/login'

@@ -145,5 +145,6 @@ export const enSupport: Pick<Dictionary, keyof typeof esSupport> = {
     rights: 'All rights reserved',
     privacy: 'Privacy policy',
     legalNotice: 'Legal notice',
+    cookiePreferences: 'Cookie preferences',
   },
 }

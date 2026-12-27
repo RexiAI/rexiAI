@@ -5,7 +5,7 @@ export const QUIZ_QUESTIONS_PART_B: readonly QuizQuestion[] = [
     id: 'normativa_brechas',
     title: '¿Qué presión normativa o de clientes tiene tu empresa en protección de datos?',
     subtitle: 'Evalúa el impacto regulatorio o contractual ante una auditoría o incidente.',
-    weight: 0.15,
+    weight: 0.2,
     options: [
       {
         value: 'exigencia_normativa',
@@ -39,7 +39,7 @@ export const QUIZ_QUESTIONS_PART_B: readonly QuizQuestion[] = [
       '¿Cuántas horas a la semana pierde tu equipo en tareas manuales repetitivas o control de archivos?',
     subtitle:
       'Copiar datos entre correo/Excel/ERP, preparar auditorías o revisar dónde acaban los documentos.',
-    weight: 0.1,
+    weight: 0.15,
     options: [
       {
         value: 'mas_10h',

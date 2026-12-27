@@ -9,6 +9,8 @@ import {
   type ContactFormErrors,
   type ContactFormValues,
 } from '../domain/quizValidation'
+import { useI18n } from '../i18n/I18nContext'
+import { QUIZ_COPY } from '../i18n/quizCopy'
 
 import {
   INITIAL_ANSWERS,
@@ -23,14 +25,16 @@ export interface QuizFlowOptions {
   onNavigate?: (path: string) => void
 }
 
-function useQuizDocumentEffects() {
+function useQuizDocumentEffects(title: string) {
   useEffect(() => {
-    document.title = 'Diagnóstico DLP y Automatización · RexiAI'
     captureAttribution()
     return () => {
       document.title = 'RexiAI'
     }
   }, [])
+  useEffect(() => {
+    document.title = title
+  }, [title])
 }
 
 function useQuizStepState() {
@@ -48,8 +52,36 @@ function useQuizState() {
   return { ...step, contact, setContact, errors, setErrors, submitting, setSubmitting }
 }
 
+interface SubmitQuizContext {
+  state: ReturnType<typeof useQuizState>
+  requiresPhone: boolean
+  locale: 'es' | 'en'
+  webhookUrl?: string
+  onNavigate?: (path: string) => void
+}
+
+async function submitQuizStep(ctx: SubmitQuizContext) {
+  const { state, requiresPhone, locale, webhookUrl, onNavigate } = ctx
+  const validation = validateContactForm(state.contact, requiresPhone, locale)
+  if (Object.keys(validation).length > 0 || !state.contact.rol) {
+    state.setErrors(validation)
+    return
+  }
+  state.setSubmitting(true)
+  await persistAndDispatchQuiz({
+    answers: state.answers,
+    rol: state.contact.rol,
+    entornoOtro: state.entornoOtro,
+    contact: state.contact,
+    webhookUrl,
+  })
+  state.setSubmitting(false)
+  ;(onNavigate ?? navigateTo)('/result')
+}
+
 export function useQuizFlow({ webhookUrl, onNavigate }: QuizFlowOptions) {
-  useQuizDocumentEffects()
+  const { locale } = useI18n()
+  useQuizDocumentEffects(QUIZ_COPY[locale].documentTitle)
   const state = useQuizState()
   const trackedRef = useRef(false)
   const requiresPhone = previewRequiresPhone(state.answers, state.contact.rol, state.entornoOtro)
@@ -64,27 +96,9 @@ export function useQuizFlow({ webhookUrl, onNavigate }: QuizFlowOptions) {
     if (question.id !== 'entorno' || option.value !== 'otro') state.setStepIndex((p) => p + 1)
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const validation = validateContactForm(state.contact, requiresPhone)
-    if (Object.keys(validation).length > 0 || !state.contact.rol) {
-      state.setErrors(validation)
-      return
-    }
-    state.setSubmitting(true)
-    await persistAndDispatchQuiz({
-      answers: state.answers,
-      rol: state.contact.rol,
-      entornoOtro: state.entornoOtro,
-      contact: state.contact,
-      webhookUrl,
-    })
-    state.setSubmitting(false)
-    ;(onNavigate ?? navigateTo)('/resultado')
-  }
-
   return {
     ...state,
+    locale,
     isContactStep: state.stepIndex >= QUIZ_QUESTIONS.length,
     requiresPhone,
     handleSelectOption,
@@ -94,6 +108,9 @@ export function useQuizFlow({ webhookUrl, onNavigate }: QuizFlowOptions) {
       state.setContact((prev) => ({ ...prev, ...patch }))
       state.setErrors({})
     },
-    handleSubmit,
+    handleSubmit: async (event: FormEvent<HTMLFormElement>) => {
+      event.preventDefault()
+      await submitQuizStep({ state, requiresPhone, locale, webhookUrl, onNavigate })
+    },
   }
 }

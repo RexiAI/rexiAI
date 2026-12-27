@@ -1,6 +1,8 @@
 import type { FormEvent } from 'react'
 
 import type { ContactFormErrors, ContactFormValues } from '../../domain/quizValidation'
+import { useI18n } from '../../i18n/I18nContext'
+import { QUIZ_COPY } from '../../i18n/quizCopy'
 
 import { QuizContactFields } from './QuizContactFields'
 
@@ -23,24 +25,15 @@ export function QuizContactForm({
   onSubmit,
   onBack,
 }: QuizContactFormProps) {
+  const { locale } = useI18n()
+  const copy = QUIZ_COPY[locale]
+
   return (
     <section className="quiz-card" aria-labelledby="quiz-contact-title">
-      <div className="quiz-progress">
-        <span className="quiz-progress__label">Último paso · Ver tu diagnóstico</span>
-        <progress
-          className="quiz-progress__bar"
-          value={7}
-          max={7}
-          aria-label="Último paso del diagnóstico"
-        />
-      </div>
-
       <h1 id="quiz-contact-title" className="quiz-card__title">
-        Recibe tu informe detallado y desbloquea tu puntuación ahora
+        {copy.contactTitle}
       </h1>
-      <p className="quiz-card__subtitle">
-        Te mostramos al instante tus horas perdidas al año y las 4 áreas críticas de tu entorno.
-      </p>
+      <p className="quiz-card__subtitle">{copy.contactSubtitle}</p>
 
       <form className="quiz-form" onSubmit={onSubmit} noValidate>
         <QuizContactFields
@@ -52,18 +45,17 @@ export function QuizContactForm({
 
         <div className="quiz-form__actions">
           <button type="button" className="quiz-btn quiz-btn--ghost" onClick={onBack}>
-            ← Volver
+            {copy.backBtn}
           </button>
           <button type="submit" className="quiz-btn quiz-btn--primary" disabled={submitting}>
-            {submitting ? 'Calculando diagnóstico...' : 'Ver mi diagnóstico'}
+            {submitting ? copy.submittingBtn : copy.submitBtn}
           </button>
         </div>
 
         <p className="quiz-rgpd-notice">
-          Responsable: RexiAI · Finalidad: preparar y enviarte tu diagnóstico · Puedes ejercer tus
-          derechos según nuestra{' '}
-          <a href="/privacidad" className="footer__link">
-            Política de privacidad
+          {copy.rgpdLead}{' '}
+          <a href="/privacy" className="footer__link">
+            {copy.rgpdLink}
           </a>
           .
         </p>

@@ -13,6 +13,8 @@ import { buildPrefilledCalendarUrl } from '../domain/quizCalendarUrl'
 import { readQuizResult, type StoredQuizResult } from '../domain/quizStorage'
 import { captureAttribution, getWindowFbq, trackViewCalendar } from '../domain/quizTracking'
 import { toSafeHttpsUrl } from '../domain/quizValidation'
+import { useI18n } from '../i18n/I18nContext'
+import { RESULT_QUALIFIED_COPY } from '../i18n/resultCopy'
 
 import { navigateTo } from './routing'
 import './QuizForm.css'
@@ -52,6 +54,7 @@ export function Resultado({
   noEncajaWebhookUrl,
   onRedirect,
 }: ResultadoProps) {
+  const { locale } = useI18n()
   const [result] = useState<StoredQuizResult | null>(() => readQuizResult())
   const trackedRef = useRef(false)
 
@@ -65,7 +68,7 @@ export function Resultado({
       }
       return
     }
-    document.title = 'Resultado de tu diagnóstico · RexiAI'
+    document.title = RESULT_QUALIFIED_COPY[locale].documentTitle
     if (result.encaja && !trackedRef.current && hasMarketingConsent()) {
       trackedRef.current = true
       trackViewCalendar(getWindowFbq(), result.costeOportunidad)
@@ -73,7 +76,7 @@ export function Resultado({
     return () => {
       document.title = 'RexiAI'
     }
-  }, [result, onRedirect])
+  }, [result, onRedirect, locale])
 
   if (!result) {
     return null
@@ -82,7 +85,7 @@ export function Resultado({
   return (
     <div className="resultado-page">
       <SkipLink />
-      <LegalPageNav showLanguageSwitcher={false} />
+      <LegalPageNav showLanguageSwitcher={true} />
       <main id="main" className="resultado-main">
         {result.encaja ? (
           <ResultadoQualified
