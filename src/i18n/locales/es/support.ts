@@ -141,5 +141,6 @@ export const esSupport = {
     rights: 'Todos los derechos reservados',
     privacy: 'Política de privacidad',
     legalNotice: 'Aviso legal',
+    cookiePreferences: 'Preferencias de cookies',
   },
 }

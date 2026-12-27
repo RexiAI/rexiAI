@@ -14,7 +14,6 @@ import { Resultado } from '../pages/Resultado'
 const QUALIFIED_ANSWERS: QuizAnswers = {
   entorno: 'm365',
   ia_confidencial: 'sin_controles',
-  frecuencia_fuga: 'todos_los_dias',
   normativa_brechas: 'exigencia_normativa',
   horas_manuales: 'mas_10h',
   empleados: '50_150',
@@ -84,12 +83,13 @@ describe('AC-030 Task 4 — Result page (/resultado): Cal.com embed, VSL & no-en
 
     render(createElement(Resultado, { vslEmbedUrl: '' }))
 
+    expect(screen.getByText('28.800 €')).toBeInTheDocument()
     expect(screen.getByText('576')).toBeInTheDocument()
     expect(screen.getByText('72')).toBeInTheDocument()
-    expect(screen.getByText('Entorno y control IA')).toBeInTheDocument()
-    expect(screen.getByText('Exposición y compartición')).toBeInTheDocument()
+    expect(screen.getByText('Entorno corporativo')).toBeInTheDocument()
+    expect(screen.getByText('Fuga en IA y canales externos')).toBeInTheDocument()
     expect(screen.getByText('Cumplimiento y brechas')).toBeInTheDocument()
-    expect(screen.getByText('Carga manual y tamaño')).toBeInTheDocument()
+    expect(screen.getByText('Carga manual y escala')).toBeInTheDocument()
     expect(screen.getByText(CALENDAR_PROMISE_COPY)).toBeInTheDocument()
 
     const calendarIframe = screen.getByTitle('Reservar sesión de diagnóstico en Cal.com')

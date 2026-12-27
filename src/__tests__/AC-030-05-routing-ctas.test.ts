@@ -5,12 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../App'
 import { evaluateQuiz, type QuizAnswers } from '../domain/quizScoring'
 import { buildStoredQuizResult, saveQuizResult } from '../domain/quizStorage'
-import { isQuizPath, isResultadoPath } from '../pages/routing'
+import { isQuizPath, isResultadoPath, isResultPath } from '../pages/routing'
 
 const VALID_ANSWERS: QuizAnswers = {
   entorno: 'm365',
   ia_confidencial: 'sin_controles',
-  frecuencia_fuga: 'todos_los_dias',
   normativa_brechas: 'exigencia_normativa',
   horas_manuales: 'mas_10h',
   empleados: '50_150',
@@ -27,30 +26,32 @@ describe('AC-030 Task 5 — SPA routing, landing CTAs & BookingWidget retirement
     window.history.pushState({}, '', '/')
   })
 
-  it('AC-030-22: isQuizPath and isResultadoPath recognize their routes with trailing slashes defensively', () => {
+  it('AC-030-22: isQuizPath, isResultPath, and isResultadoPath recognize canonical and legacy routes with trailing slashes', () => {
     window.history.pushState({}, '', '/quiz')
     expect(isQuizPath()).toBe(true)
+    expect(isResultPath()).toBe(false)
     expect(isResultadoPath()).toBe(false)
 
     window.history.pushState({}, '', '/quiz/')
     expect(isQuizPath()).toBe(true)
 
-    window.history.pushState({}, '', '/resultado')
-    expect(isResultadoPath()).toBe(true)
-    expect(isQuizPath()).toBe(false)
-
-    window.history.pushState({}, '', '/resultado/')
-    expect(isResultadoPath()).toBe(true)
+    for (const route of ['/result', '/result/', '/resultado', '/resultado/']) {
+      window.history.pushState({}, '', route)
+      expect(isResultPath()).toBe(true)
+      expect(isResultadoPath()).toBe(true)
+      expect(isQuizPath()).toBe(false)
+    }
 
     window.history.pushState({}, '', '/')
     expect(isQuizPath()).toBe(false)
+    expect(isResultPath()).toBe(false)
     expect(isResultadoPath()).toBe(false)
   })
 
-  it('AC-030-23: App renders Quiz on /quiz and Resultado on /resultado when diag_result exists', () => {
+  it('AC-030-23: App renders Quiz on /quiz and Resultado on /result and legacy /resultado when diag_result exists', () => {
     window.history.pushState({}, '', '/quiz')
     render(createElement(App))
-    expect(screen.getByText(/Pregunta 1 de 6/i)).toBeInTheDocument()
+    expect(screen.getByText(/Pregunta 1 de 5/i)).toBeInTheDocument()
 
     cleanup()
     const evaluation = evaluateQuiz(VALID_ANSWERS, 'yo')
@@ -62,6 +63,11 @@ describe('AC-030 Task 5 — SPA routing, landing CTAs & BookingWidget retirement
         telefono: '+34 611222333',
       })
     )
+    window.history.pushState({}, '', '/result')
+    render(createElement(App))
+    expect(screen.getByText(/Las 4 áreas de exposición evaluadas/i)).toBeInTheDocument()
+
+    cleanup()
     window.history.pushState({}, '', '/resultado')
     render(createElement(App))
     expect(screen.getByText(/Las 4 áreas de exposición evaluadas/i)).toBeInTheDocument()

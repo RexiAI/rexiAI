@@ -13,7 +13,7 @@ describe('AC-002', () => {
     // copy end of the switcher, so it pins English instead of leaning on the default.
     await renderLanding({ locale: 'en' })
     expect(screen.getByText(en.hero.headline)).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /ES/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Español' }))
     expect(screen.getByText(es.hero.headline)).toBeInTheDocument()
   })
   it('AC-002-02: Services section lists the two B2B capabilities and two examples', async () => {

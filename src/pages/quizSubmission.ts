@@ -17,7 +17,6 @@ export interface QuizSubmission {
 export const INITIAL_ANSWERS: QuizAnswers = {
   entorno: '',
   ia_confidencial: '',
-  frecuencia_fuga: '',
   normativa_brechas: '',
   horas_manuales: '',
   empleados: '',

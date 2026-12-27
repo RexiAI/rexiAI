@@ -3,6 +3,8 @@ import {
   type ContactFormErrors,
   type ContactFormValues,
 } from '../../domain/quizValidation'
+import { useI18n } from '../../i18n/I18nContext'
+import { QUIZ_COPY } from '../../i18n/quizCopy'
 
 export interface ContactFieldsProps {
   values: ContactFormValues
@@ -11,10 +13,18 @@ export interface ContactFieldsProps {
   onChange: (patch: Partial<ContactFormValues>) => void
 }
 
-function PhonePrefixSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+function PhonePrefixSelect({
+  ariaLabel,
+  value,
+  onChange,
+}: {
+  ariaLabel: string
+  value: string
+  onChange: (v: string) => void
+}) {
   return (
     <select
-      aria-label="Prefijo internacional"
+      aria-label={ariaLabel}
       className="quiz-select quiz-phone-row__prefix"
       value={value}
       onChange={(e) => onChange(e.target.value)}
@@ -31,10 +41,12 @@ function PhonePrefixSelect({ value, onChange }: { value: string; onChange: (v: s
 function PhoneNumberInput({
   value,
   required,
+  invalid,
   onChange,
 }: {
   value: string
   required: boolean
+  invalid: boolean
   onChange: (v: string) => void
 }) {
   return (
@@ -45,22 +57,31 @@ function PhoneNumberInput({
       className="quiz-input quiz-phone-row__number"
       value={value}
       placeholder="600 123 456"
+      aria-invalid={invalid || undefined}
       onChange={(e) => onChange(e.target.value)}
       required={required}
     />
   )
 }
 
-function PhoneInputsRow({ values, requiresPhone, onChange }: ContactFieldsProps) {
+function PhoneInputsRow({
+  ariaLabel,
+  values,
+  errors,
+  requiresPhone,
+  onChange,
+}: ContactFieldsProps & { ariaLabel: string }) {
   return (
     <div className="quiz-phone-row">
       <PhonePrefixSelect
+        ariaLabel={ariaLabel}
         value={values.phonePrefix}
         onChange={(phonePrefix) => onChange({ phonePrefix })}
       />
       <PhoneNumberInput
         value={values.phoneNumber}
         required={requiresPhone}
+        invalid={Boolean(errors.telefono)}
         onChange={(phoneNumber) => onChange({ phoneNumber })}
       />
     </div>
@@ -68,13 +89,16 @@ function PhoneInputsRow({ values, requiresPhone, onChange }: ContactFieldsProps)
 }
 
 export function PhoneField(props: ContactFieldsProps) {
+  const { locale } = useI18n()
+  const copy = QUIZ_COPY[locale]
   const { errors, requiresPhone } = props
+
   return (
     <div className="quiz-field">
       <label htmlFor="quiz-telefono" className="quiz-field__label">
-        {requiresPhone ? 'Teléfono *' : 'Teléfono (opcional)'}
+        {requiresPhone ? copy.phoneRequiredLabel : copy.phoneOptionalLabel}
       </label>
-      <PhoneInputsRow {...props} />
+      <PhoneInputsRow {...props} ariaLabel={copy.phonePrefixAria} />
       {errors.telefono && (
         <p className="quiz-field__error" role="alert">
           {errors.telefono}

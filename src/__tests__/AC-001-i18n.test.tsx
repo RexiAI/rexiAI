@@ -16,14 +16,14 @@ describe('AC-001', () => {
     // Spanish headline on first render (spec 020 Task 1 inverted this rule),
     // English once the switcher is asked for it.
     expect(screen.getByText(es.hero.headline)).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /EN/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'English' }))
     expect(screen.getByText(en.hero.headline)).toBeInTheDocument()
   })
 
   it('AC-001-02: Switching to English', () => {
     render(<App />)
     // find EN button and click
-    const enBtn = screen.getByRole('button', { name: /EN/i })
+    const enBtn = screen.getByRole('button', { name: 'English' })
     fireEvent.click(enBtn)
     expect(screen.getByText(en.hero.headline)).toBeInTheDocument()
     // Spanish should be gone
@@ -32,16 +32,16 @@ describe('AC-001', () => {
 
   it('AC-001-03: Switching back to Spanish', () => {
     render(<App />)
-    const enBtn = screen.getByRole('button', { name: /EN/i })
+    const enBtn = screen.getByRole('button', { name: 'English' })
     fireEvent.click(enBtn)
-    const esBtn = screen.getByRole('button', { name: /ES/i })
+    const esBtn = screen.getByRole('button', { name: 'Español' })
     fireEvent.click(esBtn)
     expect(screen.getByText(es.hero.headline)).toBeInTheDocument()
   })
 
   it('AC-001-04: Language choice persists across reload', () => {
     const { unmount } = render(<App />)
-    const enBtn = screen.getByRole('button', { name: /EN/i })
+    const enBtn = screen.getByRole('button', { name: 'English' })
     fireEvent.click(enBtn)
     expect(localStorage.getItem('rexi-locale')).toBe('en')
     unmount()

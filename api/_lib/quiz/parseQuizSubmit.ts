@@ -11,6 +11,7 @@ export interface QuizSubmitPayload {
   nivel: string
   horasAnuales: number
   diasLaborablesAnuales: number
+  costeOportunidad: number
   disqualifyReason: string
   entornoOtro: string
   answers: Record<string, string>
@@ -101,6 +102,7 @@ export function parseQuizSubmit(body: unknown): QuizSubmitPayload | null {
     nivel: readStr(rec, 'nivel', 40),
     horasAnuales: readNum(rec, 'horas_anuales'),
     diasLaborablesAnuales: readNum(rec, 'dias_laborables_anuales'),
+    costeOportunidad: readNum(rec, 'coste_oportunidad'),
     disqualifyReason: readStr(rec, 'disqualify_reason', 80),
     entornoOtro: readStr(rec, 'entorno_otro', 400),
     answers: readAnswers(rec.answers),
