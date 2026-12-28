@@ -6,7 +6,7 @@ import { createPostgresDeliveryStore } from './postgresStore.js'
 import type { DeliveryStore } from './store.js'
 
 /** Delivery uses its isolated database first; DATABASE_URL remains the admin DB/fallback. */
-function deliveryDatabaseUrl(): string {
+function deliveryDatabaseUrl(): string | null {
   return envValue('DELIVERY_DATABASE_URL') || envValue('DATABASE_URL')
 }
 
