@@ -1,6 +1,11 @@
+import { createHash } from 'node:crypto'
+
 import type { QuizSubmitPayload } from './parseQuizSubmit.js'
 
 const MAKE_TIMEOUT_MS = 4000
+export const MAKE_SCHEMA_VERSION = 1
+export const MAKE_EVENT_TYPE = 'quiz.completed'
+export const MAKE_BRAND = 'rexiai'
 
 function readEnv(key: string): string {
   const val = process.env[key]
@@ -37,9 +42,15 @@ function stringRecord(value: unknown): Record<string, string> {
   return out
 }
 
+/**
+ * Stable, versioned envelope for the shared Make boundary. `brand` is the
+ * explicit discriminator (never infer a brand from the shape of business
+ * fields). The digest is deterministic for the same normalised submission and
+ * seeds idempotent downstream effects (Meta event_id and CRM dedupe keys).
+ */
 export function buildMakePayload(lead: QuizSubmitPayload): Record<string, unknown> {
   const safe = (lead ?? {}) as Partial<QuizSubmitPayload>
-  return {
+  const fields: Record<string, unknown> = {
     nombre: text(safe.nombre),
     empresa: text(safe.empresa),
     email: text(safe.email),
@@ -63,6 +74,14 @@ export function buildMakePayload(lead: QuizSubmitPayload): Record<string, unknow
     fbp: text(safe.fbp),
     fbc: text(safe.fbc),
     event_source_url: text(safe.eventSourceUrl),
+  }
+  const digest = createHash('sha256').update(JSON.stringify(fields)).digest('hex').slice(0, 32)
+  return {
+    schema_version: MAKE_SCHEMA_VERSION,
+    event_type: MAKE_EVENT_TYPE,
+    brand: MAKE_BRAND,
+    event_id: `rzq_${digest}`,
+    ...fields,
   }
 }
 

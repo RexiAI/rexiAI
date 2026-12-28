@@ -36,6 +36,10 @@ const BASE_BODY = {
 }
 
 const EXPECTED_KEYS = [
+  'schema_version',
+  'event_type',
+  'brand',
+  'event_id',
   'nombre',
   'empresa',
   'email',
@@ -90,6 +94,9 @@ describe('AC-033 Task 1 — Make webhook client and payload contract', () => {
       expect(['string', 'number', 'boolean', 'object']).toContain(kind)
     }
     expect(payload).toMatchObject({
+      schema_version: 1,
+      event_type: 'quiz.completed',
+      brand: 'rexiai',
       nombre: 'Ana',
       empresa: '',
       email: 'ana@acme.es',
@@ -151,6 +158,15 @@ describe('AC-033 Task 1 — Make webhook client and payload contract', () => {
     })
     expect(Object.keys(payload).filter((key) => /token|secret|key/i.test(key))).toEqual([])
     expect(JSON.stringify(payload)).not.toMatch(/token|secret|api_key/i)
+  })
+
+  it('AC-033-02b: same normalized lead is idempotent and different input gets a different event id', () => {
+    const a = buildMakePayload(makeLead())
+    const b = buildMakePayload(makeLead())
+    const changed = buildMakePayload(makeLead({ score: 41 }))
+    expect(a.event_id).toMatch(/^rzq_[a-f0-9]{32}$/)
+    expect(a.event_id).toBe(b.event_id)
+    expect(a.event_id).not.toBe(changed.event_id)
   })
 
   it('AC-033-03: Make delivery is a single POST with JSON content type, bounded timeout and no retry', async () => {

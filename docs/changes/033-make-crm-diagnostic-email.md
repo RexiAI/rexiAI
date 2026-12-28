@@ -615,3 +615,14 @@ Health check: pass (HTTP 200)
 E2E: pass
 Verdict: PASS
 Checked at: 2026-12-28T14:28:30Z
+
+
+## Addendum v2 — contrato explícito e idempotencia (28/12/2026)
+
+Motivo: el router compartido de Make infería la marca por la forma del payload (`email` plano frente a `lead.email`). La evolución elimina ese acoplamiento y prepara efectos deduplicables:
+
+- El payload server-side a Make incluye ahora `schema_version: 1`, `event_type: "quiz.completed"`, `brand: "rexiai"` y `event_id` determinista con prefijo `rzq_` (SHA-256 de los campos normalizados, 128 bits). Los campos de negocio existentes no cambian.
+- Make enruta exclusivamente por `brand`; ya no inspecciona la forma del payload.
+- El `event_id` se propaga como clave de idempotencia a Meta (`event_id` por tipo de evento) y se persiste en `Quiz Event ID` del contacto y `Source Event ID` de la oportunidad.
+- Verificación: `npm test` → 86 archivos, 460 tests passed. El test AC-033-01 cubre la envelope; AC-033-02b comprueba determinismo y sensibilidad ante cambios de score.
+- El despliegue de esta evolución y la verificación E2E se registran en `embudo2-analisis/Estado-Embudo-II.md`.
