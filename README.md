@@ -48,9 +48,9 @@ Vercel Hobby only accepts daily cron jobs, so `vercel.json` deliberately declare
 
 The free **cron-job.org** plan allows jobs every minute without a fixed technical job limit (fair use applies). Configure server-only `CRON_SECRET` in Vercel, then create GET jobs with header `Authorization: Bearer <CRON_SECRET>`:
 
-| Job | URL | Schedule |
-|---|---|---|
-| Outbox | `https://www.rexi-ai.com/api/cron/outbox` | every minute |
+| Job            | URL                                          | Schedule         |
+| -------------- | -------------------------------------------- | ---------------- |
+| Outbox         | `https://www.rexi-ai.com/api/cron/outbox`    | every minute     |
 | Reconciliation | `https://www.rexi-ai.com/api/cron/reconcile` | hourly, minute 0 |
 
 Both endpoints are safe to retry: leasing, dedup keys and deterministic Meta event IDs prevent duplicate effects. Keep the secret out of URLs, screenshots and logs. In previews use the protected preview URL and its bypass mechanism, not the production domain.

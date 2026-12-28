@@ -30,7 +30,7 @@ export function readAirtableConfig(): AirtableConfig | null {
 }
 
 export function escapeFormulaValue(value: string): string {
-  return value.replace(/'/g, "\\'")
+  return value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")
 }
 
 export function airtableTableUrl(config: AirtableConfig, table: string): string {
