@@ -181,7 +181,8 @@ describe('AC-034 Task 1 — delivery ledger schema and persistence abstraction',
     expect(fetchSpy).not.toHaveBeenCalled()
   })
 
-  it('AC-034-06: store factory fails explicitly without DATABASE_URL and parameterizes queries', async () => {
+  it('AC-034-06: store factory prefers isolated delivery DB, falls back explicitly and parameterizes queries', async () => {
+    delete process.env.DELIVERY_DATABASE_URL
     delete process.env.DATABASE_URL
     expect(createDeliveryStoreFromEnv()).toBeNull()
     process.env.DATABASE_URL = '   '
@@ -189,6 +190,9 @@ describe('AC-034 Task 1 — delivery ledger schema and persistence abstraction',
 
     process.env.DATABASE_URL = 'postgres://user:pass@localhost:5432/rexiai'
     expect(createDeliveryStoreFromEnv()).not.toBeNull()
+    process.env.DELIVERY_DATABASE_URL = 'postgres://delivery:only@localhost:5432/delivery'
+    expect(createDeliveryStoreFromEnv()).not.toBeNull()
+    delete process.env.DELIVERY_DATABASE_URL
 
     const eventId = 'rexiai:quiz:00000000-0000-4000-8000-000000000003'
     const calls: Array<{ text: string; params?: unknown[] }> = []

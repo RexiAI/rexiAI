@@ -16,7 +16,7 @@ React 19 + Vite + TypeScript SPA on Vercel with serverless APIs.
    - `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `ADMIN_PASSWORD_SALT`, `ADMIN_SESSION_SECRET` — private `/login` panel.
    - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` — durable login lockout.
    - `CALDIY_API_URL`, `CALDIY_API_KEY`, `ADMIN_CALENDAR_URL` — admin calendar (cal.diy) and reconciliation.
-   - `DATABASE_URL` — Postgres (Neon) for admin ad notes and the delivery ledger (inbox/outbox/booking state).
+   - `DELIVERY_DATABASE_URL` — dedicated Postgres (Neon branch) for the delivery ledger (inbox/outbox/booking state). `DATABASE_URL` remains the admin database and is used only as fallback if the dedicated variable is absent.
    - `VITE_*` — public build-time values (`VITE_LEGAL_*`, quiz webhooks, Cal.com URLs).
 
 ## Routes
@@ -39,6 +39,8 @@ React 19 + Vite + TypeScript SPA on Vercel with serverless APIs.
 
 Make is no longer the quiz orchestrator: the outbox worker delivers email, CRM and Meta work
 after the request returns `202 { event_id }`.
+
+Delivery storage is provisioned on the isolated Neon branch `embudo2-delivery` (project `rexi-ai-admin-postgres`); migrations `002-delivery-ledger.sql` and the Cuadra `001_delivery_pipeline.sql` are applied there. The admin database remains on `DATABASE_URL`.
 
 ## External scheduler (cron-job.org)
 
