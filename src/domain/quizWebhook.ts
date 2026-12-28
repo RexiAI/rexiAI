@@ -2,6 +2,7 @@ import type { RolValue } from './quizQuestions.js'
 import type { DisqualifyReason, QuizAnswers, QuizEvaluation } from './quizScoring.js'
 import type { QuizContactSummary } from './quizStorage.js'
 import type { AttributionData, MetaCookies } from './quizTracking.js'
+import type { QuizLocale } from './quizTypes.js'
 
 export const DEFAULT_WEBHOOK_TIMEOUT_MS = 4000
 
@@ -13,6 +14,7 @@ export interface QuizWebhookInput {
   readonly attribution: AttributionData
   readonly metaCookies: MetaCookies
   readonly eventSourceUrl: string
+  readonly locale: QuizLocale
 }
 
 export interface NoEncajaWebhookInput {
@@ -49,7 +51,8 @@ function attributionFields(
 }
 
 export function buildQuizWebhookPayload(input: QuizWebhookInput): Record<string, unknown> {
-  const { answers, rol, evaluation, contact, attribution, metaCookies, eventSourceUrl } = input
+  const { answers, rol, evaluation, contact, attribution, metaCookies, eventSourceUrl, locale } =
+    input
   return {
     answers,
     entorno_otro: evaluation.entorno_otro,
@@ -67,6 +70,7 @@ export function buildQuizWebhookPayload(input: QuizWebhookInput): Record<string,
     rol,
     ...attributionFields(attribution, metaCookies, eventSourceUrl),
     tags: evaluation.tags,
+    locale,
   }
 }
 

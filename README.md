@@ -6,8 +6,9 @@ React 19 + Vite + TypeScript SPA on Vercel with serverless APIs.
 
 1. Copy `.env.example` to `.env` and fill values.
 2. Main vars:
-   - `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_TO` — quiz lead notification emails (Resend).
-   - `META_CAPI_TOKEN`, `META_PIXEL_ID` — Meta Conversions API for `/api/quiz-submit`.
+   - `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_TO` — Resend sends the operator quiz notice and the visitor diagnostic email.
+   - `MAKE_QUIZ_WEBHOOK_URL` — server-side Make webhook URL; Make receives quiz leads and is the CRM/Meta orchestrator.
+   - `META_PIXEL_ID` — browser Meta Pixel id for front-end events.
    - `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `ADMIN_PASSWORD_SALT`, `ADMIN_SESSION_SECRET` — private `/login` panel.
    - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` — durable login lockout.
    - `CALDIY_API_URL`, `CALDIY_API_KEY`, `ADMIN_CALENDAR_URL` — admin calendar (cal.diy).
@@ -24,7 +25,8 @@ React 19 + Vite + TypeScript SPA on Vercel with serverless APIs.
 ## APIs
 
 - `GET /api/config` — public billing copy flag.
-- `POST /api/quiz-submit`, `POST /api/quiz-noencaja` — quiz lead delivery.
+- `POST /api/quiz-submit` — quiz lead delivery through Resend (operator notice and visitor diagnostic) and the Make webhook.
+- `POST /api/quiz-noencaja` — operator-only follow-up notification through Resend.
 - `/api/admin/*` — admin session, login/logout, calendar bookings, ad notes.
 
 ## Local dev

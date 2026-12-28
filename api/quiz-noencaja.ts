@@ -1,7 +1,7 @@
 import type { ApiRequest, ApiResponse } from './_lib/httpTypes.js'
 import { parseNoEncajaSubmit } from './_lib/quiz/parseQuizSubmit.js'
 import { buildNoEncajaOperatorEmail } from './_lib/quiz/quizEmailBody.js'
-import { readResendConfig, sendQuizResendEmail } from './_lib/quiz/resendEmail.js'
+import { readResendConfig, sendResendEmail } from './_lib/quiz/resendEmail.js'
 
 export async function handleQuizNoEncaja(
   req: ApiRequest,
@@ -26,7 +26,10 @@ export async function handleQuizNoEncaja(
     })
     return
   }
-  const emailSent = await sendQuizResendEmail(buildNoEncajaOperatorEmail(lead), config, fetchImpl)
+  const emailSent = await sendResendEmail(buildNoEncajaOperatorEmail(lead), config, {
+    to: config.to,
+    fetchImpl,
+  })
   if (!emailSent) {
     res
       .status(502)

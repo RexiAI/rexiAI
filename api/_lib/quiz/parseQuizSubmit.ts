@@ -16,6 +16,7 @@ export interface QuizSubmitPayload {
   entornoOtro: string
   answers: Record<string, string>
   tags: string[]
+  locale: 'es' | 'en'
   utmSource: string
   utmMedium: string
   utmCampaign: string
@@ -73,6 +74,10 @@ function readBaseContact(
   return { rec, nombre, email }
 }
 
+function readLocale(rec: Record<string, unknown>): 'es' | 'en' {
+  return readStr(rec, 'locale', 8) === 'en' ? 'en' : 'es'
+}
+
 function readAttributionMeta(rec: Record<string, unknown>) {
   return {
     utmSource: readStr(rec, 'utm_source', 200),
@@ -107,6 +112,7 @@ export function parseQuizSubmit(body: unknown): QuizSubmitPayload | null {
     entornoOtro: readStr(rec, 'entorno_otro', 400),
     answers: readAnswers(rec.answers),
     tags: readTags(rec.tags),
+    locale: readLocale(rec),
     ...readAttributionMeta(rec),
   }
 }

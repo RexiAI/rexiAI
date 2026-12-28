@@ -95,7 +95,7 @@ describe('AC-030 Task 5 — SPA routing, landing CTAs & BookingWidget retirement
     ).toBeTruthy()
   })
 
-  it('AC-030-26: BookingSection Cal.com CTA link is configurable via VITE_CALENDAR_DIRECT_URL', () => {
+  it('BookingSection Cal.com CTA link is configurable via VITE_CALENDAR_DIRECT_URL', () => {
     vi.stubEnv('VITE_CALENDAR_DIRECT_URL', 'https://cal.com/otro-perfil/30min')
     try {
       const { container } = render(createElement(App))

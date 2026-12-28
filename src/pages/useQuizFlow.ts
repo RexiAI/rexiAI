@@ -82,6 +82,7 @@ async function submitQuizStep(ctx: SubmitQuizContext) {
     entornoOtro: state.entornoOtro,
     contact: state.contact,
     webhookUrl,
+    locale,
   })
   state.setSubmitting(false)
   ;(onNavigate ?? navigateTo)('/result')

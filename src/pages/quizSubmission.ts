@@ -3,6 +3,7 @@ import type { RolValue } from '../domain/quizQuestions'
 import { evaluateQuiz, type QuizAnswers } from '../domain/quizScoring'
 import { buildStoredQuizResult, saveQuizResult } from '../domain/quizStorage'
 import { readAttribution, readMetaCookies } from '../domain/quizTracking'
+import type { QuizLocale } from '../domain/quizTypes'
 import { formatInternationalPhone, type ContactFormValues } from '../domain/quizValidation'
 import { buildQuizWebhookPayload, postWebhook } from '../domain/quizWebhook'
 
@@ -12,6 +13,7 @@ export interface QuizSubmission {
   entornoOtro: string
   contact: ContactFormValues
   webhookUrl?: string
+  locale?: QuizLocale
 }
 
 export const INITIAL_ANSWERS: QuizAnswers = {
@@ -69,6 +71,7 @@ export async function persistAndDispatchQuiz(sub: QuizSubmission): Promise<void>
     attribution,
     metaCookies,
     eventSourceUrl: window.location?.href ?? '',
+    locale: sub.locale === 'en' ? 'en' : 'es',
   })
   await postWebhook(resolveWebhookUrl(sub.webhookUrl), payload)
 }

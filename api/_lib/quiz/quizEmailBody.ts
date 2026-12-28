@@ -9,6 +9,7 @@ export interface RenderedEmail {
   subject: string
   text: string
   html: string
+  preheader?: string
   replyTo?: string
 }
 
