@@ -1,3 +1,10 @@
+# [1.28.0](https://github.com/RexiAI/rexiAI/compare/v1.27.0...v1.28.0) (2026-12-28)
+
+
+### Features
+
+* **033-make-crm-diagnostic-email:** implement 033-make-crm-diagnostic-email ([#170](https://github.com/RexiAI/rexiAI/issues/170)) ([1262131](https://github.com/RexiAI/rexiAI/commit/1262131d74565bd10399e288e6fc843d02157eb9))
+
 # [1.27.0](https://github.com/RexiAI/rexiAI/compare/v1.26.0...v1.27.0) (2026-12-27)
 
 
