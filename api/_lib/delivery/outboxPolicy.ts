@@ -19,6 +19,8 @@ export function backoffDelaySeconds(attempts: number, random: () => number): num
   const raw = BACKOFF_BASE_SECONDS * BACKOFF_FACTOR ** (attempts - 1)
   const base = Math.min(BACKOFF_CAP_SECONDS, raw)
   const jitterBound = Math.min(base, JITTER_CAP_SECONDS)
-  const jitter = Math.max(0, Math.min(jitterBound, Math.floor(random() * jitterBound)))
+  const sample = random()
+  const safeSample = Number.isFinite(sample) ? Math.max(0, Math.min(1, sample)) : 0
+  const jitter = Math.floor(safeSample * jitterBound)
   return base + jitter
 }
