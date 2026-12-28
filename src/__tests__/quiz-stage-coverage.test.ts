@@ -7,7 +7,11 @@ import {
   buildQuizOperatorEmail,
   QUESTION_LABELS,
 } from '../../api/_lib/quiz/quizEmailBody'
-import { readCompanyReplyEmail, readResendConfig, sendResendEmail } from '../../api/_lib/quiz/resendEmail'
+import {
+  readCompanyReplyEmail,
+  readResendConfig,
+  sendResendEmail,
+} from '../../api/_lib/quiz/resendEmail'
 import { handleQuizNoEncaja } from '../../api/quiz-noencaja'
 import { handleQuizSubmit } from '../../api/quiz-submit'
 import { QUIZ_QUESTIONS, ROL_OPTIONS } from '../domain/quizQuestions'
@@ -271,9 +275,9 @@ describe('quiz email body, parser, webhook, resend and endpoint edge coverage', 
     expect(parseQuizSubmit({ nombre: 'Ana', email: 'ana@acme.es', score: 0 })).not.toBeNull()
     expect(parseQuizSubmit({ nombre: 'Ana', email: 'ana@acme.es', score: 101 })).toBeNull()
     expect(parseQuizSubmit({ nombre: 'Ana', email: 'ana@acme.es', score: -1 })).toBeNull()
-    expect(
-      parseQuizSubmit({ nombre: 'Ana', email: 'ana@acme.es', score: Number.NaN })?.score
-    ).toBe(0)
+    expect(parseQuizSubmit({ nombre: 'Ana', email: 'ana@acme.es', score: Number.NaN })?.score).toBe(
+      0
+    )
     expect(
       parseQuizSubmit({
         nombre: 'Ana',
@@ -285,9 +289,7 @@ describe('quiz email body, parser, webhook, resend and endpoint edge coverage', 
     expect(
       parseQuizSubmit({ nombre: 'Ana', email: 'ana@acme.es', answers: null })?.answers
     ).toEqual({})
-    expect(
-      parseQuizSubmit({ nombre: 'Ana', email: 'ana@acme.es', tags: 'bad' })?.tags
-    ).toEqual([])
+    expect(parseQuizSubmit({ nombre: 'Ana', email: 'ana@acme.es', tags: 'bad' })?.tags).toEqual([])
 
     expect(parseNoEncajaSubmit(null)).toBeNull()
     expect(parseNoEncajaSubmit({ nombre: 'Ana', email: 'ana@acme.es', mensaje: '  ' })).toBeNull()
@@ -418,8 +420,9 @@ describe('quiz email body, parser, webhook, resend and endpoint edge coverage', 
         return new AbortController().signal
       },
     })
-    await expect(postWebhook('https://hook.example', { a: 1 }, { fetchImpl: fetchOk })).resolves
-      .toBe(true)
+    await expect(
+      postWebhook('https://hook.example', { a: 1 }, { fetchImpl: fetchOk })
+    ).resolves.toBe(true)
     await expect(
       postWebhook(' https://hook.example ', { a: 2 }, { fetchImpl: fetchOk, timeoutMs: 123 })
     ).resolves.toBe(true)
@@ -440,11 +443,13 @@ describe('quiz email body, parser, webhook, resend and endpoint edge coverage', 
     vi.unstubAllGlobals()
 
     const fetchFalse = vi.fn().mockResolvedValue({ ok: false })
-    await expect(postWebhook('https://hook.example', {}, { fetchImpl: fetchFalse })).resolves
-      .toBe(false)
+    await expect(postWebhook('https://hook.example', {}, { fetchImpl: fetchFalse })).resolves.toBe(
+      false
+    )
     const fetchReject = vi.fn().mockRejectedValue(new Error('down'))
-    await expect(postWebhook('https://hook.example', {}, { fetchImpl: fetchReject })).resolves
-      .toBe(false)
+    await expect(postWebhook('https://hook.example', {}, { fetchImpl: fetchReject })).resolves.toBe(
+      false
+    )
   })
 
   it('covers resend config, headers, failure details and reply_to omission', async () => {
@@ -502,20 +507,23 @@ describe('quiz email body, parser, webhook, resend and endpoint edge coverage', 
 
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
     const fetchNoText = vi.fn().mockResolvedValue({ ok: false, status: 503 })
-    await expect(sendResendEmail(baseEmail, config, { to: 'x@y.z', fetchImpl: fetchNoText })).resolves
-      .toBe(false)
+    await expect(
+      sendResendEmail(baseEmail, config, { to: 'x@y.z', fetchImpl: fetchNoText })
+    ).resolves.toBe(false)
     expect(String(errorSpy.mock.calls[0][0])).toBe('[quiz-email] Resend HTTP 503: ')
     const fetchBadText = vi.fn().mockResolvedValue({
       ok: false,
       status: 500,
       text: vi.fn().mockRejectedValue(new Error('no body')),
     })
-    await expect(sendResendEmail(baseEmail, config, { to: 'x@y.z', fetchImpl: fetchBadText })).resolves
-      .toBe(false)
+    await expect(
+      sendResendEmail(baseEmail, config, { to: 'x@y.z', fetchImpl: fetchBadText })
+    ).resolves.toBe(false)
     expect(String(errorSpy.mock.calls[1][0])).toBe('[quiz-email] Resend HTTP 500: ')
     const fetchReject = vi.fn().mockRejectedValue(new Error('down'))
-    await expect(sendResendEmail(baseEmail, config, { to: 'x@y.z', fetchImpl: fetchReject })).resolves
-      .toBe(false)
+    await expect(
+      sendResendEmail(baseEmail, config, { to: 'x@y.z', fetchImpl: fetchReject })
+    ).resolves.toBe(false)
   })
 
   it('covers exact endpoint error bodies and messages', async () => {

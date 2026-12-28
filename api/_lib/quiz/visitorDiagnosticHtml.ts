@@ -1,10 +1,6 @@
 import { escapeHtml } from '../../../src/domain/emailHtml.js'
 
-import {
-  renderFooter,
-  renderReading,
-  renderSummary,
-} from './visitorDiagnosticHtmlSummaryParts.js'
+import { renderFooter, renderReading, renderSummary } from './visitorDiagnosticHtmlSummaryParts.js'
 import { renderHeader, renderHighlight, renderOpening } from './visitorDiagnosticHtmlTopParts.js'
 import type { VisitorEmailModel } from './visitorDiagnosticModel.js'
 import { VISITOR_TOKENS as T } from './visitorDiagnosticTokens.js'

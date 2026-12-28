@@ -176,16 +176,16 @@ describe('AC-033 Task 1 — Make webhook client and payload contract', () => {
     const lead = makeLead()
 
     expect(readMakeWebhookUrl()).toBe('')
-    await expect(
-      sendQuizLeadToMake(lead, fetchDouble as unknown as typeof fetch)
-    ).resolves.toBe(false)
+    await expect(sendQuizLeadToMake(lead, fetchDouble as unknown as typeof fetch)).resolves.toBe(
+      false
+    )
     expect(fetchDouble).not.toHaveBeenCalled()
 
     process.env.MAKE_QUIZ_WEBHOOK_URL = '   '
     expect(readMakeWebhookUrl()).toBe('')
-    await expect(
-      sendQuizLeadToMake(lead, fetchDouble as unknown as typeof fetch)
-    ).resolves.toBe(false)
+    await expect(sendQuizLeadToMake(lead, fetchDouble as unknown as typeof fetch)).resolves.toBe(
+      false
+    )
     expect(fetchDouble).not.toHaveBeenCalled()
   })
 
@@ -196,14 +196,12 @@ describe('AC-033 Task 1 — Make webhook client and payload contract', () => {
     const lead = makeLead({ telefono: '+34 600 123 456' })
 
     const rejecting = vi.fn().mockRejectedValue(new Error('network down'))
-    await expect(
-      sendQuizLeadToMake(lead, rejecting as unknown as typeof fetch)
-    ).resolves.toBe(false)
+    await expect(sendQuizLeadToMake(lead, rejecting as unknown as typeof fetch)).resolves.toBe(
+      false
+    )
 
     const failing = vi.fn().mockResolvedValue({ ok: false, status: 500 })
-    await expect(
-      sendQuizLeadToMake(lead, failing as unknown as typeof fetch)
-    ).resolves.toBe(false)
+    await expect(sendQuizLeadToMake(lead, failing as unknown as typeof fetch)).resolves.toBe(false)
 
     const joined = JSON.stringify([...errorSpy.mock.calls, ...logSpy.mock.calls])
     expect(joined).not.toContain('https://hook.make.example/quiz')

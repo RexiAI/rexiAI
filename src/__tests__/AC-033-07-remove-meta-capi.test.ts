@@ -134,10 +134,7 @@ describe('AC-033 Task 7 — Remove direct Meta CAPI from Vercel and update docs'
 
     const tracking = readFileSync(resolve(process.cwd(), 'src/domain/quizTracking.ts'), 'utf8')
     expect(tracking).toContain('InitiateCheckout')
-    const metaEvents = readFileSync(
-      resolve(process.cwd(), 'src/domain/quizMetaEvents.ts'),
-      'utf8'
-    )
+    const metaEvents = readFileSync(resolve(process.cwd(), 'src/domain/quizMetaEvents.ts'), 'utf8')
     expect(metaEvents).toContain('InitiateCheckout')
     expect(metaEvents).toContain('VeCalendario')
 

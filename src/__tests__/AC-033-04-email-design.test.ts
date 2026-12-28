@@ -45,7 +45,9 @@ describe('AC-033 Task 4 — Visitor diagnostic email HTML/text layout and design
   it('AC-033-18: header shows absolute public logo URL plus readable text brand', () => {
     const { html } = buildVisitorDiagnosticEmail(makeLead())
 
-    expect(html).toMatch(/<img[^>]+src="https:\/\/www\.rexi-ai\.com\/logo\.png"[^>]+alt="[^"]+"[^>]*>/)
+    expect(html).toMatch(
+      /<img[^>]+src="https:\/\/www\.rexi-ai\.com\/logo\.png"[^>]+alt="[^"]+"[^>]*>/
+    )
     const withoutImage = html.replace(/<img[^>]*>/g, '')
     expect(withoutImage).toContain('RexiAI')
     const imageSrcs = [...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map((m) => m[1])

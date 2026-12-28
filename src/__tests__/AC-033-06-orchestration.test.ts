@@ -129,10 +129,22 @@ describe('AC-033 Task 6 — /api/quiz-submit independent channel orchestration',
 
   it('AC-033-29: channels are independent in every failure direction', async () => {
     const cases = [
-      { mode: 'visitor' as const, flags: { crmSent: true, visitorEmailSent: false, operatorEmailSent: true } },
-      { mode: 'operator' as const, flags: { crmSent: true, visitorEmailSent: true, operatorEmailSent: false } },
-      { mode: 'makeReject' as const, flags: { crmSent: false, visitorEmailSent: true, operatorEmailSent: true } },
-      { mode: 'makeStatus' as const, flags: { crmSent: false, visitorEmailSent: true, operatorEmailSent: true } },
+      {
+        mode: 'visitor' as const,
+        flags: { crmSent: true, visitorEmailSent: false, operatorEmailSent: true },
+      },
+      {
+        mode: 'operator' as const,
+        flags: { crmSent: true, visitorEmailSent: true, operatorEmailSent: false },
+      },
+      {
+        mode: 'makeReject' as const,
+        flags: { crmSent: false, visitorEmailSent: true, operatorEmailSent: true },
+      },
+      {
+        mode: 'makeStatus' as const,
+        flags: { crmSent: false, visitorEmailSent: true, operatorEmailSent: true },
+      },
     ]
     for (const testCase of cases) {
       const fetchMock = failingFetch(testCase.mode)

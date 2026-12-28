@@ -114,8 +114,12 @@ describe('AC-033 Task 3 — Visitor diagnostic email content', () => {
     const email = buildVisitorDiagnosticEmail(lead)
     const bodies = `${email.html}\n${email.text}`
 
-    expect(bodies).toContain('En este momento tu prioridad DLP parece baja para una auditoría completa')
-    expect(bodies).not.toMatch(/Cal\.com|Reserva tu sesión|Book your diagnostic|tiene una sesión gratuita/i)
+    expect(bodies).toContain(
+      'En este momento tu prioridad DLP parece baja para una auditoría completa'
+    )
+    expect(bodies).not.toMatch(
+      /Cal\.com|Reserva tu sesión|Book your diagnostic|tiene una sesión gratuita/i
+    )
     expect(bodies).toContain('0 €')
     expect(bodies).not.toMatch(/[1-9]\d*(?:\.\d+)?\s*€/)
   })

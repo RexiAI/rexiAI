@@ -54,9 +54,7 @@ async function sendEmails(
 
 function respondDelivery(res: ApiResponse, makeConfigured: boolean, flags: DeliveryFlags): void {
   if (!makeConfigured) {
-    res
-      .status(503)
-      .json(errorBody('MAKE_NOT_CONFIGURED', MSG_MAKE_NOT_CONFIGURED, flags))
+    res.status(503).json(errorBody('MAKE_NOT_CONFIGURED', MSG_MAKE_NOT_CONFIGURED, flags))
     return
   }
   if (!flags.crmSent || !flags.visitorEmailSent || !flags.operatorEmailSent) {

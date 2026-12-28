@@ -83,9 +83,7 @@ describe('quiz submission and UI flow coverage', () => {
       rol: '',
     })
     expect(previewRequiresPhone(ANSWERS, '', '')).toBe(true)
-    expect(
-      previewRequiresPhone({ ...ANSWERS, empleados: 'menos_20' }, 'yo', '')
-    ).toBe(false)
+    expect(previewRequiresPhone({ ...ANSWERS, empleados: 'menos_20' }, 'yo', '')).toBe(false)
   })
 
   it('persists trimmed contact, consent cookies, attribution and the default webhook URL', async () => {

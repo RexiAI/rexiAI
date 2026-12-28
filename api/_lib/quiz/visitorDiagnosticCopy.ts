@@ -86,7 +86,8 @@ export const VISITOR_COPY: Readonly<Record<QuizLocale, VisitorCopy>> = {
   en: {
     subjectPrefix: 'Your RexiAI diagnostic',
     eyebrow: 'YOUR DIAGNOSTIC',
-    headline: (name) => (name ? `${name}, your RexiAI diagnostic` : 'Hello, your RexiAI diagnostic'),
+    headline: (name) =>
+      name ? `${name}, your RexiAI diagnostic` : 'Hello, your RexiAI diagnostic',
     disclaimer: 'This result is an estimate calculated from your own answers, not an audit.',
     costLabel: 'ANNUAL OPPORTUNITY COST',
     hoursLabel: 'Manual hours lost per year',

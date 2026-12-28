@@ -20,10 +20,7 @@ function sanitizeChar(ch: string): string {
 
 export function sanitizeInline(value: unknown): string {
   if (typeof value !== 'string') return ''
-  return Array.from(value, sanitizeChar)
-    .join('')
-    .replace(/\s+/g, ' ')
-    .trim()
+  return Array.from(value, sanitizeChar).join('').replace(/\s+/g, ' ').trim()
 }
 
 export function resolveLevelLabel(nivel: unknown, locale: QuizLocale): string {
