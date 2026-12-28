@@ -287,6 +287,8 @@ describe('AC-034 Task 13 — Cal.com reconciliation sweep and stuck-outbox recov
     const vercel = JSON.parse(readFileSync(resolve(process.cwd(), 'vercel.json'), 'utf8')) as {
       crons?: Array<{ path: string; schedule: string }>
     }
-    expect(vercel.crons?.some((cron) => cron.path === '/api/cron/reconcile')).toBe(true)
+    expect(vercel.crons ?? []).toEqual([])
+    const readme = readFileSync(resolve(process.cwd(), 'README.md'), 'utf8')
+    expect(readme).toContain('/api/cron/reconcile')
   })
 })

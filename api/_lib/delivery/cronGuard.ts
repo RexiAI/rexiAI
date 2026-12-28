@@ -8,7 +8,7 @@ import { headerValue, sendError } from './http.js'
 const GET_ONLY = ['GET']
 
 /**
- * Vercel Cron guard: GET only, fail closed when CRON_SECRET is unset, and
+ * External scheduler guard (Vercel Cron Hobby cannot run subdaily): GET only, fail closed when CRON_SECRET is unset, and
  * constant-time comparison of `Authorization: Bearer <CRON_SECRET>`.
  */
 export function authorizeCron(req: ApiRequest, res: ApiResponse): boolean {

@@ -7,7 +7,7 @@ React 19 + Vite + TypeScript SPA on Vercel with serverless APIs.
 1. Copy `.env.example` to `.env` and fill values.
 2. Main vars (server-side unless noted):
    - `RESEND_API_KEY`, `RESEND_FROM`/`EMAIL_FROM`, `OPERATOR_EMAIL`/`EMAIL_TO` — Resend sends the operator quiz notice and the visitor diagnostic email.
-   - `CRON_SECRET` — bearer secret Vercel Cron sends to `/api/cron/outbox` and `/api/cron/reconcile` (fail closed when unset).
+   - `CRON_SECRET` — bearer secret sent by the external scheduler to `/api/cron/outbox` and `/api/cron/reconcile` (fail closed when unset).
    - `CAL_WEBHOOK_SECRET` — HMAC-SHA256 secret for `/api/cal-webhook` (fail closed when unset).
    - `AIRTABLE_API_KEY`, `AIRTABLE_BASE_ID`, `AIRTABLE_CONTACTS_TABLE` (default `Contacts`), `AIRTABLE_OPPORTUNITIES_TABLE` (default `Opportunities`) — CRM consumers.
    - `META_CAPI_TOKEN` (+ existing `META_PIXEL_ID`) — Meta Conversions API, sent only by the outbox worker.
@@ -33,12 +33,25 @@ React 19 + Vite + TypeScript SPA on Vercel with serverless APIs.
 - `POST /api/quiz-noencaja` — same atomic write contract for the non-qualified follow-up; returns `202 { event_id }` and enqueues only the operator email.
 - `POST /api/cal-webhook` — verifies the HMAC signature, persists the Cal.com event and applies the booking state machine in one transaction; returns `200 { ok: true, duplicate }`.
 - `GET /api/submissions/:id` — per-channel delivery state and job traceability for one `event_id` (no payload or PII).
-- `GET /api/cron/outbox` — Vercel Cron entry point (`CRON_SECRET`): claims and processes one outbox batch (Resend, Airtable CRM, Meta CAPI).
-- `GET /api/cron/reconcile` — Vercel Cron entry point (`CRON_SECRET`): reconciles recent Cal.com bookings and recovers expired outbox leases.
+- `GET /api/cron/outbox` — external scheduler entry point (`CRON_SECRET`): claims and processes one outbox batch (Resend, Airtable CRM, Meta CAPI).
+- `GET /api/cron/reconcile` — external scheduler entry point (`CRON_SECRET`): reconciles recent Cal.com bookings and recovers expired outbox leases.
 - `/api/admin/*` — admin session, login/logout, calendar bookings, ad notes.
 
 Make is no longer the quiz orchestrator: the outbox worker delivers email, CRM and Meta work
 after the request returns `202 { event_id }`.
+
+## External scheduler (cron-job.org)
+
+Vercel Hobby only accepts daily cron jobs, so `vercel.json` deliberately declares **no crons**; otherwise the deployment is rejected before building. GitHub Actions is not used: scheduled workflows have a minimum interval of five minutes and private-repo minutes are limited.
+
+The free **cron-job.org** plan allows jobs every minute without a fixed technical job limit (fair use applies). Configure server-only `CRON_SECRET` in Vercel, then create GET jobs with header `Authorization: Bearer <CRON_SECRET>`:
+
+| Job | URL | Schedule |
+|---|---|---|
+| Outbox | `https://www.rexi-ai.com/api/cron/outbox` | every minute |
+| Reconciliation | `https://www.rexi-ai.com/api/cron/reconcile` | hourly, minute 0 |
+
+Both endpoints are safe to retry: leasing, dedup keys and deterministic Meta event IDs prevent duplicate effects. Keep the secret out of URLs, screenshots and logs. In previews use the protected preview URL and its bypass mechanism, not the production domain.
 
 ## Local dev
 

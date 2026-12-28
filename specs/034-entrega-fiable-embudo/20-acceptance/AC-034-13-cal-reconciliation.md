@@ -32,4 +32,4 @@ Given `CRON_SECRET` is unset, then `GET /api/cron/reconcile` returns `503 CRON_N
 And given a wrong or missing Authorization header it returns `401 UNAUTHORIZED`
 And a non-GET request returns `405`
 And with a valid credential it returns `200 { reconciled, enqueued, released }` with no payload or personal data
-And `vercel.json` declares a cron entry for `/api/cron/reconcile`
+And `vercel.json` declares no crons and README documents the hourly cron-job.org GET job for `/api/cron/reconcile` with the bearer secret

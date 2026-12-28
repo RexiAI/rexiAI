@@ -19,8 +19,8 @@ This task list and `20-acceptance/` are the only inputs the Builder may reason f
 | `/api/quiz-noencaja` | POST | Same header and atomic write contract, enqueues only `email.operator`, returns `202 { event_id }`. |
 | `/api/cal-webhook` | POST | Validates HMAC when configured, persists the Cal.com event and applies the booking state machine in one transaction, returns `200 { ok: true }` only after commit. |
 | `/api/submissions/:id` | GET | Per-channel delivery state and traceability for one `event_id`; never returns payload, PII, tokens or provider bodies. |
-| `/api/cron/outbox` | GET | Vercel Cron entry point (`CRON_SECRET`), claims and processes one outbox batch. |
-| `/api/cron/reconcile` | GET | Vercel Cron entry point (`CRON_SECRET`), reconciles recent Cal.com bookings and recovers stuck outbox work. |
+| `/api/cron/outbox` | GET | cron-job.org entry point (`CRON_SECRET`), claims and processes one outbox batch every minute. |
+| `/api/cron/reconcile` | GET | cron-job.org entry point (`CRON_SECRET`), reconciles recent Cal.com bookings and recovers stuck outbox work hourly. |
 
 **Canonical event ids.**
 
@@ -142,7 +142,7 @@ Scenarios: `20-acceptance/AC-034-06-outbox-worker.md`
 
 ## Task 7 — Cron endpoint for the outbox worker
 
-Scope: `api/cron/outbox.ts`, `vercel.json` cron entry, local dev route if needed.
+Scope: `api/cron/outbox.ts`, README scheduler runbook, local dev route if needed. Vercel Hobby forbids subdaily crons; scheduling is external in cron-job.org.
 
 Acceptance criteria:
 
@@ -150,7 +150,7 @@ Acceptance criteria:
 - `CRON_SECRET` unset or blank returns `503 CRON_NOT_CONFIGURED`; nothing is claimed or processed.
 - Missing or wrong Authorization header returns `401 UNAUTHORIZED`; nothing is claimed or processed. Comparison is constant-time.
 - Non-GET returns `405 METHOD_NOT_ALLOWED`.
-- `vercel.json` declares a cron entry for `/api/cron/outbox` with schedule `* * * * *`; store unconfigured returns `503 DELIVERY_STORE_NOT_CONFIGURED`.
+- `vercel.json` declares no crons (deployable on Hobby); README documents the cron-job.org GET job for `/api/cron/outbox` every minute with `Authorization: Bearer <secret>` and the closed-store `503 DELIVERY_STORE_NOT_CONFIGURED` behavior.
 
 Scenarios: `20-acceptance/AC-034-07-worker-cron.md`
 
@@ -232,7 +232,7 @@ Scenarios: `20-acceptance/AC-034-12-booking-state-machine.md`
 
 ## Task 13 — Cal.com reconciliation sweep and stuck-outbox recovery
 
-Scope: `api/_lib/delivery/calReconciliation.ts`, `api/cron/reconcile.ts`, `vercel.json` cron entry.
+Scope: `api/_lib/delivery/calReconciliation.ts`, `api/cron/reconcile.ts`, README scheduler runbook. Scheduling is external in cron-job.org; no Vercel cron entry.
 
 Acceptance criteria:
 
@@ -240,7 +240,7 @@ Acceptance criteria:
 - For each remote booking it compares `id` (Booking UID), `start` and `status` with local `booking_state`: a missing local booking is fed through the same state machine as a synthetic event (`BOOKING_CANCELLED` when remote status is cancelled, else `BOOKING_CREATED`) with a deterministic reconciliation event id and `source_created_at = now`; a status/start mismatch is fed as a synthetic `BOOKING_CANCELLED` or `BOOKING_RESCHEDULED`; a match produces no event, job or transition.
 - Running the sweep twice with unchanged remote data performs no new event, transition or job on the second run.
 - `releaseExpiredLeases(now)` / stuck-outbox recovery returns expired `leased` jobs to the claimable path under the same attempts/backoff/dead-letter policy and reports the released count.
-- `GET /api/cron/reconcile` uses the same `CRON_SECRET` guard as `/api/cron/outbox` (`503 CRON_NOT_CONFIGURED`, `401 UNAUTHORIZED`, `405` on non-GET), returns `200 { reconciled, enqueued, released }` with no PII, returns `503 CALENDAR_NOT_CONFIGURED` when calendar config is absent and `502 CALENDAR_UPSTREAM_ERROR` on upstream failure, and `vercel.json` declares its cron entry.
+- `GET /api/cron/reconcile` uses the same `CRON_SECRET` guard as `/api/cron/outbox` (`503 CRON_NOT_CONFIGURED`, `401 UNAUTHORIZED`, `405` on non-GET), returns `200 { reconciled, enqueued, released }` with no PII, returns `503 CALENDAR_NOT_CONFIGURED` when calendar config is absent and `502 CALENDAR_UPSTREAM_ERROR` on upstream failure, and `vercel.json` declares no crons; README documents the hourly cron-job.org GET job for `/api/cron/reconcile` with the same bearer secret.
 
 Scenarios: `20-acceptance/AC-034-13-cal-reconciliation.md`
 

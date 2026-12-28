@@ -25,7 +25,8 @@ When the handler runs
 Then the response status is `405` with `error.code = 'METHOD_NOT_ALLOWED'`
 And no job is claimed or processed
 
-## AC-034-41 — Cron entry is declared and missing store fails closed
-Given `vercel.json` is inspected
-Then it declares a cron entry for `/api/cron/outbox` with schedule `* * * * *`
+## AC-034-41 — External scheduler contract is documented and missing store fails closed
+Given `vercel.json` and `README.md` are inspected
+Then `vercel.json` declares no crons (Hobby cannot schedule subdaily)
+And README documents the free cron-job.org GET job for `/api/cron/outbox` every minute with `Authorization: Bearer <CRON_SECRET>`
 And given `DATABASE_URL` is unset, a valid authenticated GET returns `503` with `error.code = 'DELIVERY_STORE_NOT_CONFIGURED'` and processes nothing

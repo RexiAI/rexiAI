@@ -120,12 +120,14 @@ describe('AC-034 Task 7 — cron endpoint for the outbox worker', () => {
     expect(job?.status).toBe('pending')
   })
 
-  it('AC-034-41: vercel.json declares the cron and a missing store fails closed', async () => {
+  it('AC-034-41: Hobby-deployable config delegates schedule to cron-job.org and a missing store fails closed', async () => {
     const vercel = JSON.parse(readFileSync(resolve(process.cwd(), 'vercel.json'), 'utf8')) as {
       crons?: Array<{ path: string; schedule: string }>
     }
-    const entry = vercel.crons?.find((cron) => cron.path === '/api/cron/outbox')
-    expect(entry).toEqual({ path: '/api/cron/outbox', schedule: '* * * * *' })
+    expect(vercel.crons ?? []).toEqual([])
+    const readme = readFileSync(resolve(process.cwd(), 'README.md'), 'utf8')
+    expect(readme).toContain('cron-job.org')
+    expect(readme).toContain('/api/cron/outbox')
 
     process.env.CRON_SECRET = SECRET
     delete process.env.DATABASE_URL
