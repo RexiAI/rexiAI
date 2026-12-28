@@ -1,39 +1,50 @@
+import { sendError } from './_lib/delivery/http.js'
+import { ingestQuizSubmission } from './_lib/delivery/ingestQuiz.js'
+import {
+  readSubmission,
+  resolveStore,
+  respondWithIngest,
+  type DeliveryHttpDeps,
+} from './_lib/delivery/quizHttp.js'
 import type { ApiRequest, ApiResponse } from './_lib/httpTypes.js'
-import { sendMetaCapiRegistration } from './_lib/quiz/metaCapi.js'
 import { parseQuizSubmit } from './_lib/quiz/parseQuizSubmit.js'
-import { buildQuizOperatorEmail } from './_lib/quiz/quizEmailBody.js'
-import { readResendConfig, sendQuizResendEmail } from './_lib/quiz/resendEmail.js'
+import { requireMethod } from './_lib/routeGuards.js'
+
+const POST_ONLY = ['POST']
 
 export async function handleQuizSubmit(
   req: ApiRequest,
   res: ApiResponse,
-  fetchImpl: typeof fetch = fetch
+  deps: DeliveryHttpDeps = {}
 ): Promise<void> {
-  if (req.method !== 'POST') {
-    res.status(405).json({ error: { code: 'METHOD_NOT_ALLOWED', message: 'Use POST' } })
-    return
-  }
-  const lead = parseQuizSubmit(req.body)
-  if (!lead) {
-    res.status(400).json({ error: { code: 'INVALID_PAYLOAD', message: 'Invalid quiz payload' } })
-    return
-  }
-  const config = readResendConfig()
-  if (!config) {
-    res.status(503).json({
-      error: { code: 'EMAIL_NOT_CONFIGURED', message: 'Email delivery is not configured' },
+  if (!requireMethod(req, res, POST_ONLY)) return
+  const parsed = readSubmission({
+    req,
+    res,
+    parse: parseQuizSubmit,
+    invalidMessage: 'Invalid quiz payload',
+  })
+  if (!parsed) return
+  const store = resolveStore(deps)
+  if (!store) {
+    sendError({
+      res,
+      status: 503,
+      code: 'DELIVERY_STORE_NOT_CONFIGURED',
+      message: 'Delivery store is not configured',
     })
     return
   }
-  const emailSent = await sendQuizResendEmail(buildQuizOperatorEmail(lead), config, fetchImpl)
-  if (!emailSent) {
-    res
-      .status(502)
-      .json({ error: { code: 'EMAIL_ERROR', message: 'Failed to deliver quiz notification' } })
-    return
-  }
-  const capiSent = await sendMetaCapiRegistration(lead, fetchImpl)
-  res.status(200).json({ ok: true, capiSent })
+  await respondWithIngest({
+    res,
+    run: () =>
+      ingestQuizSubmission({
+        store,
+        idempotencyKey: parsed.key,
+        lead: parsed.payload,
+        now: deps.now,
+      }),
+  })
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {

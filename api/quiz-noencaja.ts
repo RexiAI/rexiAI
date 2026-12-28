@@ -1,39 +1,50 @@
+import { sendError } from './_lib/delivery/http.js'
+import { ingestNoEncajaSubmission } from './_lib/delivery/ingestNoEncaja.js'
+import {
+  readSubmission,
+  resolveStore,
+  respondWithIngest,
+  type DeliveryHttpDeps,
+} from './_lib/delivery/quizHttp.js'
 import type { ApiRequest, ApiResponse } from './_lib/httpTypes.js'
 import { parseNoEncajaSubmit } from './_lib/quiz/parseQuizSubmit.js'
-import { buildNoEncajaOperatorEmail } from './_lib/quiz/quizEmailBody.js'
-import { readResendConfig, sendQuizResendEmail } from './_lib/quiz/resendEmail.js'
+import { requireMethod } from './_lib/routeGuards.js'
+
+const POST_ONLY = ['POST']
 
 export async function handleQuizNoEncaja(
   req: ApiRequest,
   res: ApiResponse,
-  fetchImpl: typeof fetch = fetch
+  deps: DeliveryHttpDeps = {}
 ): Promise<void> {
-  if (req.method !== 'POST') {
-    res.status(405).json({ error: { code: 'METHOD_NOT_ALLOWED', message: 'Use POST' } })
-    return
-  }
-  const lead = parseNoEncajaSubmit(req.body)
-  if (!lead) {
-    res
-      .status(400)
-      .json({ error: { code: 'INVALID_PAYLOAD', message: 'Invalid follow-up payload' } })
-    return
-  }
-  const config = readResendConfig()
-  if (!config) {
-    res.status(503).json({
-      error: { code: 'EMAIL_NOT_CONFIGURED', message: 'Email delivery is not configured' },
+  if (!requireMethod(req, res, POST_ONLY)) return
+  const parsed = readSubmission({
+    req,
+    res,
+    parse: parseNoEncajaSubmit,
+    invalidMessage: 'Invalid follow-up payload',
+  })
+  if (!parsed) return
+  const store = resolveStore(deps)
+  if (!store) {
+    sendError({
+      res,
+      status: 503,
+      code: 'DELIVERY_STORE_NOT_CONFIGURED',
+      message: 'Delivery store is not configured',
     })
     return
   }
-  const emailSent = await sendQuizResendEmail(buildNoEncajaOperatorEmail(lead), config, fetchImpl)
-  if (!emailSent) {
-    res
-      .status(502)
-      .json({ error: { code: 'EMAIL_ERROR', message: 'Failed to deliver follow-up notification' } })
-    return
-  }
-  res.status(200).json({ ok: true })
+  await respondWithIngest({
+    res,
+    run: () =>
+      ingestNoEncajaSubmission({
+        store,
+        idempotencyKey: parsed.key,
+        lead: parsed.payload,
+        now: deps.now,
+      }),
+  })
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {

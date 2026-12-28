@@ -1,8 +1,10 @@
 import { hasMarketingConsent } from '../domain/cookieConsent'
+import { createIdempotencyKey } from '../domain/idempotencyKey'
 import type { RolValue } from '../domain/quizQuestions'
 import { evaluateQuiz, type QuizAnswers } from '../domain/quizScoring'
 import { buildStoredQuizResult, saveQuizResult } from '../domain/quizStorage'
 import { readAttribution, readMetaCookies } from '../domain/quizTracking'
+import type { QuizLocale } from '../domain/quizTypes'
 import { formatInternationalPhone, type ContactFormValues } from '../domain/quizValidation'
 import { buildQuizWebhookPayload, postWebhook } from '../domain/quizWebhook'
 
@@ -12,6 +14,8 @@ export interface QuizSubmission {
   entornoOtro: string
   contact: ContactFormValues
   webhookUrl?: string
+  locale?: QuizLocale
+  idempotencyKey?: string
 }
 
 export const INITIAL_ANSWERS: QuizAnswers = {
@@ -48,7 +52,20 @@ export function previewRequiresPhone(
   return evaluateQuiz(answers, rol || 'yo', entornoOtro).encaja
 }
 
-export async function persistAndDispatchQuiz(sub: QuizSubmission): Promise<void> {
+function currentEventSourceUrl(): string {
+  if (typeof window === 'undefined') return ''
+  return window.location.href
+}
+
+function readConsentMetaCookies() {
+  const attribution = readAttribution()
+  const metaCookies = hasMarketingConsent()
+    ? readMetaCookies(document.cookie || '', attribution.fbclid)
+    : { fbp: '', fbc: '' }
+  return { attribution, metaCookies }
+}
+
+export async function persistAndDispatchQuiz(sub: QuizSubmission): Promise<boolean> {
   const evaluation = evaluateQuiz(sub.answers, sub.rol, sub.entornoOtro)
   const contactSummary = {
     nombre: sub.contact.nombre.trim(),
@@ -57,10 +74,7 @@ export async function persistAndDispatchQuiz(sub: QuizSubmission): Promise<void>
     telefono: formatInternationalPhone(sub.contact.phonePrefix, sub.contact.phoneNumber),
   }
   saveQuizResult(buildStoredQuizResult(evaluation, sub.answers, sub.rol, contactSummary))
-  const attribution = readAttribution()
-  const metaCookies = hasMarketingConsent()
-    ? readMetaCookies(document.cookie || '', attribution.fbclid)
-    : { fbp: '', fbc: '' }
+  const { attribution, metaCookies } = readConsentMetaCookies()
   const payload = buildQuizWebhookPayload({
     answers: sub.answers,
     rol: sub.rol,
@@ -68,7 +82,9 @@ export async function persistAndDispatchQuiz(sub: QuizSubmission): Promise<void>
     contact: contactSummary,
     attribution,
     metaCookies,
-    eventSourceUrl: window.location?.href ?? '',
+    eventSourceUrl: currentEventSourceUrl(),
+    locale: sub.locale === 'en' ? 'en' : 'es',
   })
-  await postWebhook(resolveWebhookUrl(sub.webhookUrl), payload)
+  const idempotencyKey = sub.idempotencyKey ?? createIdempotencyKey()
+  return postWebhook(resolveWebhookUrl(sub.webhookUrl), payload, { idempotencyKey })
 }
