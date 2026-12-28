@@ -258,7 +258,8 @@ describe('AC-034 Task 15 — environment, documentation and Make retirement', ()
       for (const file of productionFiles) {
         const content = readFileSync(file, 'utf8')
         expect(content, file).not.toMatch(/ghp_|github_pat_|sk-[A-Za-z0-9]{20,}|AKIA/)
-        expect(content, file).not.toMatch(/https:\/\/hooks\.(slack|zapier)\.com\//)
+        expect(content, file).not.toContain('hooks.slack.com')
+        expect(content, file).not.toContain('hooks.zapier.com')
       }
     }
   )
