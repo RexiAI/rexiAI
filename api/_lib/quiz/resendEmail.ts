@@ -1,3 +1,6 @@
+import type { DeliveryOutcome } from '../delivery/outboxPolicy.js'
+import { classifyHttpStatus, responseStatus } from '../delivery/statusCodes.js'
+
 import type { RenderedEmail } from './quizEmailBody.js'
 
 const RESEND_API_URL = 'https://api.resend.com/emails'
@@ -13,6 +16,7 @@ export interface ResendConfig {
 
 export interface ResendSendOptions {
   to: string
+  idempotencyKey?: string
   fetchImpl?: typeof fetch
 }
 
@@ -55,11 +59,41 @@ function buildResendPayload(
   return payload
 }
 
-async function reportFailure(response: Response): Promise<false> {
-  const detail = typeof response.text === 'function' ? await response.text().catch(() => '') : ''
-  // eslint-disable-next-line no-console
-  console.error(`[quiz-email] Resend HTTP ${response.status}: ${detail.slice(0, 300)}`)
-  return false
+function buildHeaders(config: ResendConfig, idempotencyKey?: string): Record<string, string> {
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${config.apiKey}`,
+    'Content-Type': 'application/json',
+  }
+  if (idempotencyKey) {
+    headers['Idempotency-Key'] = idempotencyKey
+  }
+  return headers
+}
+
+/**
+ * Sends one email and returns a classified outcome. Logs carry only the HTTP
+ * status code — never the recipient, body, API key or provider response body.
+ */
+export async function sendResendClassified(
+  email: RenderedEmail,
+  config: ResendConfig,
+  options: ResendSendOptions
+): Promise<DeliveryOutcome> {
+  const fetchImpl = options.fetchImpl ?? fetch
+  try {
+    const response = await fetchImpl(RESEND_API_URL, {
+      method: 'POST',
+      headers: buildHeaders(config, options.idempotencyKey),
+      body: JSON.stringify(buildResendPayload(email, options.to, config.from)),
+    })
+    if (response.ok) return { ok: true }
+    const status = responseStatus(response)
+    // eslint-disable-next-line no-console
+    console.error(`[quiz-email] Resend HTTP ${status}`)
+    return classifyHttpStatus(status)
+  } catch {
+    return { ok: false, classification: 'transient', code: 'NETWORK' }
+  }
 }
 
 export async function sendResendEmail(
@@ -67,19 +101,6 @@ export async function sendResendEmail(
   config: ResendConfig,
   options: ResendSendOptions
 ): Promise<boolean> {
-  const fetchImpl = options.fetchImpl ?? fetch
-  try {
-    const response = await fetchImpl(RESEND_API_URL, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${config.apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(buildResendPayload(email, options.to, config.from)),
-    })
-    if (!response.ok) return reportFailure(response)
-    return true
-  } catch {
-    return false
-  }
+  const outcome = await sendResendClassified(email, config, options)
+  return outcome.ok
 }

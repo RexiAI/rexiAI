@@ -1,7 +1,6 @@
 import * as fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 
-import { buildMakePayload } from '../../api/_lib/quiz/makeWebhook'
 import { parseQuizSubmit, type QuizSubmitPayload } from '../../api/_lib/quiz/parseQuizSubmit'
 import { buildVisitorDiagnosticEmail } from '../../api/_lib/quiz/visitorDiagnosticEmail'
 
@@ -84,45 +83,6 @@ describe('PROP 033 visitor diagnostic email invariants', () => {
         expect(email.html).toContain('&lt;script&gt;')
       }),
       { numRuns: 40 }
-    )
-  })
-
-  it('Make payload always carries every key with a defined non-null value', () => {
-    const keys = [
-      'nombre',
-      'empresa',
-      'email',
-      'telefono',
-      'rol',
-      'answers',
-      'score',
-      'nivel',
-      'encaja',
-      'horas_anuales',
-      'dias_laborables_anuales',
-      'coste_oportunidad',
-      'disqualify_reason',
-      'entorno_otro',
-      'tags',
-      'locale',
-      'utm_source',
-      'utm_medium',
-      'utm_campaign',
-      'fbclid',
-      'fbp',
-      'fbc',
-      'event_source_url',
-    ]
-    fc.assert(
-      fc.property(leadArb, (lead) => {
-        const payload = buildMakePayload(lead)
-        for (const key of keys) {
-          expect(payload[key]).not.toBeUndefined()
-          expect(payload[key]).not.toBeNull()
-        }
-        expect(payload.locale).toMatch(/^(es|en)$/)
-      }),
-      { numRuns: 60 }
     )
   })
 

@@ -3,8 +3,15 @@ import type { DisqualifyReason, QuizAnswers, QuizEvaluation } from './quizScorin
 import type { QuizContactSummary } from './quizStorage.js'
 import type { AttributionData, MetaCookies } from './quizTracking.js'
 import type { QuizLocale } from './quizTypes.js'
+import {
+  buildWebhookRequestInit,
+  isSuccessResponse,
+  normalizeTargetUrl,
+  resolveWebhookOptions,
+  type PostWebhookOptions,
+} from './webhookRequest.js'
 
-export const DEFAULT_WEBHOOK_TIMEOUT_MS = 4000
+export { DEFAULT_WEBHOOK_TIMEOUT_MS, type PostWebhookOptions } from './webhookRequest.js'
 
 export interface QuizWebhookInput {
   readonly answers: QuizAnswers
@@ -87,55 +94,17 @@ export function buildNoEncajaWebhookPayload(input: NoEncajaWebhookInput): Record
   }
 }
 
-function createTimeoutSignal(timeoutMs: number): AbortSignal | undefined {
-  if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
-    return AbortSignal.timeout(timeoutMs)
-  }
-  return undefined
-}
-
-export interface PostWebhookOptions {
-  readonly fetchImpl?: typeof fetch
-  readonly timeoutMs?: number
-}
-
-function buildWebhookRequestInit(payload: Record<string, unknown>, timeoutMs: number): RequestInit {
-  const signal = createTimeoutSignal(timeoutMs)
-  return {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-    ...(signal ? { signal } : {}),
-  }
-}
-
-function normalizeTargetUrl(url: string | undefined): string {
-  return typeof url === 'string' ? url.trim() : ''
-}
-
-function resolveWebhookOptions(options?: PostWebhookOptions): {
-  fetchImpl: typeof fetch
-  timeoutMs: number
-} {
-  return {
-    fetchImpl: options?.fetchImpl ?? fetch,
-    timeoutMs: options?.timeoutMs ?? DEFAULT_WEBHOOK_TIMEOUT_MS,
-  }
-}
-
 export async function postWebhook(
   url: string | undefined,
   payload: Record<string, unknown>,
   options?: PostWebhookOptions
 ): Promise<boolean> {
   const target = normalizeTargetUrl(url)
-  if (!target) {
-    return false
-  }
-  const { fetchImpl, timeoutMs } = resolveWebhookOptions(options)
+  if (!target) return false
+  const resolved = resolveWebhookOptions(options)
   try {
-    const response = await fetchImpl(target, buildWebhookRequestInit(payload, timeoutMs))
-    return response.ok
+    const response = await resolved.fetchImpl(target, buildWebhookRequestInit(payload, resolved))
+    return isSuccessResponse(response)
   } catch {
     return false
   }

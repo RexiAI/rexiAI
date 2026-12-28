@@ -21,7 +21,12 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ],
+  "crons": [
+    { "path": "/api/cron/outbox", "schedule": "* * * * *" },
+    { "path": "/api/cron/reconcile", "schedule": "0 * * * *" }
+  ],
   "rewrites": [
+    { "source": "/api/submissions/:id", "destination": "/api/submissions?id=:id" },
     { "source": "/api/admin/:path*", "destination": "/api/admin?route=:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
