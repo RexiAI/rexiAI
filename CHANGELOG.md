@@ -1,3 +1,10 @@
+# [1.30.0](https://github.com/RexiAI/rexiAI/compare/v1.29.0...v1.30.0) (2026-12-29)
+
+
+### Features
+
+* **036:** quiz de ciberseguridad para RexiAI ([#172](https://github.com/RexiAI/rexiAI/issues/172)) ([92e79b4](https://github.com/RexiAI/rexiAI/commit/92e79b47144102faaa6e72131a8e2a38de22c801))
+
 # [1.29.0](https://github.com/RexiAI/rexiAI/compare/v1.28.0...v1.29.0) (2026-12-29)
 
 
