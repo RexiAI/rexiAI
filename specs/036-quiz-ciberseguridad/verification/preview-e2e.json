@@ -1,0 +1,280 @@
+{
+  "results": [
+    {
+      "name": "M365-mobile hero visible and cybersecurity copy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-mobile no old cost copy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-mobile no role field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-mobile Q1 has four options",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-mobile no horizontal overflow at quiz",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "M365-mobile Q2 present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-mobile form copy no money",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-mobile form has no role",
+      "ok": true,
+      "detail": "controls=5"
+    },
+    {
+      "name": "M365-mobile result shows exposure score",
+      "ok": true,
+      "detail": "Índice de exposición: 98/100 · Exposición crítica"
+    },
+    {
+      "name": "M365-mobile result says exposure level",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-mobile result no euro/hours",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-mobile result calendar visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-mobile result calendar interactive",
+      "ok": true,
+      "detail": "buttons=46 src=https://app.cal.com/daniel-bueno-pacheco/diagnostico-rexi-ai/embed?layout=month_"
+    },
+    {
+      "name": "M365-mobile calendar linkReady/visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-mobile no horizontal overflow at result",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "M365-mobile webhook sent once",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "M365-mobile no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-desktop hero visible and cybersecurity copy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-desktop no old cost copy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-desktop no role field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-desktop Q1 has four options",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-desktop no horizontal overflow at quiz",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "M365-desktop Q2 present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-desktop form copy no money",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-desktop form has no role",
+      "ok": true,
+      "detail": "controls=5"
+    },
+    {
+      "name": "M365-desktop result shows exposure score",
+      "ok": true,
+      "detail": "Índice de exposición: 98/100 · Exposición crítica"
+    },
+    {
+      "name": "M365-desktop result says exposure level",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-desktop result no euro/hours",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-desktop result calendar visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-desktop result calendar interactive",
+      "ok": true,
+      "detail": "buttons=46 src=https://app.cal.com/daniel-bueno-pacheco/diagnostico-rexi-ai/embed?layout=month_"
+    },
+    {
+      "name": "M365-desktop calendar linkReady/visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M365-desktop no horizontal overflow at result",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "M365-desktop webhook sent once",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "M365-desktop no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Google-desktop hero visible and cybersecurity copy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Google-desktop no old cost copy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Google-desktop no role field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Google-desktop Q1 has four options",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Google-desktop no horizontal overflow at quiz",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "Google-desktop Q2 present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Google-desktop form copy no money",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Google-desktop form has no role",
+      "ok": true,
+      "detail": "controls=5"
+    },
+    {
+      "name": "Google-desktop result shows exposure score",
+      "ok": true,
+      "detail": "Índice de exposición: 90/100 · Exposición crítica"
+    },
+    {
+      "name": "Google-desktop result says exposure level",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Google-desktop result no euro/hours",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Google-desktop result calendar visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Google-desktop result calendar interactive",
+      "ok": true,
+      "detail": "buttons=46 src=https://app.cal.com/daniel-bueno-pacheco/diagnostico-rexi-ai/embed?layout=month_"
+    },
+    {
+      "name": "Google-desktop calendar linkReady/visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Google-desktop no horizontal overflow at result",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "Google-desktop webhook sent once",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "Google-desktop no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "otro exit screen shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "otro exit form hidden and no webhook",
+      "ok": true,
+      "detail": "webhook=0"
+    },
+    {
+      "name": "otro exit no result stored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "otro exit back returns Q1",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "failed": 0
+}
