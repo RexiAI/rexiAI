@@ -119,7 +119,7 @@ export function mockCal(): CalMock {
 }
 
 export function calEvents(calls: unknown[][]): unknown[][] {
-  return calls.filter((call) => call[0] === 'on' || call[0] === 'inline' || call[0] === 'prefill')
+  return calls.filter((call) => call[0] === 'on' || call[0] === 'inline')
 }
 
 export function fbqEvents(spy: ReturnType<typeof import('vitest').vi.fn>): unknown[][] {

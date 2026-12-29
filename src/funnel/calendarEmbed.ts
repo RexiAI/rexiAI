@@ -25,6 +25,8 @@ export interface CalendarHandlers {
 interface CalCallable {
   (...args: unknown[]): void
   q?: unknown[][]
+  ns?: Record<string, CalCallable>
+  loaded?: boolean
 }
 
 interface CalWindow {
@@ -92,11 +94,28 @@ function ensureCal(): CalCallable {
   if (typeof host.Cal === 'function') {
     return host.Cal
   }
-  const queue: unknown[][] = []
-  const cal: CalCallable = (...args: unknown[]) => {
-    queue.push(args)
-  }
-  cal.q = queue
+  const cal = ((...args: unknown[]) => {
+    if (!cal.loaded) {
+      cal.loaded = true
+      cal.ns = cal.ns ?? {}
+      ensureCalScript()
+    }
+    const [command, namespace] = args
+    if (command === 'init' && typeof namespace === 'string') {
+      const api = ((...apiArgs: unknown[]) => {
+        api.q?.push(apiArgs)
+      }) as CalCallable
+      api.q = []
+      cal.ns![namespace] = cal.ns![namespace] ?? api
+      cal.ns![namespace].q!.push(args)
+      cal.q!.push(['initNamespace', namespace])
+      return
+    }
+    cal.q!.push(args)
+  }) as CalCallable
+  cal.q = []
+  cal.ns = {}
+  cal.loaded = false
   host.Cal = cal
   return cal
 }
@@ -115,7 +134,6 @@ export function mountCalendarEmbed(input: {
   readonly config: CalendarConfig
   readonly handlers: CalendarHandlers
 }): void {
-  const preexisting = typeof calWindow().Cal === 'function'
   const cal = ensureCal()
   const { config, handlers } = input
   cal('init', { origin: 'https://cal.com' })
@@ -124,7 +142,6 @@ export function mountCalendarEmbed(input: {
     calLink: config.calLink,
     config: { layout: 'month_view', ...config.prefill },
   })
-  cal('prefill', config.prefill)
   cal('on', { action: 'linkReady', callback: handlers.onLinkReady })
   cal('on', { action: 'linkFailed', callback: handlers.onLinkFailed })
   cal('on', {
@@ -136,7 +153,4 @@ export function mountCalendarEmbed(input: {
       }
     },
   })
-  if (!preexisting) {
-    ensureCalScript()
-  }
 }

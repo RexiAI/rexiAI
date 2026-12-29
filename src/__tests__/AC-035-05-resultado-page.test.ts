@@ -114,12 +114,7 @@ describe('AC-035 Task 5 — página resultado.html', () => {
     expect(config.name).toBe('Marta Ruiz')
     expect(config.email).toBe('marta@norte.es')
     expect(config.attendeePhoneNumber).toBe('+34611222333')
-    const prefill = cal.calls.find((call) => call[0] === 'prefill')?.[1] as Record<string, unknown>
-    expect(prefill).toEqual({
-      name: 'Marta Ruiz',
-      email: 'marta@norte.es',
-      attendeePhoneNumber: '+34611222333',
-    })
+    expect(cal.calls.some((call) => call[0] === 'prefill')).toBe(false)
   })
 
   it('AC-035-28 — eventos de la rama encaja', () => {
