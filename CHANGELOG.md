@@ -1,3 +1,10 @@
+# [1.29.0](https://github.com/RexiAI/rexiAI/compare/v1.28.0...v1.29.0) (2026-12-29)
+
+
+### Features
+
+* **035:** migrar embudo quiz a plantilla IA Founders ([#171](https://github.com/RexiAI/rexiAI/issues/171)) ([7792a87](https://github.com/RexiAI/rexiAI/commit/7792a87736fe4eccfb940c8c6b2ed54bfacdf3a3))
+
 # [1.28.0](https://github.com/RexiAI/rexiAI/compare/v1.27.0...v1.28.0) (2026-12-28)
 
 
