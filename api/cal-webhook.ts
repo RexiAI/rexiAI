@@ -42,7 +42,7 @@ function validateRequest(req: ApiRequest, res: ApiResponse): NormalizedCalEvent 
     })
     return null
   }
-  const rawBody = req.bodyRaw ?? ''
+  const rawBody = req.bodyRaw ?? (req.body === undefined ? '' : JSON.stringify(req.body))
   const provided = headerValue(req, 'x-cal-signature-256')
   if (!signatureValid(secret, rawBody, provided)) {
     sendError({ res, status: 401, code: 'INVALID_SIGNATURE', message: 'Invalid signature' })
