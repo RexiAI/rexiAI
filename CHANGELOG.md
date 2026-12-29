@@ -1,3 +1,10 @@
+# [1.31.0](https://github.com/RexiAI/rexiAI/compare/v1.30.0...v1.31.0) (2026-12-29)
+
+
+### Features
+
+* **037-quiz-bilingual-modern-ux:** implement 037-quiz-bilingual-modern-ux ([#173](https://github.com/RexiAI/rexiAI/issues/173)) ([3475707](https://github.com/RexiAI/rexiAI/commit/34757073d094038cd61914e4fc353828f9c826b9))
+
 # [1.30.0](https://github.com/RexiAI/rexiAI/compare/v1.29.0...v1.30.0) (2026-12-29)
 
 
