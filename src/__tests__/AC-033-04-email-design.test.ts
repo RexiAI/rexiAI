@@ -8,14 +8,16 @@ const BASE_BODY = {
   empresa: 'Acme SL',
   email: 'ana@acme.es',
   telefono: '+34 600 123 456',
-  rol: 'yo',
   score: 95,
   encaja: true,
   nivel: 'critico',
-  horas_anuales: 576,
-  dias_laborables_anuales: 72,
-  coste_oportunidad: 28800,
-  answers: { entorno: 'm365', empleados: '50_150' },
+  answers: {
+    entorno: 'm365',
+    ia_confidencial: 'sin_controles',
+    normativa_brechas: 'exigencia_normativa',
+    empleados: '50_150',
+    urgencia: 'cuanto-antes',
+  },
   locale: 'es',
 }
 
@@ -65,46 +67,39 @@ describe('AC-033 Task 4 — Visitor diagnostic email HTML/text layout and design
     expect(html).toMatch(/no una auditoría/i)
   })
 
-  it('AC-033-20: highlight box shows the cost label, euro figure and bold annual hours', () => {
+  it('AC-033-20: highlight box shows exposure index and risk level, not cost or hours', () => {
     const { html } = buildVisitorDiagnosticEmail(makeLead())
 
     expect(html).toContain('#1B2333')
-    expect(html).toContain('COSTE DE OPORTUNIDAD ANUAL')
-    expect(html).toContain('28.800 €')
-    expect(html).toMatch(/<strong>576<\/strong>/)
+    expect(html).toContain('ÍNDICE DE EXPOSICIÓN')
+    expect(html).toContain('95/100')
+    expect(html).toMatch(/<strong>Riesgo crítico<\/strong>/)
+    expect(html).not.toMatch(/€|COSTE DE OPORTUNIDAD|Horas manuales|Días laborables/)
     expect(html.match(/#1B2333/g)).toHaveLength(1)
   })
 
-  it('AC-033-21: summary rows show level, score and localized result indicators', () => {
+  it('AC-033-21: summary rows show level, score and localized indicators', () => {
     const es = buildVisitorDiagnosticEmail(makeLead()).html
     expect(es).toContain('Nivel')
     expect(es).toContain('Riesgo crítico')
-    expect(es).toContain('95')
-    for (const indicator of [
-      'COSTE DE OPORTUNIDAD ANUAL',
-      'Horas manuales perdidas al año',
-      'Días laborables equivalentes',
-      'Índice de exposición',
-    ]) {
+    expect(es).toContain('95/100')
+    for (const indicator of ['ÍNDICE DE EXPOSICIÓN', 'Puntuación']) {
       expect(es).toContain(indicator)
     }
     expect(es).toContain('exposición crítica')
+    expect(es).not.toMatch(/COSTE DE OPORTUNIDAD|Horas manuales|Días laborables/)
 
     const en = buildVisitorDiagnosticEmail(makeLead({ locale: 'en' })).html
     expect(en).toContain('Level')
     expect(en).toContain('Critical risk')
-    for (const indicator of [
-      'ANNUAL OPPORTUNITY COST',
-      'Manual hours lost per year',
-      'Equivalent working days',
-      'Exposure index',
-    ]) {
+    for (const indicator of ['EXPOSURE INDEX', 'Score']) {
       expect(en).toContain(indicator)
     }
     expect(en).toContain('critical exposure')
+    expect(en).not.toMatch(/ANNUAL OPPORTUNITY COST|Manual hours|Equivalent working days/)
 
     const notQualified = buildVisitorDiagnosticEmail(
-      makeLead({ encaja: false, nivel: 'no_encaja', coste_oportunidad: 0 })
+      makeLead({ encaja: false, nivel: 'no_encaja', score: 0 })
     ).html
     expect(notQualified).toContain('prioridad DLP parece baja')
   })
@@ -135,9 +130,10 @@ describe('AC-033 Task 4 — Visitor diagnostic email HTML/text layout and design
     expect(first.html).toContain(first.preheader!)
     expect(first.html).toMatch(/display: ?none[^>]*>/)
     expect(first.text.length).toBeGreaterThan(0)
-    for (const metric of ['28.800 €', '576', '72', '95']) {
-      expect(first.text).toContain(metric)
+    for (const detail of ['95/100', 'Riesgo crítico', 'ÍNDICE DE EXPOSICIÓN']) {
+      expect(first.text).toContain(detail)
     }
+    expect(first.text).not.toMatch(/€|COSTE DE OPORTUNIDAD|Horas manuales/)
     expect(first.html).not.toContain('—')
     expect(first.text).not.toContain('—')
     expect(second.subject).toBe(first.subject)

@@ -85,8 +85,6 @@ function showQualified(result: FunnelStoredResult, options: ResultadoPageOptions
   if (result.conFecha) {
     evento('VeCalendario', {
       content_name: RESULTADO_COPY.eventoCalendarioContent,
-      value: result.costeTotal,
-      currency: 'EUR',
     })
   } else {
     evento('ResultadoSinFecha')

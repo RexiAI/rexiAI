@@ -1,5 +1,3 @@
-import { formatEuroAmount } from '../../../src/domain/quizFormat.js'
-
 import type { QuizSubmitPayload } from './parseQuizSubmit.js'
 import type { RenderedEmail } from './quizEmailBody.js'
 import { readCompanyReplyEmail } from './resendEmail.js'
@@ -14,7 +12,8 @@ import {
 import type { VisitorEmailModel } from './visitorDiagnosticModel.js'
 import { renderVisitorText } from './visitorDiagnosticText.js'
 
-type ReasonKey = 'menos_20_empleados' | 'entorno_sin_especificar' | 'default'
+type ReasonKey =
+  'menos_20_empleados' | 'entorno_no_soportado' | 'entorno_sin_especificar' | 'default'
 
 function safeNumber(value: unknown): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : 0
@@ -28,6 +27,7 @@ function buildSubject(copy: VisitorCopy, name: string): string {
 
 function reasonKey(value: string): ReasonKey {
   if (value === 'menos_20_empleados') return 'menos_20_empleados'
+  if (value === 'entorno_no_soportado') return 'entorno_no_soportado'
   if (value === 'entorno_sin_especificar') return 'entorno_sin_especificar'
   return 'default'
 }
@@ -48,18 +48,13 @@ function buildModel(lead: QuizSubmitPayload): VisitorEmailModel {
   const copy = resolveVisitorCopy(locale)
   const name = sanitizeInline(lead.nombre)
   const score = safeNumber(lead.score)
-  const cost = safeNumber(lead.costeOportunidad)
   return {
     copy,
     locale,
     name,
     levelLabel: resolveLevelLabel(lead.nivel, locale),
     score,
-    cost,
-    hours: safeNumber(lead.horasAnuales),
-    days: safeNumber(lead.diasLaborablesAnuales),
     scoreText: `${score}/100`,
-    costText: formatEuroAmount(cost),
     reading: readingFor(lead, copy, name),
     subject: buildSubject(copy, name),
     preheader: copy.preheader(name),

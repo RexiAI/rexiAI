@@ -5,7 +5,6 @@ import { readAttribution } from '../domain/quizTracking'
 import { initQuizPage } from '../funnel/quizPage'
 import { buildQuizPayload } from '../funnel/quizPayload'
 import { QUIZ_QUESTIONS, type FunnelAnswers } from '../funnel/quizQuestions'
-import { QUIZ_COPY } from '../i18n/quizCopy'
 
 import {
   bodyText,
@@ -20,19 +19,19 @@ import {
 } from './funnelTestKit'
 
 const ANSWERS: FunnelAnswers = {
-  sector: 'servicios',
-  volumen: '75-150',
-  tiempo: '10-15',
-  equipo: '50_150',
+  entorno: 'm365',
+  ia_confidencial: 'sin_controles',
+  normativa_brechas: 'exigencia_normativa',
+  empleados: '50_150',
   urgencia: '3-meses',
 }
 
 const OPTION_LABELS = [
-  'Servicios profesionales',
-  'Entre 75 y 150 veces',
-  'Entre 10 y 15 minutos',
+  'Microsoft 365 (Teams',
+  'El equipo usa IA pública',
+  'Presión normativa o de clientes',
   'Entre 50 y 150 personas',
-  'En los próximos 3 meses',
+  'En los próximos 2–3 meses',
 ]
 
 interface PageHarness {
@@ -124,14 +123,14 @@ describe('AC-035 Task 4 — página quiz.html', () => {
     setupPage()
     const h1 = h1Text()
     expect(h1.startsWith('Descubre')).toBe(true)
-    expect(h1).toContain(QUIZ_COPY.es.titleLead)
-    expect(h1).toContain(QUIZ_COPY.es.titleBold)
+    expect(h1).toContain('Descubre qué exposición tienen tus datos')
+    expect(h1).toContain('en Microsoft 365 o Google Workspace')
     const text = bodyText()
-    expect(text).toContain(QUIZ_COPY.es.eyebrow)
-    expect(text).toContain(QUIZ_COPY.es.subtitle)
+    expect(text).toContain('DIAGNÓSTICO GRATUITO DE EXPOSICIÓN DE DATOS E IA')
+    expect(text).toContain('te mostramos tu índice de exposición y los siguientes pasos')
     expect(textById('progress-text')).toContain('1 de 5')
     expect(textById('question-title')).toBe(QUIZ_QUESTIONS[0].title)
-    expect(document.querySelectorAll('.funnel-option').length).toBe(5)
+    expect(document.querySelectorAll('.funnel-option').length).toBe(4)
     expect(hiddenById('back-btn')).toBe(true)
     expect(hiddenById('question-card')).toBe(false)
 
@@ -145,7 +144,7 @@ describe('AC-035 Task 4 — página quiz.html', () => {
 
   it('AC-035-18 — filtro B2B: la salida no deja datos', () => {
     const { fetchMock, fbq } = setupPage()
-    optionButton('No tengo empresa')?.click()
+    optionButton('Otro entorno o servidores propios')?.click()
     expect(hiddenById('exit-screen')).toBe(false)
     expect(hiddenById('form-screen')).toBe(true)
     expect(hiddenById('question-card')).toBe(true)
@@ -242,13 +241,12 @@ describe('AC-035 Task 4 — página quiz.html', () => {
     expect(stored.email).toBe('marta@norte.es')
     expect(stored.phone).toBe('+34 600123456')
     expect(stored.company).toBe('Norte SA')
-    expect(stored.score).toBe(94)
+    expect(stored.score).toBe(98)
     expect(stored.encaja).toBe(true)
     expect(stored.conFecha).toBe(true)
-    expect(stored.costeTotal).toBe(52800)
-    expect(stored.horasAnio).toBe(1056)
     expect(stored.redFlags).toBe(0)
     expect(stored.orangeFlags).toBe(0)
+    expect(stored.disqualifyReason).toBe('')
     expect(typeof stored.fbp).toBe('string')
     expect(typeof stored.fbc).toBe('string')
     expect(typeof stored.fbclid).toBe('string')

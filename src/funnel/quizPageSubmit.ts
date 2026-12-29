@@ -34,9 +34,7 @@ function toStoredResult(
     score: resultado.score,
     encaja: resultado.encaja,
     conFecha: resultado.conFecha,
-    costeTotal: resultado.coste,
-    horasAnio: resultado.horasAnio,
-    hasDisqualifier: resultado.redFlags > 0,
+    hasDisqualifier: resultado.hasDisqualifier,
     redFlags: resultado.redFlags,
     orangeFlags: resultado.orangeFlags,
     fbp: meta.fbp,
@@ -45,7 +43,7 @@ function toStoredResult(
     answers: input.answers,
     nivel: resultado.nivel,
     prioridad: resultado.prioridad,
-    diasLaborables: resultado.diasLaborables,
+    disqualifyReason: resultado.disqualifyReason,
   }
 }
 

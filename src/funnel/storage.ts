@@ -12,8 +12,6 @@ export interface FunnelStoredResult {
   readonly score: number
   readonly encaja: boolean
   readonly conFecha: boolean
-  readonly costeTotal: number
-  readonly horasAnio: number
   readonly hasDisqualifier: boolean
   readonly redFlags: number
   readonly orangeFlags: number
@@ -23,7 +21,7 @@ export interface FunnelStoredResult {
   readonly answers: FunnelAnswers
   readonly nivel?: FunnelLevel
   readonly prioridad?: FunnelPriority
-  readonly diasLaborables?: number
+  readonly disqualifyReason?: string
 }
 
 export interface FunnelAppointment {

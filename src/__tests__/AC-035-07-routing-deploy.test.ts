@@ -94,7 +94,7 @@ describe('AC-035 Task 7 — rutas, build y retirada del embudo React', () => {
       .replace(/\s+/g, ' ')
       .trim()
     expect(quizHtml).toMatch(/<h1[^>]*>[^<]*<span[^>]*>Descubre/)
-    expect(quizHtml).toContain('Descubre cuánto dinero estáis perdiendo')
+    expect(quizHtml).toContain('Descubre qué exposición tienen tus datos')
   }, 120000)
 
   it('AC-035-39 — las rutas locales coinciden con producción', () => {

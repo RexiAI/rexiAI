@@ -2,23 +2,24 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { parseQuizSubmit, type QuizSubmitPayload } from '../../api/_lib/quiz/parseQuizSubmit'
 import { readResendConfig, sendResendEmail } from '../../api/_lib/quiz/resendEmail'
+import { VISITOR_COPY } from '../../api/_lib/quiz/visitorDiagnosticCopy'
 import { buildVisitorDiagnosticEmail } from '../../api/_lib/quiz/visitorDiagnosticEmail'
-import { RESULT_QUALIFIED_COPY } from '../i18n/resultCopy'
-import { RESULT_NOT_QUALIFIED_COPY } from '../i18n/resultNotQualifiedCopy'
 
 const BASE_BODY = {
   nombre: 'Daniel Pérez',
   empresa: 'Acme SL',
   email: 'ana@acme.es',
   telefono: '+34 600 123 456',
-  rol: 'yo',
   score: 95,
   encaja: true,
   nivel: 'critico',
-  horas_anuales: 576,
-  dias_laborables_anuales: 72,
-  coste_oportunidad: 28800,
-  answers: { entorno: 'm365', empleados: '50_150' },
+  answers: {
+    entorno: 'm365',
+    ia_confidencial: 'sin_controles',
+    normativa_brechas: 'exigencia_normativa',
+    empleados: '50_150',
+    urgencia: 'cuanto-antes',
+  },
   locale: 'es',
 }
 
@@ -30,11 +31,6 @@ const VISITOR_SUBJECT_PREFIX = {
 const VISITOR_FOOTER = {
   es: { why: 'Recibes este correo', privacy: 'Política de privacidad' },
   en: { why: 'You received this email', privacy: 'Privacy policy' },
-} as const
-
-const VISITOR_LABELS = {
-  es: { score: 'Puntuación' },
-  en: { score: 'Score' },
 } as const
 
 function makeLead(overrides: Record<string, unknown> = {}): QuizSubmitPayload {
@@ -79,18 +75,18 @@ describe('AC-033 Task 3 — Visitor diagnostic email content', () => {
     expect(sent.from).toBe('RexiAI <info@rexi-ai.com>')
   })
 
-  it('AC-033-11: qualified visitor email renders real personalized metrics in Spanish', () => {
+  it('AC-033-11: qualified visitor email renders exposure score and risk level in Spanish', () => {
     const email = buildVisitorDiagnosticEmail(makeLead())
     expect(email.subject).toMatch(/RexiAI|Daniel/)
 
     for (const body of [email.html, email.text]) {
       expect(body).toContain('Daniel')
-      expect(body).toContain('95')
-      expect(body).toContain('28.800 €')
-      expect(body).toContain('576')
-      expect(body).toContain('72')
+      expect(body).toContain('95/100')
       expect(body).toContain('Riesgo crítico')
-      expect(body).toContain('COSTE DE OPORTUNIDAD ANUAL')
+      expect(body).toContain('ÍNDICE DE EXPOSICIÓN')
+      expect(body).not.toContain('COSTE DE OPORTUNIDAD')
+      expect(body).not.toContain('Horas manuales perdidas')
+      expect(body).not.toMatch(/€/)
     }
     expect(email.text).toMatch(/estimación/i)
     expect(email.text).toMatch(/no una auditoría/i)
@@ -102,15 +98,16 @@ describe('AC-033 Task 3 — Visitor diagnostic email content', () => {
     expect(email.subject).toMatch(/Your RexiAI diagnostic/)
     for (const body of [email.html, email.text]) {
       expect(body).toContain('YOUR DIAGNOSTIC')
-      expect(body).toContain('ANNUAL OPPORTUNITY COST')
+      expect(body).toContain('EXPOSURE INDEX')
       expect(body).toContain('not an audit')
       expect(body).not.toContain('TU DIAGNÓSTICO')
-      expect(body).not.toContain('COSTE DE OPORTUNIDAD ANUAL')
+      expect(body).not.toContain('ANNUAL OPPORTUNITY COST')
+      expect(body).not.toMatch(/€/)
     }
   })
 
   it('AC-033-13: non-qualified email is honest and non-commercial', () => {
-    const lead = makeLead({ encaja: false, nivel: 'no_encaja', coste_oportunidad: 0 })
+    const lead = makeLead({ encaja: false, nivel: 'no_encaja', score: 0 })
     const email = buildVisitorDiagnosticEmail(lead)
     const bodies = `${email.html}\n${email.text}`
 
@@ -120,8 +117,7 @@ describe('AC-033 Task 3 — Visitor diagnostic email content', () => {
     expect(bodies).not.toMatch(
       /Cal\.com|Reserva tu sesión|Book your diagnostic|tiene una sesión gratuita/i
     )
-    expect(bodies).toContain('0 €')
-    expect(bodies).not.toMatch(/[1-9]\d*(?:\.\d+)?\s*€/)
+    expect(bodies).not.toMatch(/€/)
   })
 
   it('AC-033-14: user-supplied values are escaped and the subject blocks header injection', () => {
@@ -142,15 +138,13 @@ describe('AC-033 Task 3 — Visitor diagnostic email content', () => {
       nombre: '',
       empresa: '',
       nivel: '',
-      costeOportunidad: 0,
-      horasAnuales: 0,
-      diasLaborablesAnuales: 0,
+      score: 0,
     }
     const esEmail = buildVisitorDiagnosticEmail(emptyLead)
     for (const body of [esEmail.html, esEmail.text]) {
       expect(body).not.toMatch(/undefined|NaN|null/)
       expect(body).toContain('Hola')
-      expect(body).toContain('0 €')
+      expect(body).toContain('0/100')
       expect(body).toContain('Nivel no disponible')
     }
 
@@ -162,16 +156,16 @@ describe('AC-033 Task 3 — Visitor diagnostic email content', () => {
     }
   })
 
-  it('mirrors /result and not-qualified copy for every locale, level and branch', () => {
+  it('mirrors qualified, non-qualified and Google-compatible copy for every locale', () => {
     for (const locale of ['es', 'en'] as const) {
-      const qualified = RESULT_QUALIFIED_COPY[locale]
-      const notQualified = RESULT_NOT_QUALIFIED_COPY[locale]
+      const copy = VISITOR_COPY[locale]
       const base = makeLead({ locale })
 
       const critical = buildVisitorDiagnosticEmail(base)
       expect(critical.subject).toContain(VISITOR_SUBJECT_PREFIX[locale])
-      expect(critical.html).toContain(qualified.badgeCritical(95).split(' · ')[0])
-      expect(critical.text).toContain(qualified.verdictCritical('Daniel Pérez'))
+      expect(critical.text).toContain('95/100')
+      expect(critical.text).toContain(copy.levelLabels.critico)
+      expect(critical.text).toContain(copy.qualified.critical('Daniel Pérez'))
       expect(critical.preheader!.toLowerCase()).toContain(
         VISITOR_SUBJECT_PREFIX[locale].toLowerCase()
       )
@@ -182,21 +176,33 @@ describe('AC-033 Task 3 — Visitor diagnostic email content', () => {
       const high = buildVisitorDiagnosticEmail(
         makeLead({ locale, score: 70, encaja: true, nivel: 'alto' })
       )
-      expect(high.html).toContain(qualified.badgeHigh(70).split(' · ')[0])
-      expect(high.text).toContain(qualified.verdictHigh('Daniel Pérez'))
+      expect(high.text).toContain(copy.levelLabels.alto)
+      expect(high.text).toContain(copy.qualified.high('Daniel Pérez'))
 
       const medium = buildVisitorDiagnosticEmail(
         makeLead({ locale, score: 50, encaja: true, nivel: 'medio' })
       )
-      expect(medium.html).toContain(qualified.badgeMedium(50).split(' · ')[0])
-      expect(medium.text).toContain(qualified.verdictMedium('Daniel Pérez'))
-      expect(medium.html).toContain(VISITOR_LABELS[locale].score)
+      expect(medium.text).toContain(copy.levelLabels.medio)
+      expect(medium.text).toContain(copy.qualified.medium('Daniel Pérez'))
+      expect(medium.html).toContain(copy.scoreLabel)
+
+      const google = buildVisitorDiagnosticEmail(
+        makeLead({
+          locale,
+          score: 86,
+          encaja: true,
+          nivel: 'critico',
+          answers: { ...BASE_BODY.answers, entorno: 'google' },
+        })
+      )
+      expect(google.text).toContain(copy.qualified.critical('Daniel Pérez'))
+      expect(google.text).not.toContain('no estáis en Microsoft 365')
 
       const noEncaja = buildVisitorDiagnosticEmail(
-        makeLead({ locale, encaja: false, nivel: 'no_encaja', score: 0, coste_oportunidad: 0 })
+        makeLead({ locale, encaja: false, nivel: 'no_encaja', score: 0 })
       )
-      expect(noEncaja.text).toContain(notQualified.badge.split(' · ')[1])
-      expect(noEncaja.html).toContain(notQualified.reasons.default.heading)
+      expect(noEncaja.text).toContain(copy.reasons.default.heading)
+      expect(noEncaja.text).toContain(copy.reasons.default.body)
 
       const small = buildVisitorDiagnosticEmail(
         makeLead({
@@ -204,12 +210,11 @@ describe('AC-033 Task 3 — Visitor diagnostic email content', () => {
           encaja: false,
           nivel: 'no_encaja',
           score: 0,
-          coste_oportunidad: 0,
           disqualify_reason: 'menos_20_empleados',
         })
       )
-      expect(small.text).toContain(notQualified.reasons.menos_20_empleados.heading)
-      expect(small.text).toContain(notQualified.reasons.menos_20_empleados.body)
+      expect(small.text).toContain(copy.reasons.menos_20_empleados.heading)
+      expect(small.text).toContain(copy.reasons.menos_20_empleados.body)
 
       const otherEnv = buildVisitorDiagnosticEmail(
         makeLead({
@@ -217,12 +222,11 @@ describe('AC-033 Task 3 — Visitor diagnostic email content', () => {
           encaja: false,
           nivel: 'no_encaja',
           score: 0,
-          coste_oportunidad: 0,
-          disqualify_reason: 'entorno_sin_especificar',
+          disqualify_reason: 'entorno_no_soportado',
         })
       )
-      expect(otherEnv.text).toContain(notQualified.reasons.entorno_sin_especificar.heading)
-      expect(otherEnv.text).toContain(notQualified.reasons.entorno_sin_especificar.body)
+      expect(otherEnv.text).toContain(copy.reasons.entorno_no_soportado.heading)
+      expect(otherEnv.text).toContain(copy.reasons.entorno_no_soportado.body)
     }
   })
 

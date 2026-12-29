@@ -22,9 +22,9 @@ React 19 + Vite + TypeScript SPA on Vercel with serverless APIs.
 ## Routes
 
 - `/` — landing page (diagnostic CTA → `/quiz`, direct link to Cal.com).
-- `/quiz` — static entry `quiz.html`: 5-question funnel → contact form → `/resultado`.
+- `/quiz` — static entry `quiz.html`: 5-question cybersecurity/DLP funnel (Microsoft 365 and Google Workspace) → contact form → `/resultado`.
 - `/resultado` — static entry `resultado.html` (legacy `/result` redirects here):
-  qualified results embed Cal.com, non-qualified results show the follow-up form.
+  qualified results show the exposure score and embed Cal.com; non-qualified results show the follow-up form.
 - `/gracias` — static entry `gracias.html`: WhatsApp confirmation page after booking.
 - `/privacy`, `/legal` — legal pages.
 - `/login` — private admin panel (Calendario, Reservar, Anuncios Meta, Resumen).
@@ -95,4 +95,4 @@ vertical scrolling, illustration hidden) and at **1280 px** (illustration visibl
 - encaja (with date),
 - encaja without date,
 - no encaja,
-- B2B filter exit (`sin-empresa`).
+- entorno filter exit (`otro`: fuera de Microsoft 365/Google Workspace).

@@ -1,5 +1,3 @@
-import { formatEuroAmount } from '../domain/quizFormat'
-
 import { byId, setHidden, setText } from './dom'
 import { firstName, PERSONA, RESULTADO_COPY } from './resultadoCopy'
 import type { FunnelStoredResult } from './storage'
@@ -31,15 +29,7 @@ function renderFigure(result: FunnelStoredResult): void {
     return
   }
   figure.replaceChildren()
-  if (Number.isFinite(result.horasAnio)) {
-    appendStrong(figure, RESULTADO_COPY.figuraHoras(result.horasAnio))
-  }
-  if (Number.isFinite(result.costeTotal)) {
-    if (figure.childNodes.length > 0) {
-      figure.append(' · ')
-    }
-    appendStrong(figure, RESULTADO_COPY.figuraCoste(formatEuroAmount(result.costeTotal)))
-  }
+  appendStrong(figure, RESULTADO_COPY.figuraExposicion(result.score, result.nivel))
 }
 
 export function renderQualifiedContent(result: FunnelStoredResult): void {

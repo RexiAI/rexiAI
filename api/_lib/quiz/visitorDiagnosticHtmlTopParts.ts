@@ -30,9 +30,9 @@ export function renderHighlight(model: VisitorEmailModel): string {
     '<tr><td style="padding:32px 32px 0 32px;">',
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${T.panelBg};border-radius:14px;">`,
     '<tr><td style="padding:24px;">',
-    `<p style="margin:0 0 8px 0;font-family:${T.sans};font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:${T.gold};">${escapeHtml(copy.costLabel)}</p>`,
-    `<p style="margin:0 0 8px 0;font-family:${T.serif};font-size:38px;line-height:1.1;color:${T.gold};">${escapeHtml(model.costText)}</p>`,
-    `<p style="margin:0;font-family:${T.sans};font-size:14px;line-height:1.5;color:${T.primary};">${escapeHtml(copy.hoursLabel)}: <strong>${model.hours}</strong></p>`,
+    `<p style="margin:0 0 8px 0;font-family:${T.sans};font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:${T.gold};">${escapeHtml(copy.exposureLabel)}</p>`,
+    `<p style="margin:0 0 8px 0;font-family:${T.serif};font-size:38px;line-height:1.1;color:${T.gold};">${escapeHtml(model.scoreText)}</p>`,
+    `<p style="margin:0;font-family:${T.sans};font-size:14px;line-height:1.5;color:${T.primary};">${escapeHtml(copy.levelLabel)}: <strong>${escapeHtml(model.levelLabel)}</strong></p>`,
     '</td></tr></table>',
     '</td></tr>',
   ].join('')

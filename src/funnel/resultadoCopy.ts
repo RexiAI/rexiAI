@@ -1,3 +1,5 @@
+import type { FunnelLevel } from './quizScoring'
+
 export const PERSONA = {
   nombre: 'Daniel Bueno',
   rol: 'Fundador e Ingeniero de Software · RexiAI',
@@ -6,6 +8,13 @@ export const PERSONA = {
   iniciales: 'DB',
   foto: '',
 } as const
+
+const LEVEL_LABELS: Readonly<Record<FunnelLevel, string>> = {
+  critico: 'Exposición crítica',
+  alto: 'Exposición alta',
+  medio: 'Exposición moderada',
+  no_encaja: 'Fuera de alcance',
+}
 
 export function firstName(name: string): string {
   const trimmed = name.trim()
@@ -16,18 +25,22 @@ export function firstName(name: string): string {
   return first ?? ''
 }
 
+export function levelLabel(nivel: FunnelLevel | undefined): string {
+  return nivel ? LEVEL_LABELS[nivel] : LEVEL_LABELS.no_encaja
+}
+
 export const RESULTADO_COPY = {
   tituloDocumento: 'Resultado de tu diagnóstico · RexiAI',
   saludo: (nombre: string) => (nombre ? `Hola, ${nombre}` : 'Hola'),
-  figuraHoras: (horas: number) => `${horas} horas al año`,
-  figuraCoste: (coste: string) => `${coste} al año`,
+  figuraExposicion: (score: number, nivel: FunnelLevel | undefined) =>
+    `Índice de exposición: ${score}/100 · ${levelLabel(nivel)}`,
   agendaTitulo: 'Elige un hueco para tu sesión de diagnóstico',
   agendaIframeTitle: 'Reserva tu sesión de diagnóstico en Cal.com',
   planBAviso: 'El calendario no ha cargado. Puedes reservar tu sesión directamente.',
   planBBtn: 'Abrir calendario',
-  noCompensaTitulo: 'Tu caso no compensa una auditoría automática',
+  noCompensaTitulo: 'Tu situación actual no encaja en este diagnóstico automático',
   noCompensaTexto:
-    'Según tus respuestas, hoy no merece la pena una auditoría automática. Si quieres, cuéntanos tu caso y lo revisamos.',
+    'Según tus respuestas, este diagnóstico no encaja con tu situación actual. Si quieres, cuéntanos tu caso y lo revisamos.',
   mensajeLabel: 'Cuéntanos tu caso',
   mensajePlaceholder: 'Contexto, plazos o dudas...',
   enviarBtn: 'Enviar consulta',
