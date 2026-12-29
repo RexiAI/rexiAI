@@ -1,6 +1,9 @@
+import type { Locale } from '../i18n/dictionary'
+import { QUIZ_MESSAGES } from '../i18n/quizMessages'
+
 import { evento } from './events'
 import type { NavigateFn } from './navigation'
-import { renderQuestion, setOptionsLocked, showViews } from './quizPageView'
+import { renderQuestion, setOptionsLocked, showViews, updateFinalProgress } from './quizPageView'
 import {
   QUIZ_QUESTIONS,
   type FunnelAnswers,
@@ -11,12 +14,16 @@ import {
 export const ADVANCE_LOCK_MS = 300
 export const TOTAL_QUESTIONS = QUIZ_QUESTIONS.length
 
+export type ActiveQuizView = 'question' | 'exit' | 'form' | 'prep'
+
 export interface QuizState {
   stepIndex: number
   answers: FunnelAnswers
   lockedUntil: number
   firstAnswered: boolean
   submitting: boolean
+  locale: Locale
+  activeView: ActiveQuizView
 }
 
 export interface QuizContext {
@@ -35,20 +42,23 @@ export function initialAnswers(): FunnelAnswers {
   }
 }
 
-export function createQuizState(): QuizState {
+export function createQuizState(locale: Locale = 'es'): QuizState {
   return {
     stepIndex: 0,
     answers: initialAnswers(),
     lockedUntil: 0,
     firstAnswered: false,
     submitting: false,
+    locale,
+    activeView: 'question',
   }
 }
 
 function recordAnswerEvents(state: QuizState, question: QuizQuestion): void {
   if (!state.firstAnswered) {
     state.firstAnswered = true
-    evento('InitiateCheckout', { content_name: 'Diagnostico' }, true)
+    const contentName = QUIZ_MESSAGES[state.locale].pixel.contentName
+    evento('InitiateCheckout', { content_name: contentName }, true)
   }
   const numero = QUIZ_QUESTIONS.findIndex((item) => item.id === question.id) + 1
   evento(`QuizPregunta${numero}`, { pregunta: question.id, numero })
@@ -60,23 +70,32 @@ export function renderCurrent(ctx: QuizContext): void {
   if (!question) {
     return
   }
-  showViews('progress', 'question-card')
+  state.activeView = 'question'
+  if (state.stepIndex === 0) {
+    showViews('quiz-hero', 'progress', 'question-card')
+  } else {
+    showViews('progress', 'question-card')
+  }
   renderQuestion({
     question,
     stepIndex: state.stepIndex,
     total: TOTAL_QUESTIONS,
     selected: state.answers[question.id],
+    locale: state.locale,
     onSelect: (option) => handleAnswer(ctx, option),
   })
 }
 
 function showFormStep(ctx: QuizContext): void {
+  ctx.state.activeView = 'form'
   ctx.state.stepIndex = TOTAL_QUESTIONS
-  showViews('form-screen')
+  showViews('progress', 'form-screen')
+  updateFinalProgress(ctx.state.locale)
   evento('QuizFormularioVisto')
 }
 
 function showExitStep(ctx: QuizContext): void {
+  ctx.state.activeView = 'exit'
   ctx.state.answers = initialAnswers()
   ctx.state.stepIndex = 0
   showViews('exit-screen')

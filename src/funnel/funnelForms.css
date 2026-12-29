@@ -83,3 +83,70 @@
   background: var(--accent);
   color: #ffffff;
 }
+
+.funnel-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.funnel-phone-row {
+  display: flex;
+  gap: 8px;
+}
+
+.funnel-phone-row .funnel-select {
+  flex: 0 0 118px;
+}
+
+.funnel-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.funnel-actions .btn-secondary {
+  flex: 0 0 auto;
+}
+
+.funnel-prep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.funnel-spinner {
+  width: 36px;
+  height: 36px;
+  border: 4px solid #e2e8f0;
+  border-top-color: #0f3d5e;
+  border-radius: 9999px;
+  animation: funnel-spin 0.9s linear infinite;
+}
+
+.funnel-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #475569;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  counter-reset: paso;
+}
+
+.funnel-steps li::before {
+  counter-increment: paso;
+  content: counter(paso) '. ';
+  color: #0f3d5e;
+  font-weight: 700;
+}
+
+@keyframes funnel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

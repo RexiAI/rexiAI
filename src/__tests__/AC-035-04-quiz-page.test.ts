@@ -41,7 +41,7 @@ interface PageHarness {
 }
 
 function optionButton(label: string): HTMLButtonElement | undefined {
-  return Array.from(document.querySelectorAll<HTMLButtonElement>('.funnel-option')).find((button) =>
+  return Array.from(document.querySelectorAll<HTMLButtonElement>('.quiz-option')).find((button) =>
     (button.textContent ?? '').includes(label)
   )
 }
@@ -126,15 +126,15 @@ describe('AC-035 Task 4 — página quiz.html', () => {
     expect(h1).toContain('Descubre qué exposición tienen tus datos')
     expect(h1).toContain('en Microsoft 365 o Google Workspace')
     const text = bodyText()
-    expect(text).toContain('DIAGNÓSTICO GRATUITO DE EXPOSICIÓN DE DATOS E IA')
+    expect(text).toContain('TU DIAGNÓSTICO')
     expect(text).toContain('te mostramos tu índice de exposición y los siguientes pasos')
     expect(textById('progress-text')).toContain('1 de 5')
     expect(textById('question-title')).toBe(QUIZ_QUESTIONS[0].title)
-    expect(document.querySelectorAll('.funnel-option').length).toBe(4)
+    expect(document.querySelectorAll('.quiz-option').length).toBe(4)
     expect(hiddenById('back-btn')).toBe(true)
     expect(hiddenById('question-card')).toBe(false)
 
-    const firstOption = document.querySelector<HTMLButtonElement>('.funnel-option')
+    const firstOption = document.querySelector<HTMLButtonElement>('.quiz-option')
     firstOption?.click()
     firstOption?.click()
     expect(textById('question-title')).toBe(QUIZ_QUESTIONS[1].title)
@@ -156,7 +156,7 @@ describe('AC-035 Task 4 — página quiz.html', () => {
     clickById('exit-back')
     expect(hiddenById('question-card')).toBe(false)
     expect(textById('question-title')).toBe(QUIZ_QUESTIONS[0].title)
-    const selected = Array.from(document.querySelectorAll('.funnel-option')).some(
+    const selected = Array.from(document.querySelectorAll('.quiz-option')).some(
       (button) => button.getAttribute('aria-pressed') === 'true'
     )
     expect(selected).toBe(false)
