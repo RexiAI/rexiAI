@@ -1,16 +1,14 @@
-import {
-  PHONE_PREFIXES,
-  type ContactFormErrors,
-  type ContactFormValues,
-} from '../domain/quizValidation'
+import type { Locale } from '../i18n/dictionary'
+import { QUIZ_MESSAGES } from '../i18n/quizMessages'
 
 import { byId, setHidden, setText } from './dom'
 import type { QuizOption, QuizQuestion } from './quizQuestions'
 
 export type FunnelView =
-  'progress' | 'question-card' | 'exit-screen' | 'form-screen' | 'prep-screen'
+  'quiz-hero' | 'progress' | 'question-card' | 'exit-screen' | 'form-screen' | 'prep-screen'
 
 const VIEW_IDS: readonly FunnelView[] = [
+  'quiz-hero',
   'progress',
   'question-card',
   'exit-screen',
@@ -18,60 +16,55 @@ const VIEW_IDS: readonly FunnelView[] = [
   'prep-screen',
 ]
 
-const FIELD_IDS = {
-  nombre: ['quiz-nombre', 'error-nombre'],
-  email: ['quiz-email', 'error-email'],
-  telefono: ['quiz-telefono', 'error-telefono'],
-} as const
-
-type FieldKey = keyof typeof FIELD_IDS
-
 export function showViews(...visible: FunnelView[]): void {
   for (const id of VIEW_IDS) {
     setHidden(byId(id), !visible.includes(id))
   }
 }
 
-export function fillPhonePrefixes(): void {
-  const select = byId<HTMLSelectElement>('quiz-phone-prefix')
-  if (!select) {
+function syncQuestionHeading(title: string, promoteToH1: boolean): void {
+  const existing = byId('question-title')
+  if (!existing) {
     return
   }
-  const options = PHONE_PREFIXES.map((item) => {
-    const option = document.createElement('option')
-    option.value = item.code
-    option.textContent = item.label
-    return option
-  })
-  select.replaceChildren(...options)
-  select.value = '+34'
+  const desiredTag = promoteToH1 ? 'H1' : 'H2'
+  if (existing.tagName !== desiredTag) {
+    const replacement = document.createElement(desiredTag.toLowerCase())
+    replacement.id = existing.id
+    replacement.className = existing.className
+    replacement.textContent = title
+    existing.replaceWith(replacement)
+    return
+  }
+  existing.textContent = title
 }
 
-function buildOption(option: QuizOption, selected: boolean, onPick: () => void): HTMLButtonElement {
+function buildOption(label: string, selected: boolean, onPick: () => void): HTMLButtonElement {
   const button = document.createElement('button')
   button.type = 'button'
-  button.className = selected ? 'funnel-option funnel-option--selected' : 'funnel-option'
+  button.className = selected ? 'quiz-option quiz-option--selected' : 'quiz-option'
   button.setAttribute('aria-pressed', selected ? 'true' : 'false')
-  const radio = document.createElement('span')
-  radio.className = 'funnel-option__radio'
-  radio.setAttribute('aria-hidden', 'true')
-  const text = document.createElement('span')
-  text.className = 'funnel-option__text'
-  text.textContent = option.label
-  button.append(radio, text)
+  button.textContent = label
   button.addEventListener('click', onPick)
   return button
 }
 
-function updateProgress(step: number, total: number): void {
-  const pct = Math.round((step / total) * 100)
-  setText(byId('progress-text'), `Pregunta ${step} de ${total}`)
-  setText(byId('progress-pct'), `${pct}%`)
-  byId('progress-bar')?.setAttribute('aria-valuenow', String(pct))
-  const fill = byId('progress-fill')
-  if (fill) {
-    fill.style.width = `${pct}%`
+function setProgressBarValue(pct: number): void {
+  const bar = byId<HTMLProgressElement>('progress-bar')
+  if (bar) {
+    bar.value = pct
   }
+}
+
+export function updateProgress(step: number, total: number, locale: Locale): void {
+  const pct = Math.round((step / total) * 100)
+  setText(byId('progress-text'), QUIZ_MESSAGES[locale].progress.stepLabel(step, total, pct))
+  setProgressBarValue(pct)
+}
+
+export function updateFinalProgress(locale: Locale): void {
+  setText(byId('progress-text'), QUIZ_MESSAGES[locale].progress.finalStepLabel)
+  setProgressBarValue(100)
 }
 
 interface RenderQuestionInput {
@@ -79,69 +72,26 @@ interface RenderQuestionInput {
   readonly stepIndex: number
   readonly total: number
   readonly selected: string
+  readonly locale: Locale
   readonly onSelect: (option: QuizOption) => void
 }
 
 export function renderQuestion(input: RenderQuestionInput): void {
-  setText(byId('question-title'), input.question.title)
+  const copy = QUIZ_MESSAGES[input.locale].questions[input.question.id]
+  syncQuestionHeading(copy.title, input.stepIndex > 0)
   const options = byId('question-options')
   if (options) {
     options.replaceChildren(
-      ...input.question.options.map((option) =>
-        buildOption(option, input.selected === option.value, () => input.onSelect(option))
-      )
+      ...input.question.options.map((option) => {
+        const label = copy.options[option.value] ?? option.label
+        return buildOption(label, input.selected === option.value, () => input.onSelect(option))
+      })
     )
   }
-  updateProgress(input.stepIndex + 1, input.total)
+  updateProgress(input.stepIndex + 1, input.total, input.locale)
   setHidden(byId('back-btn'), input.stepIndex === 0)
 }
 
 export function setOptionsLocked(locked: boolean): void {
   byId('question-options')?.classList.toggle('funnel-options--locked', locked)
-}
-
-export function setSubmitDisabled(disabled: boolean): void {
-  const button = byId<HTMLButtonElement>('quiz-submit')
-  if (button) {
-    button.disabled = disabled
-  }
-}
-
-function inputValue(id: string): string {
-  return byId<HTMLInputElement>(id)?.value ?? ''
-}
-
-export function readContactValues(): ContactFormValues {
-  const prefix = byId<HTMLSelectElement>('quiz-phone-prefix')?.value || '+34'
-  return {
-    nombre: inputValue('quiz-nombre'),
-    empresa: inputValue('quiz-empresa'),
-    email: inputValue('quiz-email'),
-    phonePrefix: prefix,
-    phoneNumber: inputValue('quiz-telefono'),
-    rol: 'yo',
-  }
-}
-
-function applyFieldError(key: FieldKey, errors: ContactFormErrors): HTMLInputElement | null {
-  const message = errors[key] ?? ''
-  const [inputId, errorId] = FIELD_IDS[key]
-  const input = byId<HTMLInputElement>(inputId)
-  setText(byId(errorId), message)
-  if (!input) {
-    return null
-  }
-  input.setAttribute('aria-invalid', message ? 'true' : 'false')
-  return message ? input : null
-}
-
-export function showFieldErrors(errors: ContactFormErrors): void {
-  let firstInvalid: HTMLInputElement | null = null
-  for (const key of Object.keys(FIELD_IDS) as FieldKey[]) {
-    const input = applyFieldError(key, errors)
-    if (input && !firstInvalid) {
-      firstInvalid = input
-    }
-  }
-  firstInvalid?.focus()
 }

@@ -7,66 +7,55 @@
     <title>Diagnóstico DLP y seguridad en la nube · RexiAI</title>
   </head>
   <body>
-    <div id="quiz-app" class="funnel-page">
-      <header class="funnel-header">
-        <p class="funnel-eyebrow">
-          <span class="funnel-eyebrow__dot" aria-hidden="true"></span>
-          DIAGNÓSTICO GRATUITO DE EXPOSICIÓN DE DATOS E IA
-        </p>
-        <div class="funnel-header__row">
-          <div>
-            <h1 class="funnel-title">
-              <span class="funnel-title__lead">Descubre qué exposición tienen tus datos</span>
-              <span class="funnel-title__bold">en Microsoft 365 o Google Workspace</span>
-            </h1>
-            <p class="funnel-header__subtitle">
-              5 preguntas · 1 minuto · te mostramos tu índice de exposición y los siguientes pasos
-            </p>
+    <div id="quiz-app" class="funnel-page quiz-page">
+      <a id="skip-link" class="skip-link" href="#main">Saltar al contenido</a>
+
+      <header class="quiz-header">
+        <div class="quiz-header__inner quiz-shell">
+          <a id="quiz-brand" class="quiz-header__brand" href="/" aria-label="RexiAI — inicio">
+            RexiAI
+          </a>
+          <div id="lang-switch" class="lang-switch" role="group" aria-label="Seleccionar idioma">
+            <button type="button" class="lang-switch__btn" data-lang="es" aria-pressed="true">
+              ES
+            </button>
+            <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">
+              EN
+            </button>
           </div>
-          <svg
-            class="funnel-illustration"
-            viewBox="0 0 260 160"
-            role="img"
-            aria-label="Ilustración de un panel de seguridad con indicadores de exposición"
-          >
-            <rect x="8" y="12" width="244" height="136" rx="14" fill="#f0f5f9" stroke="#c9dae7" />
-            <rect x="26" y="34" width="92" height="10" rx="5" fill="#0f3d5e" opacity="0.75" />
-            <rect x="26" y="58" width="62" height="8" rx="4" fill="#64748b" opacity="0.55" />
-            <rect x="26" y="82" width="120" height="14" rx="7" fill="#0f3d5e" opacity="0.18" />
-            <rect x="26" y="104" width="86" height="14" rx="7" fill="#0f3d5e" opacity="0.12" />
-            <circle cx="196" cy="96" r="34" fill="#0f3d5e" opacity="0.12" />
-            <path
-              d="M180 98l10 10 22-24"
-              fill="none"
-              stroke="#0f3d5e"
-              stroke-width="6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
         </div>
       </header>
 
-      <main id="main" class="funnel-main">
-        <div id="progress" class="funnel-progress">
-          <div class="funnel-progress__top">
-            <span id="progress-text">Pregunta 1 de 5</span>
-            <span id="progress-pct">20%</span>
+      <main id="main" class="funnel-main quiz-shell">
+        <section id="quiz-hero" class="quiz-hero">
+          <h1 id="quiz-hero-title" class="quiz-hero__title">
+            <span id="quiz-hero-lead" class="quiz-hero__lead"
+              >Descubre qué exposición tienen tus datos</span
+            >
+            <span id="quiz-hero-accent" class="quiz-hero__accent"
+              >en Microsoft 365 o Google Workspace</span
+            >
+          </h1>
+          <p id="quiz-hero-subtitle" class="quiz-hero__subtitle">
+            5 preguntas · 1 minuto · te mostramos tu índice de exposición y los siguientes pasos
+          </p>
+        </section>
+
+        <div id="progress" class="quiz-progress">
+          <div class="quiz-progress__meta">
+            <span id="progress-eyebrow" class="quiz-progress__eyebrow">TU DIAGNÓSTICO</span>
+            <span id="progress-text" class="quiz-progress__status">Pregunta 1 de 5 · 20%</span>
           </div>
-          <div
+          <progress
             id="progress-bar"
-            class="funnel-progress__bar"
-            role="progressbar"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="20"
+            class="quiz-progress__bar"
+            max="100"
+            value="20"
             aria-label="Progreso del diagnóstico"
-          >
-            <div id="progress-fill" class="funnel-progress__fill"></div>
-          </div>
+          ></progress>
         </div>
 
-        <section id="question-card" class="funnel-card">
+        <section id="question-card" class="funnel-card funnel__card">
           <h2 id="question-title" class="funnel-card__title"></h2>
           <div
             id="question-options"
@@ -74,38 +63,50 @@
             role="group"
             aria-label="Opciones de la pregunta"
           ></div>
-          <button id="back-btn" type="button" class="funnel-btn funnel-btn--ghost" hidden>
-            ← Pregunta anterior
-          </button>
+          <div class="quiz-nav">
+            <button id="back-btn" type="button" class="btn-secondary" hidden>
+              Pregunta anterior
+            </button>
+          </div>
         </section>
 
-        <section id="exit-screen" class="funnel-card" hidden>
-          <h2 class="funnel-card__title">Todavía no podemos ayudarte con este diagnóstico</h2>
-          <p class="funnel-card__text">
+        <section id="exit-screen" class="funnel-card funnel__card" hidden>
+          <h1 id="exit-title" class="funnel-card__title">
+            Todavía no podemos ayudarte con este diagnóstico
+          </h1>
+          <p id="exit-body" class="funnel-card__text">
             Este diagnóstico está especializado en Microsoft 365 y Google Workspace. Si usas otro
             entorno, no podemos evaluar tu caso con estas preguntas.
           </p>
-          <button id="exit-back" type="button" class="funnel-btn funnel-btn--ghost">Volver</button>
+          <div class="quiz-nav">
+            <button id="exit-back" type="button" class="btn-secondary">Volver</button>
+          </div>
         </section>
 
-        <section id="form-screen" class="funnel-card" hidden>
-          <h2 class="funnel-card__title">¿A dónde te mandamos el informe?</h2>
-          <p class="funnel-card__text">
+        <section id="form-screen" class="funnel-card funnel__card" hidden>
+          <h1 id="form-title" class="funnel-card__title">¿A dónde te mandamos el informe?</h1>
+          <p id="form-subtitle" class="funnel-card__text">
             Te mostramos al instante tu índice de exposición y reservamos tu diagnóstico.
           </p>
           <form id="quiz-form" class="funnel-form" novalidate>
             <div class="funnel-field">
-              <label class="funnel-field__label" for="quiz-nombre">Nombre *</label>
+              <label id="label-nombre" class="funnel-field__label" for="quiz-nombre"
+                >Nombre *</label
+              >
               <input id="quiz-nombre" name="nombre" type="text" class="funnel-input" required />
               <p id="error-nombre" class="funnel-field__error" role="alert"></p>
             </div>
             <div class="funnel-field">
-              <label class="funnel-field__label" for="quiz-email">Email corporativo *</label>
+              <label id="label-email" class="funnel-field__label" for="quiz-email"
+                >Email corporativo *</label
+              >
               <input id="quiz-email" name="email" type="email" class="funnel-input" required />
               <p id="error-email" class="funnel-field__error" role="alert"></p>
             </div>
             <div class="funnel-field">
-              <label class="funnel-field__label" for="quiz-telefono">WhatsApp *</label>
+              <label id="label-telefono" class="funnel-field__label" for="quiz-telefono"
+                >WhatsApp *</label
+              >
               <div class="funnel-phone-row">
                 <select
                   id="quiz-phone-prefix"
@@ -124,27 +125,30 @@
               <p id="error-telefono" class="funnel-field__error" role="alert"></p>
             </div>
             <div class="funnel-field">
-              <label class="funnel-field__label" for="quiz-empresa">Empresa (opcional)</label>
+              <label id="label-empresa" class="funnel-field__label" for="quiz-empresa"
+                >Empresa (opcional)</label
+              >
               <input id="quiz-empresa" name="empresa" type="text" class="funnel-input" />
             </div>
             <div class="funnel-actions">
-              <button id="form-back" type="button" class="funnel-btn funnel-btn--ghost">
-                ← Volver
-              </button>
+              <button id="form-back" type="button" class="btn-secondary">Volver</button>
               <button id="quiz-submit" type="submit" class="funnel-btn funnel-btn--primary">
                 Ver mi informe →
               </button>
             </div>
             <p class="funnel-legal">
-              Responsable: RexiAI · Finalidad: preparar y enviarte tu diagnóstico · Consulta nuestra
-              <a href="/privacy">Política de privacidad</a>.
+              <span id="form-legal-lead"
+                >Responsable: RexiAI · Finalidad: preparar y enviarte tu diagnóstico · Consulta
+                nuestra
+              </span>
+              <a id="form-legal-link" href="/privacy">Política de privacidad</a>.
             </p>
           </form>
         </section>
 
-        <section id="prep-screen" class="funnel-card funnel-prep" hidden>
+        <section id="prep-screen" class="funnel-card funnel__card funnel-prep" hidden>
           <div class="funnel-spinner" aria-hidden="true"></div>
-          <h2 id="prep-title" class="funnel-card__title">Preparando tu informe</h2>
+          <h1 id="prep-title" class="funnel-card__title">Preparando tu informe</h1>
           <ol id="pasos" class="funnel-steps">
             <li>Analizamos tus respuestas</li>
             <li>Calculamos tu nivel de exposición</li>
