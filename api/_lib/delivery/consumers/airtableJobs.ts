@@ -10,7 +10,7 @@ import {
   type JobContext,
   type QuizLead,
 } from './airtableContacts.js'
-import { findRecords, firstRecord } from './airtableRecords.js'
+import { findRecords, firstRecord, updateRecord } from './airtableRecords.js'
 
 interface BookingJobPayload {
   email?: string
@@ -93,6 +93,34 @@ async function findContactByEmail(ctx: JobContext, email: string) {
   })
 }
 
+async function syncOpportunityStage(
+  ctx: JobContext,
+  contact: NonNullable<ReturnType<typeof firstRecord>>,
+  status: string | undefined
+): Promise<DeliveryOutcome> {
+  const sourceId = contact.fields['Quiz Event ID']
+  if (typeof sourceId !== 'string' || !sourceId) return { ok: true }
+  const formula = `{Source Event ID}='${escapeFormulaValue(sourceId)}'`
+  const found = await findRecords({
+    config: ctx.config,
+    fetchImpl: ctx.fetchImpl,
+    table: ctx.config.opportunitiesTable,
+    formula,
+  })
+  if (!found.ok) return outcomeOf(found)
+  const opportunity = firstRecord(found)
+  if (!opportunity) return { ok: true }
+  const result = await updateRecord({
+    config: ctx.config,
+    fetchImpl: ctx.fetchImpl,
+    table: ctx.config.opportunitiesTable,
+    recordId: opportunity.id,
+    fields: { Stage: status === 'cancelled' ? 'Evaluation' : 'Agendado' },
+    typecast: true,
+  })
+  return outcomeOf(result)
+}
+
 export async function bookingJob(ctx: JobContext): Promise<DeliveryOutcome> {
   const payload = ctx.job.payload as BookingJobPayload
   const email = (payload.email ?? '').trim().toLowerCase()
@@ -101,10 +129,12 @@ export async function bookingJob(ctx: JobContext): Promise<DeliveryOutcome> {
   if (!found.ok) return outcomeOf(found)
   const existing = firstRecord(found)
   if (!existing) return CONTACT_NOT_FOUND
-  return upsertRecord({
+  const contactResult = await upsertRecord({
     ctx,
     table: ctx.config.contactsTable,
     existing,
     fields: bookingFields(payload),
   })
+  if (!contactResult.ok) return contactResult
+  return syncOpportunityStage(ctx, existing, payload.status)
 }

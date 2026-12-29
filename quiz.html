@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Diagnóstico DLP y Automatización · RexiAI</title>
+  </head>
+  <body>
+    <div id="quiz-app" class="funnel-page">
+      <header class="funnel-header">
+        <p class="funnel-eyebrow">
+          <span class="funnel-eyebrow__dot" aria-hidden="true"></span>
+          DIAGNÓSTICO GRATUITO DE FUGA DE DATOS Y AUTOMATIZACIÓN
+        </p>
+        <div class="funnel-header__row">
+          <div>
+            <h1 class="funnel-title">
+              <span class="funnel-title__lead">Descubre cuánto dinero estáis perdiendo</span>
+              <span class="funnel-title__bold">por fugas de datos y procesos manuales</span>
+            </h1>
+            <p class="funnel-header__subtitle">
+              5 preguntas · 1 minuto · te llevas la cifra en pantalla, en euros y con tus propios
+              números
+            </p>
+          </div>
+          <svg
+            class="funnel-illustration"
+            viewBox="0 0 260 160"
+            role="img"
+            aria-label="Ilustración de un panel con horas y euros recuperados"
+          >
+            <rect x="8" y="12" width="244" height="136" rx="14" fill="#f0f5f9" stroke="#c9dae7" />
+            <rect x="26" y="34" width="92" height="10" rx="5" fill="#0f3d5e" opacity="0.75" />
+            <rect x="26" y="58" width="62" height="8" rx="4" fill="#64748b" opacity="0.55" />
+            <rect x="26" y="82" width="120" height="14" rx="7" fill="#0f3d5e" opacity="0.18" />
+            <rect x="26" y="104" width="86" height="14" rx="7" fill="#0f3d5e" opacity="0.12" />
+            <circle cx="196" cy="96" r="34" fill="#0f3d5e" opacity="0.12" />
+            <path
+              d="M180 98l10 10 22-24"
+              fill="none"
+              stroke="#0f3d5e"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </header>
+
+      <main id="main" class="funnel-main">
+        <div id="progress" class="funnel-progress">
+          <div class="funnel-progress__top">
+            <span id="progress-text">Pregunta 1 de 5</span>
+            <span id="progress-pct">20%</span>
+          </div>
+          <div
+            id="progress-bar"
+            class="funnel-progress__bar"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="20"
+            aria-label="Progreso del diagnóstico"
+          >
+            <div id="progress-fill" class="funnel-progress__fill"></div>
+          </div>
+        </div>
+
+        <section id="question-card" class="funnel-card">
+          <h2 id="question-title" class="funnel-card__title"></h2>
+          <div
+            id="question-options"
+            class="funnel-options"
+            role="group"
+            aria-label="Opciones de la pregunta"
+          ></div>
+          <button id="back-btn" type="button" class="funnel-btn funnel-btn--ghost" hidden>
+            ← Pregunta anterior
+          </button>
+        </section>
+
+        <section id="exit-screen" class="funnel-card" hidden>
+          <h2 class="funnel-card__title">No parece el caso que buscamos</h2>
+          <p class="funnel-card__text">
+            Este diagnóstico está pensado para empresas con una tarea manual repetitiva que
+            mecanizar. Si no tienes empresa, no necesitas seguir.
+          </p>
+          <button id="exit-back" type="button" class="funnel-btn funnel-btn--ghost">Volver</button>
+        </section>
+
+        <section id="form-screen" class="funnel-card" hidden>
+          <h2 class="funnel-card__title">¿A dónde te mandamos el informe?</h2>
+          <p class="funnel-card__text">
+            Te mostramos al instante el coste anual estimado y reservamos tu diagnóstico.
+          </p>
+          <form id="quiz-form" class="funnel-form" novalidate>
+            <div class="funnel-field">
+              <label class="funnel-field__label" for="quiz-nombre">Nombre *</label>
+              <input id="quiz-nombre" name="nombre" type="text" class="funnel-input" required />
+              <p id="error-nombre" class="funnel-field__error" role="alert"></p>
+            </div>
+            <div class="funnel-field">
+              <label class="funnel-field__label" for="quiz-email">Email corporativo *</label>
+              <input id="quiz-email" name="email" type="email" class="funnel-input" required />
+              <p id="error-email" class="funnel-field__error" role="alert"></p>
+            </div>
+            <div class="funnel-field">
+              <label class="funnel-field__label" for="quiz-telefono">WhatsApp *</label>
+              <div class="funnel-phone-row">
+                <select
+                  id="quiz-phone-prefix"
+                  class="funnel-select"
+                  aria-label="Prefijo internacional"
+                ></select>
+                <input
+                  id="quiz-telefono"
+                  name="telefono"
+                  type="tel"
+                  class="funnel-input"
+                  placeholder="600 123 456"
+                  required
+                />
+              </div>
+              <p id="error-telefono" class="funnel-field__error" role="alert"></p>
+            </div>
+            <div class="funnel-field">
+              <label class="funnel-field__label" for="quiz-empresa">Empresa (opcional)</label>
+              <input id="quiz-empresa" name="empresa" type="text" class="funnel-input" />
+            </div>
+            <div class="funnel-actions">
+              <button id="form-back" type="button" class="funnel-btn funnel-btn--ghost">
+                ← Volver
+              </button>
+              <button id="quiz-submit" type="submit" class="funnel-btn funnel-btn--primary">
+                Ver mi informe →
+              </button>
+            </div>
+            <p class="funnel-legal">
+              Responsable: RexiAI · Finalidad: preparar y enviarte tu diagnóstico · Consulta nuestra
+              <a href="/privacy">Política de privacidad</a>.
+            </p>
+          </form>
+        </section>
+
+        <section id="prep-screen" class="funnel-card funnel-prep" hidden>
+          <div class="funnel-spinner" aria-hidden="true"></div>
+          <h2 id="prep-title" class="funnel-card__title">Preparando tu informe</h2>
+          <ol id="pasos" class="funnel-steps">
+            <li>Analizamos tus respuestas</li>
+            <li>Calculamos tus horas y tu coste anual</li>
+            <li>Preparamos tu agenda</li>
+          </ol>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/funnel/quizPage.ts"></script>
+  </body>
+</html>

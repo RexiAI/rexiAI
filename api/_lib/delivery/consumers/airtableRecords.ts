@@ -88,6 +88,7 @@ export async function updateRecord(input: {
   table: string
   recordId: string
   fields: Record<string, unknown>
+  typecast?: boolean
 }): Promise<AirtableResult> {
   const base = airtableTableUrl(input.config, input.table)
   return requestJson({
@@ -95,6 +96,6 @@ export async function updateRecord(input: {
     fetchImpl: input.fetchImpl,
     url: `${base}/${encodeURIComponent(input.recordId)}`,
     method: 'PATCH',
-    body: { fields: input.fields },
+    body: { fields: input.fields, ...(input.typecast ? { typecast: true } : {}) },
   })
 }
