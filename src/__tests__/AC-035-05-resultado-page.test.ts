@@ -91,8 +91,8 @@ describe('AC-035 Task 5 — página resultado.html', () => {
     expect(hiddenById('qualified-screen')).toBe(false)
     expect(textById('resultado-saludo')).toContain('Marta')
     const figure = textById('resultado-figura')
-    expect(figure).toContain('1056')
-    expect(figure).toContain('52.800 €')
+    expect(figure).toContain('98/100')
+    expect(figure).toContain('Exposición crítica')
     const body = bodyText()
     expect(body).toContain('Daniel Bueno')
     expect(body).toContain('Fundador e Ingeniero de Software · RexiAI')
@@ -123,11 +123,7 @@ describe('AC-035 Task 5 — página resultado.html', () => {
     const names = eventNames(fbq)
     expect(names).toEqual(['VeAgenda', 'VeCalendario'])
     const calendarCall = fbqEvents(fbq).find((call) => call[1] === 'VeCalendario')
-    expect(calendarCall?.[2]).toEqual({
-      content_name: 'Diagnostico',
-      value: 52800,
-      currency: 'EUR',
-    })
+    expect(calendarCall?.[2]).toEqual({ content_name: 'Diagnostico' })
 
     resetFunnelGlobals()
     saveCookieConsent('accepted')
@@ -188,13 +184,12 @@ describe('AC-035 Task 5 — página resultado.html', () => {
       conFecha: false,
       prioridad: 'normal',
       score: 38,
-      costeTotal: 2400,
-      horasAnio: 48,
+      nivel: 'no_encaja',
       answers: {
-        sector: 'servicios',
-        volumen: 'menos-30',
-        tiempo: 'menos-5',
-        equipo: '50_150',
+        entorno: 'm365',
+        ia_confidencial: 'controlado',
+        normativa_brechas: 'preventivo',
+        empleados: '20_50',
         urgencia: 'mirando',
       },
     })
@@ -234,10 +229,10 @@ describe('AC-035 Task 5 — página resultado.html', () => {
           mensaje: 'Quiero revisar mi caso',
           score: 38,
           answers: {
-            sector: 'servicios',
-            volumen: 'menos-30',
-            tiempo: 'menos-5',
-            equipo: '50_150',
+            entorno: 'm365',
+            ia_confidencial: 'controlado',
+            normativa_brechas: 'preventivo',
+            empleados: '20_50',
             urgencia: 'mirando',
           },
           attribution: readAttribution(),
@@ -262,13 +257,12 @@ describe('AC-035 Task 5 — página resultado.html', () => {
       conFecha: false,
       prioridad: 'normal',
       score: 38,
-      costeTotal: 2400,
-      horasAnio: 48,
+      nivel: 'no_encaja',
       answers: {
-        sector: 'servicios',
-        volumen: 'menos-30',
-        tiempo: 'menos-5',
-        equipo: '50_150',
+        entorno: 'm365',
+        ia_confidencial: 'controlado',
+        normativa_brechas: 'preventivo',
+        empleados: '20_50',
         urgencia: 'mirando',
       },
     })

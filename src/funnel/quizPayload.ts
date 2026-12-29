@@ -42,7 +42,10 @@ export function buildTags(
   const tags = [
     resultado.encaja ? 'encaja' : 'no_encaja',
     `nivel_${resultado.nivel}`,
-    `sector-${answers.sector}`,
+    `entorno-${answers.entorno}`,
+    `exposicion-${answers.ia_confidencial}`,
+    `catalizador-${answers.normativa_brechas}`,
+    `equipo-${answers.empleados}`,
     `urgencia-${answers.urgencia}`,
   ]
   if (!resultado.conFecha) tags.push('sin-fecha')
@@ -62,7 +65,7 @@ export function buildQuizPayload(input: QuizPayloadInput): Record<string, unknow
     ...attributionFields(attribution, meta, input.eventSourceUrl ?? ''),
     rol: '',
     entorno_otro: '',
-    disqualify_reason: '',
+    disqualify_reason: resultado.disqualifyReason,
     con_fecha: resultado.conFecha,
     prioridad: resultado.prioridad,
     tags: buildTags(resultado, input.answers, attribution.utm_source),
@@ -72,13 +75,13 @@ export function buildQuizPayload(input: QuizPayloadInput): Record<string, unknow
 
 export function buildNoEncajaPayload(input: NoEncajaPayloadInput): Record<string, unknown> {
   const attribution = input.attribution ?? emptyAttribution()
-  const score = input.score ?? calcular(input.answers).score
+  const resultado = calcular(input.answers)
   return {
     nombre: input.nombre,
     email: input.email,
     mensaje: input.mensaje,
-    disqualify_reason: '',
-    score,
+    disqualify_reason: resultado.disqualifyReason,
+    score: input.score ?? resultado.score,
     entorno_otro: '',
     answers: answerFields(input.answers),
     utm_source: attribution.utm_source,

@@ -7,10 +7,10 @@ import { PESOS, QUIZ_QUESTIONS, type FunnelAnswers } from '../funnel/quizQuestio
 import { applyScoreCaps, calcular, isQualified } from '../funnel/quizScoring'
 
 const ANSWERS: FunnelAnswers = {
-  sector: 'servicios',
-  volumen: '75-150',
-  tiempo: '10-15',
-  equipo: '50_150',
+  entorno: 'm365',
+  ia_confidencial: 'sin_controles',
+  normativa_brechas: 'exigencia_normativa',
+  empleados: '50_150',
   urgencia: '3-meses',
 }
 
@@ -19,7 +19,7 @@ const ATTRIBUTION: AttributionData = {
   utm_medium: 'cpc',
   utm_campaign: 'enero',
   utm_content: 'ad1',
-  utm_term: 'automatizacion',
+  utm_term: 'ciberseguridad',
   fbclid: 'click-1',
   landing_url: 'https://www.rexi-ai.com/quiz?utm_source=meta',
   query_params: '?utm_source=meta',
@@ -32,24 +32,29 @@ const CONTACT = {
   telefono: '+34 611222333',
 }
 
-describe('AC-035 Task 3 — preguntas, puntuación y payload', () => {
-  it('AC-035-11 — las cinco preguntas y el filtro B2B', () => {
+describe('AC-035 Task 3 — preguntas, puntuación y payload (spec 036)', () => {
+  it('AC-035-11 — las cinco preguntas de ciberseguridad y el filtro de entorno', () => {
     expect(QUIZ_QUESTIONS.map((question) => question.id)).toEqual([
-      'sector',
-      'volumen',
-      'tiempo',
-      'equipo',
+      'entorno',
+      'ia_confidencial',
+      'normativa_brechas',
+      'empleados',
       'urgencia',
     ])
     const first = QUIZ_QUESTIONS[0]
     const last = first.options[first.options.length - 1]
-    expect(last.value).toBe('sin-empresa')
+    expect(last.value).toBe('otro')
     expect(last.salida).toBe(true)
     expect(last.score).toBe(0)
     expect(last.flag).toBe('red')
+    const google = first.options.find((option) => option.value === 'google')
+    expect(google).toMatchObject({ score: 60, flag: 'orange' })
+    expect(google?.salida).toBeUndefined()
+    const small = QUIZ_QUESTIONS[3].options.find((option) => option.value === 'menos_20')
+    expect(small).toMatchObject({ score: 0, flag: 'red' })
     for (const question of QUIZ_QUESTIONS) {
       expect(question.options.length).toBeGreaterThanOrEqual(4)
-      expect(question.options.length).toBeLessThanOrEqual(5)
+      expect(question.options.length).toBeLessThanOrEqual(4)
       for (const option of question.options) {
         expect(option.value.length).toBeGreaterThan(0)
         expect(option.label.length).toBeGreaterThan(0)
@@ -57,65 +62,89 @@ describe('AC-035 Task 3 — preguntas, puntuación y payload', () => {
         expect(option.score).toBeLessThanOrEqual(100)
       }
     }
-    expect(PESOS).toEqual({ sector: 10, volumen: 25, tiempo: 25, equipo: 30, urgencia: 10 })
+    expect(PESOS).toEqual({
+      entorno: 20,
+      ia_confidencial: 30,
+      normativa_brechas: 20,
+      empleados: 20,
+      urgencia: 10,
+    })
     expect(Object.values(PESOS).reduce((sum, value) => sum + value, 0)).toBe(100)
   })
 
-  it('AC-035-12 — puntuación y métricas', () => {
+  it('AC-035-12 — puntuación de exposición y prioridad', () => {
     const result = calcular(ANSWERS)
-    expect(result.score).toBe(94)
-    expect(result.horasAnio).toBe(1056)
-    expect(result.diasLaborables).toBe(132)
-    expect(result.coste).toBe(52800)
+    expect(result.score).toBe(98)
     expect(result.encaja).toBe(true)
     expect(result.conFecha).toBe(true)
     expect(result.prioridad).toBe('alta')
     expect(result.nivel).toBe('critico')
+    expect(result.redFlags).toBe(0)
+    expect(result.orangeFlags).toBe(0)
+    expect(result.hasDisqualifier).toBe(false)
+    expect(result.disqualifyReason).toBe('')
+    expect(result).not.toHaveProperty('coste')
+    expect(result).not.toHaveProperty('horasAnio')
   })
 
-  it('AC-035-13 — frontera del corte de 40', () => {
+  it('AC-035-13 — Google Workspace se permite y la baja intención no pasa', () => {
     expect(isQualified(40)).toBe(true)
     expect(isQualified(39)).toBe(false)
-    const result = calcular({
-      sector: 'otra',
-      volumen: '30-75',
-      tiempo: 'menos-5',
-      equipo: 'menos_20',
+    const google = calcular({
+      entorno: 'google',
+      ia_confidencial: 'sin_controles',
+      normativa_brechas: 'exigencia_normativa',
+      empleados: '50_150',
+      urgencia: 'cuanto-antes',
+    })
+    expect(google.score).toBe(92)
+    expect(google.encaja).toBe(true)
+    expect(google.nivel).toBe('critico')
+    expect(google.prioridad).toBe('normal')
+
+    const lowIntent = calcular({
+      entorno: 'm365',
+      ia_confidencial: 'controlado',
+      normativa_brechas: 'preventivo',
+      empleados: '20_50',
       urgencia: 'mirando',
     })
-    expect(result.score).toBe(40)
-    expect(result.encaja).toBe(true)
-    expect(result.nivel).toBe('medio')
-    expect(result.conFecha).toBe(false)
-    expect(result.prioridad).toBe('normal')
+    expect(lowIntent.score).toBe(38)
+    expect(lowIntent.orangeFlags).toBe(3)
+    expect(lowIntent.encaja).toBe(false)
+    expect(lowIntent.nivel).toBe('no_encaja')
+    expect(lowIntent.conFecha).toBe(false)
+    expect(lowIntent.prioridad).toBe('normal')
   })
 
-  it('AC-035-14 — topes por banderas rojas y suelo de coste', () => {
+  it('AC-035-14 — topes por banderas y exclusiones de entorno/tamaño', () => {
     expect(applyScoreCaps(95, 0)).toBe(95)
     expect(applyScoreCaps(95, 1)).toBe(38)
     expect(applyScoreCaps(95, 2)).toBe(20)
+    expect(applyScoreCaps(95, 0, 2)).toBe(38)
 
-    const lowCost = calcular({
-      sector: 'servicios',
-      volumen: 'menos-30',
-      tiempo: 'menos-5',
-      equipo: '50_150',
+    const small = calcular({
+      entorno: 'm365',
+      ia_confidencial: 'sin_controles',
+      normativa_brechas: 'exigencia_normativa',
+      empleados: 'menos_20',
       urgencia: 'cuanto-antes',
     })
-    expect(lowCost.score).toBe(38)
-    expect(lowCost.coste).toBe(2400)
-    expect(lowCost.encaja).toBe(false)
+    expect(small.score).toBe(38)
+    expect(small.encaja).toBe(false)
+    expect(small.hasDisqualifier).toBe(true)
+    expect(small.disqualifyReason).toBe('menos_20_empleados')
 
-    const noCap = calcular({
-      sector: 'otra',
-      volumen: '30-75',
-      tiempo: 'menos-5',
-      equipo: 'menos_20',
-      urgencia: 'mirando',
+    const other = calcular({
+      entorno: 'otro',
+      ia_confidencial: 'sin_controles',
+      normativa_brechas: 'exigencia_normativa',
+      empleados: '50_150',
+      urgencia: 'cuanto-antes',
     })
-    expect(noCap.coste).toBe(6000)
-    expect(noCap.score).toBe(40)
-    expect(noCap.encaja).toBe(true)
+    expect(other.score).toBe(38)
+    expect(other.encaja).toBe(false)
+    expect(other.disqualifyReason).toBe('entorno_no_soportado')
   })
 
   it('AC-035-15 — el payload del quiz mantiene los nombres actuales', () => {
@@ -130,9 +159,7 @@ describe('AC-035 Task 3 — preguntas, puntuación y payload', () => {
       [
         'answers',
         'con_fecha',
-        'coste_oportunidad',
         'disqualify_reason',
-        'dias_laborables_anuales',
         'email',
         'empresa',
         'encaja',
@@ -141,7 +168,6 @@ describe('AC-035 Task 3 — preguntas, puntuación y payload', () => {
         'fbc',
         'fbclid',
         'fbp',
-        'horas_anuales',
         'landing_url',
         'locale',
         'nivel',
@@ -163,27 +189,9 @@ describe('AC-035 Task 3 — preguntas, puntuación y payload', () => {
     expect(payload.empresa).toBe('Norte SA')
     expect(payload.email).toBe('marta@norte.es')
     expect(payload.telefono).toBe('+34 611222333')
-    expect(payload.score).toBe(94)
+    expect(payload.score).toBe(98)
     expect(payload.nivel).toBe('critico')
     expect(payload.encaja).toBe(true)
-    expect(payload.horas_anuales).toBe(1056)
-    expect(payload.dias_laborables_anuales).toBe(132)
-    expect(payload.coste_oportunidad).toBe(52800)
-    const answers = payload.answers as Record<string, string>
-    for (const legacy of [
-      'entorno',
-      'ia_confidencial',
-      'normativa_brechas',
-      'horas_manuales',
-      'empleados',
-    ]) {
-      expect(answers[legacy]).toBe('')
-    }
-    expect(answers.sector).toBe('servicios')
-    expect(answers.volumen).toBe('75-150')
-    expect(answers.tiempo).toBe('10-15')
-    expect(answers.equipo).toBe('50_150')
-    expect(answers.urgencia).toBe('3-meses')
     expect(payload.rol).toBe('')
     expect(payload.entorno_otro).toBe('')
     expect(payload.disqualify_reason).toBe('')
@@ -194,28 +202,34 @@ describe('AC-035 Task 3 — preguntas, puntuación y payload', () => {
     expect(payload.utm_medium).toBe('cpc')
     expect(payload.utm_campaign).toBe('enero')
     expect(payload.utm_content).toBe('ad1')
-    expect(payload.utm_term).toBe('automatizacion')
+    expect(payload.utm_term).toBe('ciberseguridad')
     expect(payload.fbclid).toBe('click-1')
     expect(payload.landing_url).toBe(ATTRIBUTION.landing_url)
     expect(payload.query_params).toBe('?utm_source=meta')
     expect(payload.fbp).toBe('fbp-1')
     expect(payload.fbc).toBe('fbc-1')
     expect(payload.event_source_url).toBe('https://www.rexi-ai.com/quiz')
+    expect(payload).not.toHaveProperty('coste_oportunidad')
+    expect(payload).not.toHaveProperty('horas_anuales')
+    expect(payload).not.toHaveProperty('dias_laborables_anuales')
+    const answers = payload.answers as Record<string, string>
+    expect(answers).toEqual(ANSWERS)
     for (const forbidden of [
       'name',
       'phone',
       'company',
       'sector',
-      'frecuencia',
-      'minutos_tarea',
-      'tamano',
-      'urgencia',
+      'volumen',
+      'tiempo',
+      'equipo',
+      'horas_manuales',
       'coste_anual',
       'coste_hora',
       'descartado',
       'source',
     ]) {
       expect(payload).not.toHaveProperty(forbidden)
+      expect(answers).not.toHaveProperty(forbidden)
     }
   })
 
@@ -230,9 +244,9 @@ describe('AC-035 Task 3 — preguntas, puntuación y payload', () => {
     expect(parseQuizSubmit(payload)).toMatchObject({
       nombre: 'Marta Ruiz',
       email: 'marta@norte.es',
-      score: 94,
+      score: 98,
       encaja: true,
-      answers: { sector: 'servicios' },
+      answers: { entorno: 'm365', ia_confidencial: 'sin_controles' },
     })
 
     const noEncaja = buildNoEncajaPayload({
@@ -240,7 +254,10 @@ describe('AC-035 Task 3 — preguntas, puntuación y payload', () => {
       email: 'marta@norte.es',
       mensaje: 'Quiero revisar mi caso',
       score: 38,
-      answers: ANSWERS,
+      answers: {
+        ...ANSWERS,
+        entorno: 'otro',
+      },
       attribution: ATTRIBUTION,
       eventSourceUrl: 'https://www.rexi-ai.com/resultado',
     })
@@ -248,6 +265,7 @@ describe('AC-035 Task 3 — preguntas, puntuación y payload', () => {
       nombre: 'Marta Ruiz',
       email: 'marta@norte.es',
       mensaje: 'Quiero revisar mi caso',
+      disqualifyReason: 'entorno_no_soportado',
       utmSource: 'meta',
       utmCampaign: 'enero',
       eventSourceUrl: 'https://www.rexi-ai.com/resultado',
@@ -268,12 +286,16 @@ describe('AC-035 Task 3 — preguntas, puntuación y payload', () => {
       expect.arrayContaining([
         'encaja',
         'nivel_critico',
-        'sector-servicios',
+        'entorno-m365',
+        'exposicion-sin_controles',
+        'catalizador-exigencia_normativa',
+        'equipo-50_150',
         'urgencia-3-meses',
         'prioridad-alta',
         'paid-meta',
       ])
     )
+    expect(tags.some((tag) => tag.startsWith('sector-'))).toBe(false)
     expect(tags.some((tag) => tag.startsWith('entorno_'))).toBe(false)
     expect(tags.some((tag) => tag.startsWith('empleados_'))).toBe(false)
 

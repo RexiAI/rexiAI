@@ -1,10 +1,7 @@
 export const CORTE_ENCAJA = 40
-export const TARIFA_HORA = 50
-export const SEMANAS_ANIO = 48
-export const HORAS_JORNADA = 8
-export const COSTE_MINIMO = 5000
 export const SINGLE_RED_FLAG_CAP = 38
 export const MULTI_RED_FLAG_CAP = 20
+export const MULTI_ORANGE_FLAG_CAP = 38
 export const ESPERA_INFORME_MS = 4500
 export const ESPERA_CALENDARIO_MS = 12000
 

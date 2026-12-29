@@ -5,16 +5,16 @@ interface ReasonText {
   readonly body: string
 }
 
+type ReasonKey =
+  'menos_20_empleados' | 'entorno_no_soportado' | 'entorno_sin_especificar' | 'default'
+
 export interface VisitorCopy {
   readonly subjectPrefix: string
   readonly eyebrow: string
   readonly headline: (name: string) => string
   readonly disclaimer: string
-  readonly costLabel: string
-  readonly hoursLabel: string
   readonly levelLabel: string
   readonly scoreLabel: string
-  readonly daysLabel: string
   readonly exposureLabel: string
   readonly levelLabels: Readonly<Record<string, string>>
   readonly unknownLevel: string
@@ -23,9 +23,7 @@ export interface VisitorCopy {
     high: (name: string) => string
     medium: (name: string) => string
   }>
-  readonly reasons: Readonly<
-    Record<'menos_20_empleados' | 'entorno_sin_especificar' | 'default', ReasonText>
-  >
+  readonly reasons: Readonly<Record<ReasonKey, ReasonText>>
   readonly footerWhy: string
   readonly footerSite: string
   readonly privacyLabel: string
@@ -39,12 +37,9 @@ export const VISITOR_COPY: Readonly<Record<QuizLocale, VisitorCopy>> = {
     headline: (name) => (name ? `${name}, tu diagnóstico RexiAI` : 'Hola, tu diagnóstico RexiAI'),
     disclaimer:
       'Este resultado es una estimación calculada a partir de tus propias respuestas, no una auditoría.',
-    costLabel: 'COSTE DE OPORTUNIDAD ANUAL',
-    hoursLabel: 'Horas manuales perdidas al año',
     levelLabel: 'Nivel',
     scoreLabel: 'Puntuación',
-    daysLabel: 'Días laborables equivalentes',
-    exposureLabel: 'Índice de exposición',
+    exposureLabel: 'ÍNDICE DE EXPOSICIÓN',
     levelLabels: {
       critico: 'Riesgo crítico',
       alto: 'Prioridad alta',
@@ -56,7 +51,7 @@ export const VISITOR_COPY: Readonly<Record<QuizLocale, VisitorCopy>> = {
       critical: (name) =>
         `${name ? `${name}, tu` : 'Tu'} entorno presenta una exposición crítica que conviene acotar cuanto antes`,
       high: (name) =>
-        `${name ? `${name}, tu` : 'Tu'} empresa tiene fugas evitables y margen claro de automatización segura`,
+        `${name ? `${name}, tu` : 'Tu'} empresa tiene señales claras de exposición en datos, IA y permisos que conviene revisar`,
       medium: (name) =>
         `${name ? `${name}, tu` : 'Tu'} entorno encaja para un diagnóstico DLP preventivo en modo lectura`,
     },
@@ -64,6 +59,10 @@ export const VISITOR_COPY: Readonly<Record<QuizLocale, VisitorCopy>> = {
       menos_20_empleados: {
         heading: 'Actualmente trabajamos con empresas a partir de 20 empleados',
         body: 'Con menos de 20 empleados (<20 empleados), una auditoría DLP corporativa y despliegue de automatización suele ser sobredimensionada frente a controles básicos de tenant.',
+      },
+      entorno_no_soportado: {
+        heading: 'Nuestro diagnóstico se centra en Microsoft 365 y Google Workspace',
+        body: 'Para entornos locales u otras plataformas que no sean Microsoft 365 o Google Workspace, este cuestionario no puede evaluar el encaje técnico.',
       },
       entorno_sin_especificar: {
         heading: 'Necesitamos conocer tu entorno técnico para evaluar el encaje',
@@ -80,8 +79,8 @@ export const VISITOR_COPY: Readonly<Record<QuizLocale, VisitorCopy>> = {
     privacyLabel: 'Política de privacidad',
     preheader: (name) =>
       name
-        ? `${name}, tu diagnóstico RexiAI: coste de oportunidad y resumen de exposición.`
-        : 'Tu diagnóstico RexiAI: coste de oportunidad y resumen de exposición.',
+        ? `${name}, tu diagnóstico RexiAI: nivel de exposición y siguientes pasos.`
+        : 'Tu diagnóstico RexiAI: nivel de exposición y siguientes pasos.',
   },
   en: {
     subjectPrefix: 'Your RexiAI diagnostic',
@@ -89,12 +88,9 @@ export const VISITOR_COPY: Readonly<Record<QuizLocale, VisitorCopy>> = {
     headline: (name) =>
       name ? `${name}, your RexiAI diagnostic` : 'Hello, your RexiAI diagnostic',
     disclaimer: 'This result is an estimate calculated from your own answers, not an audit.',
-    costLabel: 'ANNUAL OPPORTUNITY COST',
-    hoursLabel: 'Manual hours lost per year',
     levelLabel: 'Level',
     scoreLabel: 'Score',
-    daysLabel: 'Equivalent working days',
-    exposureLabel: 'Exposure index',
+    exposureLabel: 'EXPOSURE INDEX',
     levelLabels: {
       critico: 'Critical risk',
       alto: 'High priority',
@@ -106,7 +102,7 @@ export const VISITOR_COPY: Readonly<Record<QuizLocale, VisitorCopy>> = {
       critical: (name) =>
         `${name ? `${name}, your` : 'Your'} environment shows critical exposure that should be contained as soon as possible`,
       high: (name) =>
-        `${name ? `${name}, your` : 'Your'} company has avoidable leaks and clear room for secure automation`,
+        `${name ? `${name}, your` : 'Your'} company has clear signals of exposure in data, AI and permissions worth reviewing`,
       medium: (name) =>
         `${name ? `${name}, your` : 'Your'} environment fits a preventive read-only DLP diagnostic`,
     },
@@ -114,6 +110,10 @@ export const VISITOR_COPY: Readonly<Record<QuizLocale, VisitorCopy>> = {
       menos_20_empleados: {
         heading: 'We currently work with companies of 20 or more employees',
         body: 'With fewer than 20 employees (<20 employees), a corporate DLP audit and automation deployment is usually oversized compared to basic tenant controls.',
+      },
+      entorno_no_soportado: {
+        heading: 'Our diagnostic focuses on Microsoft 365 and Google Workspace',
+        body: 'For local environments or other platforms that are not Microsoft 365 or Google Workspace, this questionnaire cannot assess technical fit.',
       },
       entorno_sin_especificar: {
         heading: 'We need to know your technical environment to assess fit',
@@ -130,7 +130,7 @@ export const VISITOR_COPY: Readonly<Record<QuizLocale, VisitorCopy>> = {
     privacyLabel: 'Privacy policy',
     preheader: (name) =>
       name
-        ? `${name}, your RexiAI diagnostic: opportunity cost and exposure summary.`
-        : 'Your RexiAI diagnostic: opportunity cost and exposure summary.',
+        ? `${name}, your RexiAI diagnostic: exposure level and next steps.`
+        : 'Your RexiAI diagnostic: exposure level and next steps.',
   },
 }

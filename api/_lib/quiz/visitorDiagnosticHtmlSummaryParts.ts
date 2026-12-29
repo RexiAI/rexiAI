@@ -8,8 +8,6 @@ export function renderSummary(model: VisitorEmailModel): string {
   const rows: Array<[string, string]> = [
     [copy.levelLabel, model.levelLabel],
     [copy.scoreLabel, model.scoreText],
-    [copy.daysLabel, String(model.days)],
-    [copy.exposureLabel, model.scoreText],
   ]
   const body = rows
     .map(

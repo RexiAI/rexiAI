@@ -26,7 +26,13 @@ export interface QuizContext {
 }
 
 export function initialAnswers(): FunnelAnswers {
-  return { sector: '', volumen: '', tiempo: '', equipo: '', urgencia: '' }
+  return {
+    entorno: '',
+    ia_confidencial: '',
+    normativa_brechas: '',
+    empleados: '',
+    urgencia: '',
+  }
 }
 
 export function createQuizState(): QuizState {
@@ -90,7 +96,7 @@ export function handleAnswer(ctx: QuizContext, option: QuizOption): void {
   setOptionsLocked(true)
   setTimeout(() => setOptionsLocked(false), ADVANCE_LOCK_MS)
   recordAnswerEvents(state, question)
-  if (question.id === 'sector' && option.salida) {
+  if (question.id === 'entorno' && option.salida) {
     showExitStep(ctx)
     return
   }

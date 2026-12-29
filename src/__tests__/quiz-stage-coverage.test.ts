@@ -15,7 +15,7 @@ import {
   readResendConfig,
   sendResendEmail,
 } from '../../api/_lib/quiz/resendEmail'
-import { QUIZ_QUESTIONS, ROL_OPTIONS } from '../domain/quizQuestions'
+import { QUIZ_QUESTIONS } from '../domain/quizQuestions'
 import {
   buildNoEncajaWebhookPayload,
   buildQuizWebhookPayload,
@@ -94,7 +94,6 @@ describe('quiz email body, parser, webhook and resend edge coverage', () => {
     expect(empty.replyTo).toBe('ana@acme.es')
     expect(buildQuizOperatorEmail({ ...LEAD, email: '' }).replyTo).toBeUndefined()
 
-    const rolLabel = ROL_OPTIONS.find((o) => o.value === 'yo')?.label ?? ''
     const entornoLabel = questionOptionLabel('entorno', 'm365')
     const rich = buildQuizOperatorEmail({
       ...LEAD,
@@ -116,7 +115,8 @@ describe('quiz email body, parser, webhook and resend edge coverage', () => {
       eventSourceUrl: 'https://example.com/quiz',
     })
     expect(rich.subject).toBe('[RexiAI Quiz] CUALIFICADO (95/100) — Ana (Acme SL)')
-    expect(rich.text).toContain(`Rol: ${rolLabel}`)
+    expect(rich.text).not.toContain('Rol:')
+    expect(rich.text).not.toContain('Impacto estimado')
     expect(rich.text).toContain(`Entorno: ${entornoLabel} (Azure)`)
     expect(rich.replyTo).toBe('ana@acme.es')
 

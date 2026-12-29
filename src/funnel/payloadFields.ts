@@ -33,15 +33,10 @@ export function contactFields(contact: {
 
 export function answerFields(answers: FunnelAnswers): Record<string, string> {
   return {
-    entorno: '',
-    ia_confidencial: '',
-    normativa_brechas: '',
-    horas_manuales: '',
-    empleados: '',
-    sector: answers.sector,
-    volumen: answers.volumen,
-    tiempo: answers.tiempo,
-    equipo: answers.equipo,
+    entorno: answers.entorno,
+    ia_confidencial: answers.ia_confidencial,
+    normativa_brechas: answers.normativa_brechas,
+    empleados: answers.empleados,
     urgencia: answers.urgencia,
   }
 }
@@ -51,9 +46,6 @@ export function metricFields(resultado: FunnelScore): Record<string, unknown> {
     score: resultado.score,
     nivel: resultado.nivel,
     encaja: resultado.encaja,
-    horas_anuales: resultado.horasAnio,
-    dias_laborables_anuales: resultado.diasLaborables,
-    coste_oportunidad: resultado.coste,
   }
 }
 

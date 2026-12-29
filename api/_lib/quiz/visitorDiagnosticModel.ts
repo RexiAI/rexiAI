@@ -8,11 +8,7 @@ export interface VisitorEmailModel {
   readonly name: string
   readonly levelLabel: string
   readonly score: number
-  readonly cost: number
-  readonly hours: number
-  readonly days: number
   readonly scoreText: string
-  readonly costText: string
   readonly reading: string
   readonly subject: string
   readonly preheader: string

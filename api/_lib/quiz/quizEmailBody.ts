@@ -1,7 +1,5 @@
 import { escapeHtml } from '../../../src/domain/emailHtml.js'
-import { formatEuroAmount } from '../../../src/domain/quizFormat.js'
-import { QUIZ_QUESTIONS_PART_A } from '../../../src/domain/quizQuestionsDataA.js'
-import { QUIZ_QUESTIONS_PART_B, ROL_OPTIONS } from '../../../src/domain/quizQuestionsDataB.js'
+import { QUIZ_QUESTIONS } from '../../../src/funnel/quizQuestions.js'
 
 import type { NoEncajaSubmitPayload, QuizSubmitPayload } from './parseQuizSubmit.js'
 
@@ -21,7 +19,9 @@ export const QUESTION_LABELS: Record<string, string> = {
   empleados: 'Tamaño empresa',
 }
 
-const ALL_QUESTIONS = [...QUIZ_QUESTIONS_PART_A, ...QUIZ_QUESTIONS_PART_B]
+const EXTRA_LABELS: Record<string, string> = {
+  urgencia: 'Urgencia',
+}
 
 function str(value: string | undefined, fallback: string): string {
   return value && value.trim() ? value.trim() : fallback
@@ -32,22 +32,20 @@ function toLinesHtml(lines: string[]): string {
 }
 
 function optionLabel(questionId: string, value: string): string {
-  const question = ALL_QUESTIONS.find((q) => q.id === questionId)
+  const question = QUIZ_QUESTIONS.find((q) => q.id === questionId)
   const option = question?.options.find((o) => o.value === value)
   return option ? option.label : value
 }
 
-function rolLabel(value: string): string {
-  const match = ROL_OPTIONS.find((o) => o.value === value)
-  return match ? match.label : str(value, 'No indicado')
-}
-
 function formatAnswerLines(answers: Record<string, string>): string[] {
-  const entries = Object.entries(answers)
+  const entries = Object.entries(answers).filter(([, value]) => value.trim().length > 0)
   if (entries.length === 0) return []
   return [
     'Respuestas:',
-    ...entries.map(([k, v]) => `• ${QUESTION_LABELS[k] ?? k}: ${optionLabel(k, v)}`),
+    ...entries.map(
+      ([key, value]) =>
+        `• ${QUESTION_LABELS[key] ?? EXTRA_LABELS[key] ?? key}: ${optionLabel(key, value)}`
+    ),
   ]
 }
 
@@ -69,11 +67,6 @@ function buildAttributionLines(utmSource: string, utmCampaign: string, url: stri
   return lines
 }
 
-function formatImpactLine(lead: QuizSubmitPayload): string {
-  const cost = lead.costeOportunidad > 0 ? ` · ${formatEuroAmount(lead.costeOportunidad)}/año` : ''
-  return `Impacto estimado: ${lead.horasAnuales} h/año (${lead.diasLaborablesAnuales} días laborables)${cost}`
-}
-
 function buildQuizSummaryLines(lead: QuizSubmitPayload): string[] {
   const nivel = str(lead.nivel, 'desconocido').toUpperCase()
   const tags = lead.tags.join(', ') || '-'
@@ -81,9 +74,7 @@ function buildQuizSummaryLines(lead: QuizSubmitPayload): string[] {
     `Nuevo lead de diagnóstico RexiAI (${nivel})`,
     `Nombre: ${lead.nombre} | Empresa: ${str(lead.empresa, 'Sin empresa')}`,
     `Email: ${lead.email} | Teléfono: ${str(lead.telefono, 'No indicado')}`,
-    `Rol: ${rolLabel(lead.rol)}`,
     `Score: ${lead.score}/100 | Encaja: ${lead.encaja ? 'Sí' : 'No'}`,
-    formatImpactLine(lead),
     `Entorno: ${formatEntorno(lead)}`,
     `Tags: ${tags}`,
     ...buildAttributionLines(lead.utmSource, lead.utmCampaign, lead.eventSourceUrl),

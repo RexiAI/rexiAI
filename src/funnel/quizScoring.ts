@@ -1,11 +1,8 @@
 import {
-  COSTE_MINIMO,
   CORTE_ENCAJA,
-  HORAS_JORNADA,
   MULTI_RED_FLAG_CAP,
-  SEMANAS_ANIO,
+  MULTI_ORANGE_FLAG_CAP,
   SINGLE_RED_FLAG_CAP,
-  TARIFA_HORA,
 } from './config'
 import {
   findOption,
@@ -17,29 +14,32 @@ import {
 
 export type FunnelLevel = 'critico' | 'alto' | 'medio' | 'no_encaja'
 export type FunnelPriority = 'alta' | 'normal'
+export type DisqualifyReason = '' | 'menos_20_empleados' | 'entorno_no_soportado'
 
 export interface FunnelScore {
   readonly score: number
   readonly encaja: boolean
   readonly nivel: FunnelLevel
-  readonly horasAnio: number
-  readonly diasLaborables: number
-  readonly coste: number
   readonly conFecha: boolean
   readonly prioridad: FunnelPriority
   readonly redFlags: number
   readonly orangeFlags: number
+  readonly hasDisqualifier: boolean
+  readonly disqualifyReason: DisqualifyReason
 }
 
 const TOTAL_PESOS = Object.values(PESOS).reduce((sum, weight) => sum + weight, 0)
 
-export function applyScoreCaps(rawScore: number, redFlags: number): number {
+export function applyScoreCaps(rawScore: number, redFlags: number, orangeFlags = 0): number {
   const rounded = Math.round(rawScore)
   if (redFlags >= 2) {
     return Math.min(rounded, MULTI_RED_FLAG_CAP)
   }
   if (redFlags === 1) {
     return Math.min(rounded, SINGLE_RED_FLAG_CAP)
+  }
+  if (orangeFlags >= 2) {
+    return Math.min(rounded, MULTI_ORANGE_FLAG_CAP)
   }
   return rounded
 }
@@ -67,21 +67,6 @@ function countFlags(answers: FunnelAnswers, flag: QuestionFlag): number {
   return count
 }
 
-function computeCost(answers: FunnelAnswers): {
-  horasAnio: number
-  diasLaborables: number
-  coste: number
-} {
-  const semana = findOption('volumen', answers.volumen)?.semana ?? 0
-  const minutos = findOption('tiempo', answers.tiempo)?.minutos ?? 0
-  const horasAnio = Math.round(((semana * minutos) / 60) * SEMANAS_ANIO)
-  return {
-    horasAnio,
-    diasLaborables: Math.round(horasAnio / HORAS_JORNADA),
-    coste: horasAnio * TARIFA_HORA,
-  }
-}
-
 function resolveLevel(score: number): FunnelLevel {
   if (score >= 80) return 'critico'
   if (score >= 60) return 'alto'
@@ -89,44 +74,40 @@ function resolveLevel(score: number): FunnelLevel {
   return 'no_encaja'
 }
 
-function isHighOption(id: 'volumen' | 'equipo', value: string): boolean {
-  return Boolean(findOption(id, value)?.alto)
+function resolveDisqualifyReason(answers: FunnelAnswers): DisqualifyReason {
+  if (answers.entorno === 'otro') return 'entorno_no_soportado'
+  if (answers.empleados === 'menos_20') return 'menos_20_empleados'
+  return ''
 }
 
 function resolvePriority(input: {
   encaja: boolean
   conFecha: boolean
-  answers: FunnelAnswers
+  score: number
+  entorno: string
 }): FunnelPriority {
-  if (!input.encaja || !input.conFecha) {
+  if (!input.encaja || !input.conFecha || input.score < 80) {
     return 'normal'
   }
-  const high =
-    isHighOption('volumen', input.answers.volumen) && isHighOption('equipo', input.answers.equipo)
-  return high ? 'alta' : 'normal'
+  return input.entorno === 'm365' || input.entorno === 'mixto' ? 'alta' : 'normal'
 }
 
 export function calcular(answers: FunnelAnswers): FunnelScore {
   const redFlags = countFlags(answers, 'red')
   const orangeFlags = countFlags(answers, 'orange')
-  const { horasAnio, diasLaborables, coste } = computeCost(answers)
-  let score = applyScoreCaps(weightedScore(answers), redFlags)
-  if (coste < COSTE_MINIMO) {
-    score = Math.min(score, SINGLE_RED_FLAG_CAP)
-  }
+  const score = applyScoreCaps(weightedScore(answers), redFlags, orangeFlags)
   const encaja = isQualified(score)
   const conFecha = Boolean(findOption('urgencia', answers.urgencia)?.conFecha)
-  const prioridad = resolvePriority({ encaja, conFecha, answers })
+  const prioridad = resolvePriority({ encaja, conFecha, score, entorno: answers.entorno })
   return {
     score,
     encaja,
     nivel: resolveLevel(score),
-    horasAnio,
-    diasLaborables,
-    coste,
     conFecha,
     prioridad,
     redFlags,
     orangeFlags,
+    hasDisqualifier: redFlags > 0,
+    disqualifyReason: resolveDisqualifyReason(answers),
   }
 }
