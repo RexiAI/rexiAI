@@ -19,9 +19,9 @@ export interface CalMock {
 
 export function loadHtmlBody(file: string): void {
   const html = readFileSync(path.resolve(process.cwd(), file), 'utf8')
-  const match = html.match(/<body[^>]*>([\s\S]*)<\/body>/i)
-  const body = match ? match[1].replace(/<script[\s\S]*?<\/script>/gi, '') : ''
-  document.body.innerHTML = body
+  const parsed = new DOMParser().parseFromString(html, 'text/html')
+  parsed.querySelectorAll('script').forEach((script) => script.remove())
+  document.body.innerHTML = parsed.body.innerHTML
 }
 
 export function setWindowLocation(url: string): void {
