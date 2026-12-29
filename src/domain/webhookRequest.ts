@@ -43,7 +43,7 @@ export function normalizeTargetUrl(url: string | undefined): string {
 
 export function resolveWebhookOptions(options?: PostWebhookOptions): ResolvedWebhookOptions {
   return {
-    fetchImpl: options?.fetchImpl ?? fetch,
+    fetchImpl: options?.fetchImpl ?? globalThis.fetch.bind(globalThis),
     timeoutMs: options?.timeoutMs ?? DEFAULT_WEBHOOK_TIMEOUT_MS,
     idempotencyKey: options?.idempotencyKey,
   }
