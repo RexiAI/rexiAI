@@ -7,15 +7,7 @@ import { Landing } from './pages/Landing'
 import { LegalNotice } from './pages/LegalNotice'
 import { Login } from './pages/Login'
 import { Privacy } from './pages/Privacy'
-import { Quiz } from './pages/Quiz'
-import { Resultado } from './pages/Resultado'
-import {
-  isLegalNoticePath,
-  isLoginPath,
-  isPrivacyPath,
-  isQuizPath,
-  isResultadoPath,
-} from './pages/routing'
+import { isLegalNoticePath, isLoginPath, isPrivacyPath } from './pages/routing'
 import './App.css'
 
 export {
@@ -36,12 +28,6 @@ function renderCurrentRoute() {
   }
   if (isPrivacyPath()) {
     return <Privacy />
-  }
-  if (isQuizPath()) {
-    return <Quiz />
-  }
-  if (isResultadoPath()) {
-    return <Resultado />
   }
   return <Landing />
 }

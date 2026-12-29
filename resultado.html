@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Resultado de tu diagnóstico · RexiAI</title>
+  </head>
+  <body>
+    <div id="resultado-app" class="funnel-page">
+      <main id="resultado-main" class="funnel-main funnel-main--wide">
+        <section id="qualified-screen" class="funnel-stack" hidden>
+          <header class="funnel-result-header">
+            <p class="funnel-eyebrow">DIAGNÓSTICO · RESULTADO</p>
+            <h1 id="resultado-saludo" class="funnel-title"></h1>
+            <p id="resultado-figura" class="funnel-figure"></p>
+          </header>
+
+          <article class="funnel-persona" aria-label="Quién te atiende">
+            <div id="persona-avatar" class="funnel-persona__avatar" aria-hidden="true">DB</div>
+            <div class="funnel-persona__body">
+              <p class="funnel-persona__name">Daniel Bueno</p>
+              <p class="funnel-persona__role">Fundador e Ingeniero de Software · RexiAI</p>
+              <p class="funnel-persona__chips">
+                <span class="funnel-chip">30 min</span>
+                <span class="funnel-chip">Videollamada</span>
+              </p>
+            </div>
+          </article>
+
+          <section class="funnel-card" aria-labelledby="agenda-title">
+            <h2 id="agenda-title" class="funnel-card__title">
+              Elige un hueco para tu sesión de diagnóstico
+            </h2>
+            <div
+              id="agenda"
+              class="funnel-agenda"
+              role="region"
+              aria-label="Agenda de Cal.com"
+            ></div>
+            <div id="plan-b" class="funnel-plan-b" hidden>
+              <p class="funnel-card__text">
+                El calendario no ha cargado. Puedes reservar tu sesión directamente.
+              </p>
+              <a id="plan-b-link" class="funnel-btn funnel-btn--primary" href="#"
+                >Abrir calendario</a
+              >
+            </div>
+          </section>
+          <p class="funnel-legal">
+            Sesión gratuita de 30 minutos por videollamada. Sin compromiso.
+          </p>
+        </section>
+
+        <section id="no-encaja-screen" class="funnel-stack" hidden>
+          <header class="funnel-result-header">
+            <p class="funnel-eyebrow">DIAGNÓSTICO · RESULTADO</p>
+            <h1 class="funnel-title">Tu caso no compensa una auditoría automática</h1>
+            <p class="funnel-header__subtitle">
+              Según tus respuestas, hoy no merece la pena una auditoría automática. Si quieres,
+              cuéntanos tu caso y lo revisamos.
+            </p>
+          </header>
+          <section class="funnel-card" aria-labelledby="noencaja-form-title">
+            <h2 id="noencaja-form-title" class="funnel-card__title">Cuéntanos tu caso</h2>
+            <label class="funnel-field__label" for="noencaja-mensaje">Tu mensaje</label>
+            <textarea
+              id="noencaja-mensaje"
+              class="funnel-input funnel-textarea"
+              placeholder="Contexto, plazos o dudas..."
+            ></textarea>
+            <p id="noencaja-error" class="funnel-field__error" role="alert"></p>
+            <button id="noencaja-submit" type="button" class="funnel-btn funnel-btn--primary">
+              Enviar consulta
+            </button>
+            <p id="noencaja-confirmacion" class="funnel-confirmation" role="status" hidden>
+              Hemos recibido tu mensaje. Te responderemos por email.
+            </p>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/funnel/resultadoPage.ts"></script>
+  </body>
+</html>

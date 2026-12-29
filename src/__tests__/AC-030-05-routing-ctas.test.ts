@@ -48,10 +48,11 @@ describe('AC-030 Task 5 — SPA routing, landing CTAs & BookingWidget retirement
     expect(isResultadoPath()).toBe(false)
   })
 
-  it('AC-030-23: App renders Quiz on /quiz and Resultado on /result and legacy /resultado when diag_result exists', () => {
+  it('AC-030-23: App no longer renders the retired funnel at /quiz or /resultado', () => {
     window.history.pushState({}, '', '/quiz')
-    render(createElement(App))
-    expect(screen.getByText(/Pregunta 1 de 5/i)).toBeInTheDocument()
+    const quizRender = render(createElement(App))
+    expect(screen.queryByText(/Pregunta 1 de 5/i)).not.toBeInTheDocument()
+    expect(quizRender.container.querySelector('a.hero-cta--primary')).toBeTruthy()
 
     cleanup()
     const evaluation = evaluateQuiz(VALID_ANSWERS, 'yo')
@@ -65,12 +66,12 @@ describe('AC-030 Task 5 — SPA routing, landing CTAs & BookingWidget retirement
     )
     window.history.pushState({}, '', '/result')
     render(createElement(App))
-    expect(screen.getByText(/Las 4 áreas de exposición evaluadas/i)).toBeInTheDocument()
+    expect(screen.queryByText(/Las 4 áreas de exposición evaluadas/i)).not.toBeInTheDocument()
 
     cleanup()
     window.history.pushState({}, '', '/resultado')
     render(createElement(App))
-    expect(screen.getByText(/Las 4 áreas de exposición evaluadas/i)).toBeInTheDocument()
+    expect(screen.queryByText(/Las 4 áreas de exposición evaluadas/i)).not.toBeInTheDocument()
   })
 
   it('AC-030-24: landing Hero, NavLinks, and Pricing CTAs point to /quiz instead of #booking', () => {

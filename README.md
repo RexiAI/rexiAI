@@ -22,9 +22,16 @@ React 19 + Vite + TypeScript SPA on Vercel with serverless APIs.
 ## Routes
 
 - `/` — landing page (diagnostic CTA → `/quiz`, direct link to Cal.com).
-- `/quiz` → `/resultado` — DLP diagnostic funnel; qualified results embed Cal.com.
+- `/quiz` — static entry `quiz.html`: 5-question funnel → contact form → `/resultado`.
+- `/resultado` — static entry `resultado.html` (legacy `/result` redirects here):
+  qualified results embed Cal.com, non-qualified results show the follow-up form.
+- `/gracias` — static entry `gracias.html`: WhatsApp confirmation page after booking.
 - `/privacy`, `/legal` — legal pages.
 - `/login` — private admin panel (Calendario, Reservar, Anuncios Meta, Resumen).
+
+The retired React funnel components and domain stay in `src/` but are no longer routed
+from the SPA. `anteriores/` holds byte-identical copies of the old pages for reference;
+it is excluded by `.vercelignore`, not imported anywhere, and not published.
 
 ## APIs
 
@@ -69,3 +76,23 @@ APIs run as Vercel functions under `api/`. Locally they need a plain-Node host �
 npx -y tsx scripts/dev-api-server.mjs     # terminal A — loads .env, :3000
 npm run dev                               # terminal B — :5173
 ```
+
+### Local walkthrough of the funnel pages
+
+`npm run dev` serves the three static funnel pages at
+`http://localhost:5173/quiz`, `http://localhost:5173/resultado` and
+`http://localhost:5173/gracias` (the dev and preview servers rewrite `/quiz`,
+`/resultado`, `/result`, `/gracias` to the matching HTML entry, like production).
+
+In local mode (`localhost` / `127.0.0.1`) the webhook and the Meta Pixel are
+simulated: no request leaves the browser, the quiz prints and stores the payload in
+`window.__payload`, and pixel events are recorded in `window.__eventos` instead of
+loading `connect.facebook.net`.
+
+Check every branch at **375×548** (question and all options visible without
+vertical scrolling, illustration hidden) and at **1280 px** (illustration visible):
+
+- encaja (with date),
+- encaja without date,
+- no encaja,
+- B2B filter exit (`sin-empresa`).

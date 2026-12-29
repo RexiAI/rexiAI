@@ -1,13 +1,37 @@
 import react from '@vitejs/plugin-react'
-import { loadEnv } from 'vite'
+import { loadEnv, type Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 
+import { resolveFunnelRequestUrl } from './src/funnel/routes.ts'
 import { injectLegalName } from './vite.legal-html.ts'
+
+function funnelRouteMiddleware(req: { url?: string }, _res: unknown, next: () => void): void {
+  if (typeof req.url === 'string') {
+    const mapped = resolveFunnelRequestUrl(req.url)
+    if (mapped) {
+      req.url = mapped
+    }
+  }
+  next()
+}
+
+function funnelRoutesPlugin(): Plugin {
+  return {
+    name: 'funnel-routes',
+    configureServer(server) {
+      server.middlewares.use(funnelRouteMiddleware)
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(funnelRouteMiddleware)
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
+    funnelRoutesPlugin(),
     {
       name: 'legal-name-html',
       transformIndexHtml: {
@@ -20,6 +44,16 @@ export default defineConfig({
       },
     },
   ],
+  build: {
+    rollupOptions: {
+      input: {
+        index: 'index.html',
+        quiz: 'quiz.html',
+        resultado: 'resultado.html',
+        gracias: 'gracias.html',
+      },
+    },
+  },
   server: {
     proxy: {
       // Local dev: forward /api/* to scripts/dev-api-server.mjs (run it on :3000
