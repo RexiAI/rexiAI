@@ -78,7 +78,7 @@ describe('AC-035 Task 7 — rutas, build y retirada del embudo React', () => {
       source: '/api/admin/:path*',
       destination: '/api/admin?route=:path*',
     })
-    expect(cfg.rewrites).toContainEqual({ source: '/(.*)', destination: '/index.html' })
+    expect(cfg.rewrites).toContainEqual({ source: '/(.*)', destination: '/' })
   })
 
   it('AC-035-38 — el build emite las tres páginas', () => {

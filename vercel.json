@@ -55,23 +55,23 @@
     },
     {
       "source": "/privacy",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/privacidad",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/legal",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/aviso-legal",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }

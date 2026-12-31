@@ -28,7 +28,7 @@ afterEach(() => {
 })
 
 describe('AC-039-01: Legal routes HTTP 200 in production and local preview', () => {
-  it('AC-039-01 — Vercel config rewrites all legal paths to /index.html ahead of catch-all and after /api rewrites', () => {
+  it('AC-039-01 — Vercel config rewrites all legal paths to / (cleanUrls-compatible) ahead of catch-all and after /api rewrites', () => {
     const raw = readFileSync(resolve(process.cwd(), 'vercel.json'), 'utf8')
     const config = JSON.parse(raw) as VercelConfig
     const rewrites = config.rewrites ?? []
@@ -39,18 +39,14 @@ describe('AC-039-01: Legal routes HTTP 200 in production and local preview', () 
     const apiAdminIdx = rewrites.findIndex(
       (r) => r.source === '/api/admin/:path*' && r.destination === '/api/admin?route=:path*'
     )
-    const catchAllIdx = rewrites.findIndex(
-      (r) => r.source === '/(.*)' && r.destination === '/index.html'
-    )
+    const catchAllIdx = rewrites.findIndex((r) => r.source === '/(.*)' && r.destination === '/')
 
     expect(apiSubmissionsIdx).toBeGreaterThanOrEqual(0)
     expect(apiAdminIdx).toBeGreaterThanOrEqual(0)
     expect(catchAllIdx).toBeGreaterThan(apiAdminIdx)
 
     for (const legalPath of ['/privacy', '/privacidad', '/legal', '/aviso-legal']) {
-      const idx = rewrites.findIndex(
-        (r) => r.source === legalPath && r.destination === '/index.html'
-      )
+      const idx = rewrites.findIndex((r) => r.source === legalPath && r.destination === '/')
       expect(idx, `missing explicit rewrite for ${legalPath}`).toBeGreaterThan(apiAdminIdx)
       expect(idx, `rewrite for ${legalPath} must precede catch-all`).toBeLessThan(catchAllIdx)
     }
