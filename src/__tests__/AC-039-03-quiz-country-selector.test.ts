@@ -84,7 +84,10 @@ describe('AC-039-03: Quiz contact form country selector & persistence', () => {
   })
 
   it('AC-039-11 — Unknown or failed geo detection defaults country selector to ES and +34', async () => {
-    initQuizPage({ configFetchImpl: mockConfigFetch({ ok: true, body: { country: 'ZZ' } }), navigate: vi.fn() })
+    initQuizPage({
+      configFetchImpl: mockConfigFetch({ ok: true, body: { country: 'ZZ' } }),
+      navigate: vi.fn(),
+    })
     await flushMicrotasks()
 
     const select = document.getElementById('quiz-country') as HTMLSelectElement
@@ -101,7 +104,10 @@ describe('AC-039-03: Quiz contact form country selector & persistence', () => {
   })
 
   it('AC-039-12 — Changing phone prefix syncs country until user manually overrides country', async () => {
-    initQuizPage({ configFetchImpl: mockConfigFetch({ ok: true, body: { country: 'ES' } }), navigate: vi.fn() })
+    initQuizPage({
+      configFetchImpl: mockConfigFetch({ ok: true, body: { country: 'ES' } }),
+      navigate: vi.fn(),
+    })
     await flushMicrotasks()
 
     const select = document.getElementById('quiz-country') as HTMLSelectElement

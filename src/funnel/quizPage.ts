@@ -10,8 +10,20 @@ import { evento } from './events'
 import { browserNavigate, type NavigateFn } from './navigation'
 import { bootPixel } from './pixel'
 import { bindAndHydrateCountry, readSelectedCountry } from './quizCountry'
-import { createQuizState, handleBack, handleExitBack, renderCurrent, type QuizContext } from './quizFlow'
-import { fillPhonePrefixes, hasVisibleFieldErrors, readContactValues, setSubmitDisabled, showFieldErrors } from './quizFormView'
+import {
+  createQuizState,
+  handleBack,
+  handleExitBack,
+  renderCurrent,
+  type QuizContext,
+} from './quizFlow'
+import {
+  fillPhonePrefixes,
+  hasVisibleFieldErrors,
+  readContactValues,
+  setSubmitDisabled,
+  showFieldErrors,
+} from './quizFormView'
 import { applyQuizLocale, resolveQuizLocale } from './quizLocale'
 import { applyStaticQuizCopy } from './quizPageI18n'
 import { dispatchQuizPayload, prepareQuizSubmission } from './quizPageSubmit'

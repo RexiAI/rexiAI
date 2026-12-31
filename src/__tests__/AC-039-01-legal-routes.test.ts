@@ -34,13 +34,13 @@ describe('AC-039-01: Legal routes HTTP 200 in production and local preview', () 
     const rewrites = config.rewrites ?? []
 
     const apiSubmissionsIdx = rewrites.findIndex(
-      (r) => r.source === '/api/submissions/:id' && r.destination === '/api/submissions?id=:id',
+      (r) => r.source === '/api/submissions/:id' && r.destination === '/api/submissions?id=:id'
     )
     const apiAdminIdx = rewrites.findIndex(
-      (r) => r.source === '/api/admin/:path*' && r.destination === '/api/admin?route=:path*',
+      (r) => r.source === '/api/admin/:path*' && r.destination === '/api/admin?route=:path*'
     )
     const catchAllIdx = rewrites.findIndex(
-      (r) => r.source === '/(.*)' && r.destination === '/index.html',
+      (r) => r.source === '/(.*)' && r.destination === '/index.html'
     )
 
     expect(apiSubmissionsIdx).toBeGreaterThanOrEqual(0)
@@ -49,7 +49,7 @@ describe('AC-039-01: Legal routes HTTP 200 in production and local preview', () 
 
     for (const legalPath of ['/privacy', '/privacidad', '/legal', '/aviso-legal']) {
       const idx = rewrites.findIndex(
-        (r) => r.source === legalPath && r.destination === '/index.html',
+        (r) => r.source === legalPath && r.destination === '/index.html'
       )
       expect(idx, `missing explicit rewrite for ${legalPath}`).toBeGreaterThan(apiAdminIdx)
       expect(idx, `rewrite for ${legalPath} must precede catch-all`).toBeLessThan(catchAllIdx)
@@ -81,7 +81,7 @@ describe('AC-039-01: Legal routes HTTP 200 in production and local preview', () 
       expect(heading.textContent?.trim().length).toBeGreaterThan(0)
       expect(document.querySelector('#hero')).toBeNull()
       expect(document.querySelector('#booking')).toBeNull()
-    },
+    }
   )
 
   it.each(['/legal', '/legal/', '/aviso-legal', '/aviso-legal/'])(
@@ -94,6 +94,6 @@ describe('AC-039-01: Legal routes HTTP 200 in production and local preview', () 
       expect(heading.textContent?.trim().length).toBeGreaterThan(0)
       expect(document.querySelector('#hero')).toBeNull()
       expect(document.querySelector('#booking')).toBeNull()
-    },
+    }
   )
 })

@@ -75,10 +75,10 @@ describe('AC-039-04: Dynamic Cal.com URL geo-routing on /resultado', () => {
     const defaultUrl = 'https://cal.com/default/30min'
 
     expect(resolveCalendarEmbedUrl({ country: 'mx', calendarUrlsByCountry, defaultUrl })).toBe(
-      'https://cal.com/partner-mx/30min',
+      'https://cal.com/partner-mx/30min'
     )
     expect(resolveCalendarEmbedUrl({ country: ' CO ', calendarUrlsByCountry, defaultUrl })).toBe(
-      'https://cal.com/partner-co/30min',
+      'https://cal.com/partner-co/30min'
     )
   })
 
@@ -87,10 +87,10 @@ describe('AC-039-04: Dynamic Cal.com URL geo-routing on /resultado', () => {
     const defaultUrl = 'https://cal.com/default/30min'
 
     expect(resolveCalendarEmbedUrl({ country: 'FR', calendarUrlsByCountry, defaultUrl })).toBe(
-      'https://cal.com/default/30min',
+      'https://cal.com/default/30min'
     )
     expect(resolveCalendarEmbedUrl({ country: '', calendarUrlsByCountry, defaultUrl })).toBe(
-      'https://cal.com/default/30min',
+      'https://cal.com/default/30min'
     )
   })
 
@@ -100,7 +100,7 @@ describe('AC-039-04: Dynamic Cal.com URL geo-routing on /resultado', () => {
         country: 'MX',
         calendarUrlsByCountry: { MX: 'http://cal.com/insecure' },
         defaultUrl: 'javascript:alert(1)',
-      }),
+      })
     ).toBe(CALENDAR_EMBED_URL)
 
     expect(
@@ -108,7 +108,7 @@ describe('AC-039-04: Dynamic Cal.com URL geo-routing on /resultado', () => {
         country: 'MX',
         calendarUrlsByCountry: {},
         defaultUrl: null,
-      }),
+      })
     ).toBe(CALENDAR_EMBED_URL)
   })
 
@@ -178,9 +178,9 @@ describe('AC-039-04: Dynamic Cal.com URL geo-routing on /resultado', () => {
             defaultUrl,
           })
           expect(url.startsWith('https://')).toBe(true)
-        },
+        }
       ),
-      { numRuns: 50 },
+      { numRuns: 50 }
     )
   })
 })

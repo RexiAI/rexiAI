@@ -139,7 +139,7 @@ async function openBrowserPage(): Promise<E2ePage> {
       '--window-size=1280,900',
       'about:blank',
     ],
-    { stdio: ['ignore', 'ignore', 'pipe'] },
+    { stdio: ['ignore', 'ignore', 'pipe'] }
   )
   const port = await readDevToolsPort(profileDir)
   const version = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()) as {
@@ -164,7 +164,7 @@ async function openBrowserPage(): Promise<E2ePage> {
         responseHeaders: [{ name: 'Content-Type', value: 'application/json' }],
         body: Buffer.from(body, 'utf8').toString('base64'),
       },
-      activeSessionId,
+      activeSessionId
     )
   })
 
@@ -185,7 +185,7 @@ async function openBrowserPage(): Promise<E2ePage> {
     const res = (await cdp.send(
       'Runtime.evaluate',
       { expression, awaitPromise: true, returnByValue: true },
-      sessionId,
+      sessionId
     )) as { exceptionDetails?: { text: string }; result: { value: T } }
     if (res.exceptionDetails) {
       throw new Error(`page evaluate threw: ${res.exceptionDetails.text}`)
@@ -227,24 +227,44 @@ async function verifyLegalRoutes(page: E2ePage, baseUrl: string): Promise<void> 
     const res = await fetch(url)
     assert(res.status === 200, `AC-039-29: ${route} returns HTTP 200 (got ${res.status})`)
     await page.navigate(url)
-    await page.waitFor(`(document.querySelector('h1')?.textContent || '').trim().length > 0`, `${route} h1`)
-    const heading = await page.evaluate<string>(`(document.querySelector('h1')?.textContent || '').trim()`)
-    assert(heading.length > 0 && !/404/i.test(heading), `AC-039-29: ${route} renders heading "${heading}"`)
+    await page.waitFor(
+      `(document.querySelector('h1')?.textContent || '').trim().length > 0`,
+      `${route} h1`
+    )
+    const heading = await page.evaluate<string>(
+      `(document.querySelector('h1')?.textContent || '').trim()`
+    )
+    assert(
+      heading.length > 0 && !/404/i.test(heading),
+      `AC-039-29: ${route} renders heading "${heading}"`
+    )
   }
 }
 
-async function answerFiveQuizQuestions(page: E2ePage, expectEnsNis2: boolean, label: string): Promise<void> {
+async function answerFiveQuizQuestions(
+  page: E2ePage,
+  expectEnsNis2: boolean,
+  label: string
+): Promise<void> {
   await page.waitFor(`document.querySelectorAll('.quiz-option').length > 0`, `${label} q1`)
   await page.evaluate(`document.querySelectorAll('.quiz-option')[0]?.click()`)
   await sleep(350)
   await page.evaluate(`document.querySelectorAll('.quiz-option')[0]?.click()`)
   await sleep(350)
 
-  const q3Text = await page.evaluate<string>(`document.querySelector('#question-options')?.textContent || ''`)
+  const q3Text = await page.evaluate<string>(
+    `document.querySelector('#question-options')?.textContent || ''`
+  )
   if (expectEnsNis2) {
-    assert(q3Text.includes('ENS') && q3Text.includes('NIS2'), `${label}: normativa_brechas shows ENS & NIS2`)
+    assert(
+      q3Text.includes('ENS') && q3Text.includes('NIS2'),
+      `${label}: normativa_brechas shows ENS & NIS2`
+    )
   } else {
-    assert(!q3Text.includes('ENS') && !q3Text.includes('NIS2'), `${label}: normativa_brechas omits ENS & NIS2`)
+    assert(
+      !q3Text.includes('ENS') && !q3Text.includes('NIS2'),
+      `${label}: normativa_brechas omits ENS & NIS2`
+    )
   }
 
   for (let step = 0; step < 3; step += 1) {
@@ -265,20 +285,22 @@ async function verifyCountryFlow(
     expectedCalUrl: string
     checkBookingCta: boolean
     tag: string
-  },
+  }
 ): Promise<void> {
   page.setMockCountry(spec.country)
   await page.navigate(`${baseUrl}/`)
   await page.waitFor(`!!document.querySelector('#hero .hero-eyebrow')`, `${spec.tag} hero`)
   await sleep(200)
 
-  const eyebrow = await page.evaluate<string>(`document.querySelector('#hero .hero-eyebrow')?.textContent || ''`)
+  const eyebrow = await page.evaluate<string>(
+    `document.querySelector('#hero .hero-eyebrow')?.textContent || ''`
+  )
   if (spec.expectSpainEyebrow) {
     assert(eyebrow.includes('en España'), `${spec.tag}: hero eyebrow includes "en España"`)
   } else {
     assert(
       !eyebrow.includes('en España') && !eyebrow.includes('in Spain'),
-      `${spec.tag}: hero eyebrow omits Spain geography (got "${eyebrow}")`,
+      `${spec.tag}: hero eyebrow omits Spain geography (got "${eyebrow}")`
     )
   }
 
@@ -291,19 +313,25 @@ async function verifyCountryFlow(
         text: (document.querySelector('#booking')?.textContent || '').toLowerCase(),
       }
     })()`)
-    assert(booking.count === 1 && booking.href === '/quiz', `${spec.tag}: #booking has single CTA to /quiz`)
-    assert(!booking.text.includes('horas manuales'), `${spec.tag}: #booking omits legacy "horas manuales"`)
+    assert(
+      booking.count === 1 && booking.href === '/quiz',
+      `${spec.tag}: #booking has single CTA to /quiz`
+    )
+    assert(
+      !booking.text.includes('horas manuales'),
+      `${spec.tag}: #booking omits legacy "horas manuales"`
+    )
   }
 
   await page.navigate(`${baseUrl}/quiz`)
   await answerFiveQuizQuestions(page, spec.expectEnsNis2, spec.tag)
 
   const selectedCountry = await page.evaluate<string>(
-    `(document.getElementById('quiz-country') || {}).value || ''`,
+    `(document.getElementById('quiz-country') || {}).value || ''`
   )
   assert(
     selectedCountry === spec.expectedSelect,
-    `${spec.tag}: #quiz-country pre-selected to "${spec.expectedSelect}" (got "${selectedCountry}")`,
+    `${spec.tag}: #quiz-country pre-selected to "${spec.expectedSelect}" (got "${selectedCountry}")`
   )
 
   await page.evaluate(`(() => {
@@ -314,7 +342,11 @@ async function verifyCountryFlow(
     document.getElementById('quiz-form')?.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }))
   })()`)
 
-  await page.waitFor(`window.location.pathname.includes('/resultado')`, `${spec.tag} /resultado`, 15000)
+  await page.waitFor(
+    `window.location.pathname.includes('/resultado')`,
+    `${spec.tag} /resultado`,
+    15000
+  )
   await page.waitFor(
     `(() => {
       const link = document.getElementById('plan-b-link')?.getAttribute('href') || ''
@@ -323,7 +355,7 @@ async function verifyCountryFlow(
       return link.includes('cal.com') || hasInline
     })()`,
     `${spec.tag} cal link`,
-    20000,
+    20000
   )
 
   const resolved = await page.evaluate<{ href: string; calLink: string }>(`(() => {
@@ -336,7 +368,7 @@ async function verifyCountryFlow(
   const matches = resolved.href.startsWith(spec.expectedCalUrl) || resolved.calLink === expectedPath
   assert(
     matches,
-    `${spec.tag}: /resultado resolves ${spec.expectedCalUrl} (got ${JSON.stringify(resolved)})`,
+    `${spec.tag}: /resultado resolves ${spec.expectedCalUrl} (got ${JSON.stringify(resolved)})`
   )
 }
 

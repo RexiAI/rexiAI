@@ -34,7 +34,8 @@ function parseFunnelConfig(raw: unknown): FunnelSiteConfig {
   const data = raw as Record<string, unknown>
   return {
     country: normalizeCountry(data.country),
-    calendarUrlDefault: typeof data.calendarUrlDefault === 'string' ? data.calendarUrlDefault : null,
+    calendarUrlDefault:
+      typeof data.calendarUrlDefault === 'string' ? data.calendarUrlDefault : null,
     calendarUrlsByCountry: normalizeUrlMap(data.calendarUrlsByCountry),
   }
 }

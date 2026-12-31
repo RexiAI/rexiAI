@@ -51,7 +51,8 @@ function parseSiteConfig(raw: unknown): SiteConfig {
   return {
     billingEnabled: data.billingEnabled !== false,
     country: normalizeCountry(data.country),
-    calendarUrlDefault: typeof data.calendarUrlDefault === 'string' ? data.calendarUrlDefault : null,
+    calendarUrlDefault:
+      typeof data.calendarUrlDefault === 'string' ? data.calendarUrlDefault : null,
     calendarUrlsByCountry: normalizeUrlMap(data.calendarUrlsByCountry),
     ready: true,
   }

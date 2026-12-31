@@ -31,7 +31,7 @@ describe('AC-039-02: Expose geo country and configurable calendar URL map in /ap
     const { res, captured } = createMockRes()
     await configHandler(
       { method: 'GET', headers: { 'X-Vercel-IP-Country': ' mx ' }, query: {} },
-      res,
+      res
     )
 
     expect(captured.status).toBe(200)
@@ -114,7 +114,7 @@ describe('AC-039-02: Expose geo country and configurable calendar URL map in /ap
           calendarUrlDefault: 'https://cal.com/default/30min',
           calendarUrlsByCountry: { US: 'https://cal.com/partner-us/30min' },
         }),
-      }),
+      })
     )
 
     vi.resetModules()
@@ -166,7 +166,7 @@ describe('AC-039-02: Expose geo country and configurable calendar URL map in /ap
         const { res, captured } = createMockRes()
         await configHandler(
           { method: 'GET', headers: { 'x-vercel-ip-country': rawCountry }, query: {} },
-          res,
+          res
         )
         const body = captured.body as {
           country: string
@@ -179,7 +179,7 @@ describe('AC-039-02: Expose geo country and configurable calendar URL map in /ap
           expect(v.startsWith('https://')).toBe(true)
         }
       }),
-      { numRuns: 30 },
+      { numRuns: 30 }
     )
   })
 })

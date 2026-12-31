@@ -35,7 +35,7 @@ async function renderHeroWithCountry(country: string, locale: 'es' | 'en') {
         calendarUrlDefault: null,
         calendarUrlsByCountry: {},
       }),
-    }),
+    })
   )
   vi.resetModules()
   const { I18nProvider: FreshI18nProvider } = await import('../i18n/I18nContext')
@@ -87,7 +87,7 @@ describe('AC-039-06: Country-aware hero & quiz copy localization and #booking si
       const esEyebrow = esView.container.querySelector('.hero-eyebrow')!.textContent ?? ''
       expect(esEyebrow).not.toContain('en España')
       expect(esEyebrow).toBe(
-        'Prevención de fuga de datos (DLP) y automatización segura · Pymes B2B',
+        'Prevención de fuga de datos (DLP) y automatización segura · Pymes B2B'
       )
       cleanup()
 
@@ -95,7 +95,7 @@ describe('AC-039-06: Country-aware hero & quiz copy localization and #booking si
       const enEyebrow = enView.container.querySelector('.hero-eyebrow')!.textContent ?? ''
       expect(enEyebrow).not.toContain('in Spain')
       expect(enEyebrow).toBe('Data loss prevention (DLP) and secure automation · B2B SMEs')
-    },
+    }
   )
 
   it.each(['ES', 'FR'])(
@@ -107,7 +107,7 @@ describe('AC-039-06: Country-aware hero & quiz copy localization and #booking si
 
       const enView = await renderHeroWithCountry(country, 'en')
       expect(enView.container.querySelector('.hero-eyebrow')!.textContent).toContain('in Spain')
-    },
+    }
   )
 
   it.each(['MX', 'US'])(
@@ -127,7 +127,7 @@ describe('AC-039-06: Country-aware hero & quiz copy localization and #booking si
       expect(enFirstOption).not.toContain('NIS2')
       expect(enFirstOption).toContain('SOC 2')
       vi.useRealTimers()
-    },
+    }
   )
 
   it('AC-039-27 — Quiz normativa_brechas option retains ENS and NIS2 for ES visitors', async () => {
@@ -164,6 +164,6 @@ describe('AC-039-06: Country-aware hero & quiz copy localization and #booking si
       expect(actions[0]!.getAttribute('href')).toBe('/quiz')
       expect(booking.querySelector('.booking-cta-card__secondary')).toBeNull()
       expect(booking.querySelector('a[href*="cal.com"]')).toBeNull()
-    },
+    }
   )
 })
