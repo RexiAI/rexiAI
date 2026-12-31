@@ -38,12 +38,8 @@ describe('AC-024-01: B2B CSS design tokens, typography, and visual foundation', 
 
     expect(bookingPrimary).toContain('var(--color-accent)')
     expect(bookingPrimary).toContain('var(--color-white)')
-    expect(appCss).toMatch(
-      /\.booking-cta-card__primary,\s*\n?\.booking-cta-card__secondary\s*\{[^}]*min-height:\s*44px/s
-    )
-    expect(appCss).toMatch(
-      /\.booking-cta-card__primary,\s*\n?\.booking-cta-card__secondary\s*\{[^}]*border-radius:\s*var\(--radius-md\)/s
-    )
+    expect(bookingPrimary).toMatch(/min-height:\s*44px/)
+    expect(bookingPrimary).toContain('var(--radius-md)')
 
     for (const rule of [primaryHero, contactCta]) {
       expect(rule).toContain('var(--color-accent)')

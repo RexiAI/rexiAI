@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import { createElement } from 'react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import App from '../App'
 import { evaluateQuiz, type QuizAnswers } from '../domain/quizScoring'
@@ -85,26 +85,12 @@ describe('AC-030 Task 5 — SPA routing, landing CTAs & BookingWidget retirement
     }
   })
 
-  it('AC-030-25: BookingSection retires BookingWidget and provides links to /quiz and Cal.com', () => {
+  it('AC-030-25: BookingSection retires BookingWidget and provides a single CTA link to /quiz', () => {
     const { container } = render(createElement(App))
     const bookingSection = container.querySelector('#booking')
     expect(bookingSection).toBeTruthy()
     expect(bookingSection?.querySelector('.booking-widget')).toBeNull()
     expect(bookingSection?.querySelector('a[href="/quiz"]')).toBeTruthy()
-    expect(
-      bookingSection?.querySelector('a[href="https://cal.com/daniel-bueno-pacheco"]')
-    ).toBeTruthy()
-  })
-
-  it('BookingSection Cal.com CTA link is configurable via VITE_CALENDAR_DIRECT_URL', () => {
-    vi.stubEnv('VITE_CALENDAR_DIRECT_URL', 'https://cal.com/otro-perfil/30min')
-    try {
-      const { container } = render(createElement(App))
-      expect(
-        container.querySelector('#booking a[href="https://cal.com/otro-perfil/30min"]')
-      ).toBeTruthy()
-    } finally {
-      vi.unstubAllEnvs()
-    }
+    expect(bookingSection?.querySelectorAll('.booking-cta-card__actions a')).toHaveLength(1)
   })
 })

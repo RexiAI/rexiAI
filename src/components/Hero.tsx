@@ -1,10 +1,15 @@
+import { resolveHeroEyebrow } from '../domain/regionalCopy'
+import { useSiteConfig } from '../hooks/useSiteConfig'
 import { useI18n } from '../i18n/I18nContext'
 
 export function Hero() {
-  const { dict } = useI18n()
+  const { dict, locale } = useI18n()
+  const { country } = useSiteConfig()
+  const eyebrow = resolveHeroEyebrow(locale, country, dict.hero.eyebrow)
+
   return (
     <section id="hero" className="hero">
-      <p className="hero-eyebrow">{dict.hero.eyebrow}</p>
+      <p className="hero-eyebrow">{eyebrow}</p>
       <h1 className="hero-title">{dict.hero.headline}</h1>
       <p className="hero-subtext">{dict.hero.subtext}</p>
       <div className="hero-ctas">

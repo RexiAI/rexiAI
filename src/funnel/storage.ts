@@ -9,6 +9,7 @@ export interface FunnelStoredResult {
   readonly email: string
   readonly phone: string
   readonly company: string
+  readonly country?: string
   readonly score: number
   readonly encaja: boolean
   readonly conFecha: boolean

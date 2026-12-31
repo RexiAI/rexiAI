@@ -16,10 +16,25 @@ import { requireMethod } from './_lib/routeGuards.js'
 
 const POST_ONLY = ['POST']
 
-function signatureValid(secret: string, rawBody: string, provided: string): boolean {
+function configuredWebhookSecrets(): string[] {
+  const primary = envValue('CAL_WEBHOOK_SECRET')
+  const extras = (envValue('CAL_WEBHOOK_SECRETS') ?? '')
+    .split(',')
+    .map((entry) => entry.trim())
+    .filter((entry) => entry.length > 0)
+  const combined = primary ? [primary, ...extras] : extras
+  return Array.from(new Set(combined))
+}
+
+function signatureValid(secrets: readonly string[], rawBody: string, provided: string): boolean {
   if (!provided) return false
-  const expected = createHmac('sha256', secret).update(rawBody).digest('hex')
-  return safeEqualStrings(provided.toLowerCase(), expected)
+  const normalized = provided.toLowerCase()
+  let matched = false
+  for (const secret of secrets) {
+    const expected = createHmac('sha256', secret).update(rawBody).digest('hex')
+    if (safeEqualStrings(normalized, expected)) matched = true
+  }
+  return matched
 }
 
 function parseBody(rawBody: string, body: unknown): unknown {
@@ -32,8 +47,8 @@ function parseBody(rawBody: string, body: unknown): unknown {
 }
 
 function validateRequest(req: ApiRequest, res: ApiResponse): NormalizedCalEvent | null {
-  const secret = envValue('CAL_WEBHOOK_SECRET')
-  if (!secret) {
+  const secrets = configuredWebhookSecrets()
+  if (secrets.length === 0) {
     sendError({
       res,
       status: 503,
@@ -44,7 +59,7 @@ function validateRequest(req: ApiRequest, res: ApiResponse): NormalizedCalEvent 
   }
   const rawBody = req.bodyRaw ?? (req.body === undefined ? '' : JSON.stringify(req.body))
   const provided = headerValue(req, 'x-cal-signature-256')
-  if (!signatureValid(secret, rawBody, provided)) {
+  if (!signatureValid(secrets, rawBody, provided)) {
     sendError({ res, status: 401, code: 'INVALID_SIGNATURE', message: 'Invalid signature' })
     return null
   }

@@ -24,12 +24,15 @@ export interface QuizState {
   submitting: boolean
   locale: Locale
   activeView: ActiveQuizView
+  country: string
+  countryManualOverride: boolean
 }
 
 export interface QuizContext {
   readonly state: QuizState
   readonly navigate: NavigateFn
   readonly fetchImpl?: typeof fetch
+  readonly configFetchImpl?: typeof fetch
 }
 
 export function initialAnswers(): FunnelAnswers {
@@ -51,6 +54,8 @@ export function createQuizState(locale: Locale = 'es'): QuizState {
     submitting: false,
     locale,
     activeView: 'question',
+    country: 'ES',
+    countryManualOverride: false,
   }
 }
 
@@ -82,6 +87,7 @@ export function renderCurrent(ctx: QuizContext): void {
     total: TOTAL_QUESTIONS,
     selected: state.answers[question.id],
     locale: state.locale,
+    country: state.country,
     onSelect: (option) => handleAnswer(ctx, option),
   })
 }

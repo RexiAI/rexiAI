@@ -17,7 +17,12 @@ describe('GET /api/config', () => {
     const { res, captured } = createMockRes()
     await configHandler({ method: 'GET', headers: {}, query: {} } as never, res)
     expect(captured.status).toBe(200)
-    expect(captured.body).toEqual({ billingEnabled: true })
+    expect(captured.body).toEqual({
+      billingEnabled: true,
+      country: 'ES',
+      calendarUrlDefault: null,
+      calendarUrlsByCountry: {},
+    })
   })
 
   it('reports billing disabled only for the exact false value', async () => {
@@ -25,7 +30,12 @@ describe('GET /api/config', () => {
     expect(isBillingEnabled()).toBe(false)
     const { res, captured } = createMockRes()
     await configHandler({ method: 'GET', headers: {}, query: {} } as never, res)
-    expect(captured.body).toEqual({ billingEnabled: false })
+    expect(captured.body).toEqual({
+      billingEnabled: false,
+      country: 'ES',
+      calendarUrlDefault: null,
+      calendarUrlsByCountry: {},
+    })
 
     process.env['BILLING_ENABLED'] = 'no'
     expect(isBillingEnabled()).toBe(true)

@@ -18,6 +18,7 @@ export interface QuizPayloadInput {
     readonly empresa?: string
     readonly email: string
     readonly telefono: string
+    readonly country?: string
   }
   readonly attribution?: AttributionData
   readonly metaCookies?: MetaCookies

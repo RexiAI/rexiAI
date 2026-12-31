@@ -1,3 +1,5 @@
+import { toSafeHttpsUrl } from '../domain/quizValidation'
+
 export const CORTE_ENCAJA = 40
 export const SINGLE_RED_FLAG_CAP = 38
 export const MULTI_RED_FLAG_CAP = 20
@@ -18,4 +20,23 @@ const LOCAL_HOSTS = ['localhost', '127.0.0.1']
 
 export function isLocalHost(hostname: string): boolean {
   return LOCAL_HOSTS.includes(hostname)
+}
+
+export interface CalendarUrlResolutionInput {
+  readonly country?: string
+  readonly calendarUrlsByCountry?: Readonly<Record<string, string>>
+  readonly defaultUrl?: string | null
+}
+
+function countryUrlCandidate(input: CalendarUrlResolutionInput): string | undefined {
+  const normalized = input.country?.trim().toUpperCase()
+  if (!normalized || !input.calendarUrlsByCountry) return undefined
+  return input.calendarUrlsByCountry[normalized]
+}
+
+export function resolveCalendarEmbedUrl(input: CalendarUrlResolutionInput): string {
+  const fromCountry = toSafeHttpsUrl(countryUrlCandidate(input))
+  if (fromCountry) return fromCountry
+  const fromDefault = toSafeHttpsUrl(input.defaultUrl ?? undefined)
+  return fromDefault ?? CALENDAR_EMBED_URL
 }

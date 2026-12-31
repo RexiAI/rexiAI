@@ -31,6 +31,7 @@ function toStoredResult(
     email: input.contact.email,
     phone: input.contact.telefono,
     company: input.contact.empresa ?? '',
+    ...(input.contact.country ? { country: input.contact.country } : {}),
     score: resultado.score,
     encaja: resultado.encaja,
     conFecha: resultado.conFecha,
