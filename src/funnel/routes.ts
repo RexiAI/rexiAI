@@ -3,6 +3,10 @@ const FUNNEL_ROUTES: Record<string, string> = {
   '/resultado': '/resultado.html',
   '/result': '/resultado.html',
   '/gracias': '/gracias.html',
+  '/privacy': '/index.html',
+  '/privacidad': '/index.html',
+  '/legal': '/index.html',
+  '/aviso-legal': '/index.html',
 }
 
 export function resolveFunnelRoute(pathname: string): string | null {

@@ -149,7 +149,7 @@ describe('AC-036 — quiz de ciberseguridad de RexiAI', () => {
     ).toMatchObject({ score: 98, encaja: true, answers: { entorno: 'm365' } })
   })
 
-  it('AC-036-04 — copy nuevo, resultado de exposición y sin rol', () => {
+  it('AC-036-04 — copy nuevo, resultado de exposición y sin rol', async () => {
     const quizHtml = readFileSync(path.resolve(process.cwd(), 'quiz.html'), 'utf8')
     const resultHtml = readFileSync(path.resolve(process.cwd(), 'resultado.html'), 'utf8')
     expect(quizHtml).toContain('Descubre qué exposición tienen tus datos')
@@ -170,7 +170,17 @@ describe('AC-036 — quiz de ciberseguridad de RexiAI', () => {
     vi.stubGlobal('fbq', vi.fn())
     const cal = mockCal()
     seedFunnelResult()
-    initResultadoPage({ navigate: vi.fn(), fetchImpl: vi.fn() as unknown as typeof fetch })
+    const configFetchImpl = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ country: 'ES', calendarUrlDefault: null, calendarUrlsByCountry: {} }),
+    }) as unknown as typeof fetch
+    initResultadoPage({
+      navigate: vi.fn(),
+      fetchImpl: vi.fn() as unknown as typeof fetch,
+      configFetchImpl,
+    })
+    await new Promise((r) => setTimeout(r, 0))
     expect(textById('resultado-figura')).toContain('98/100')
     expect(textById('resultado-figura')).toContain('Exposición crítica')
     expect(bodyText()).not.toContain('€')

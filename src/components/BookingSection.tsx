@@ -1,47 +1,20 @@
-import { toSafeHttpsUrl } from '../domain/quizValidation'
 import type { Locale } from '../i18n/dictionary'
 import { useI18n } from '../i18n/I18nContext'
 
 import { BookingIntro } from './BookingIntro'
 
-const DEFAULT_CAL_DIRECT_URL = 'https://cal.com/daniel-bueno-pacheco'
-
-function resolveCalDirectUrl(): string {
-  return toSafeHttpsUrl(import.meta.env.VITE_CALENDAR_DIRECT_URL) ?? DEFAULT_CAL_DIRECT_URL
-}
-
 const CTA_COPY = {
   es: {
     title: 'Empieza con el diagnóstico de 2 minutos',
-    body: 'Hemos sustituido el formulario anterior por el diagnóstico gratuito para calcular tus horas manuales perdidas al año, detectar tus 4 áreas de exposición y reservar tu sesión.',
+    body: 'Responde 5 preguntas breves para evaluar tu exposición DLP en Microsoft 365 o Google Workspace y reservar tu sesión técnica de diagnóstico.',
     primary: 'Hacer diagnóstico gratuito',
-    secondary: 'Agendar directamente en Cal.com',
   },
   en: {
     title: 'Start with the 2-minute diagnostic',
-    body: 'We retired the legacy booking form. Complete the free DLP diagnostic to estimate annual manual hours lost, review your 4 exposure areas, and book on Cal.com.',
+    body: 'Answer 5 quick questions to assess your DLP exposure in Microsoft 365 or Google Workspace and book your technical diagnostic session.',
     primary: 'Start diagnostic quiz',
-    secondary: 'Book directly on Cal.com',
   },
 } as const
-
-function BookingCtaActions({ primary, secondary }: { primary: string; secondary: string }) {
-  return (
-    <div className="booking-cta-card__actions">
-      <a href="/quiz" className="booking-cta-card__primary">
-        {primary}
-      </a>
-      <a
-        href={resolveCalDirectUrl()}
-        className="booking-cta-card__secondary"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {secondary}
-      </a>
-    </div>
-  )
-}
 
 function BookingCtaCard({ locale }: { locale: Locale }) {
   const copy = CTA_COPY[locale]
@@ -49,7 +22,11 @@ function BookingCtaCard({ locale }: { locale: Locale }) {
     <div className="booking-cta-card">
       <p className="booking-cta-card__title">{copy.title}</p>
       <p className="booking-cta-card__body">{copy.body}</p>
-      <BookingCtaActions primary={copy.primary} secondary={copy.secondary} />
+      <div className="booking-cta-card__actions">
+        <a href="/quiz" className="booking-cta-card__primary">
+          {copy.primary}
+        </a>
+      </div>
     </div>
   )
 }

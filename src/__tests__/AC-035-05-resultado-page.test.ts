@@ -37,7 +37,12 @@ function setupResultado(local = false): ResultadoHarness {
   const fbq = vi.fn()
   ;(window as unknown as { fbq?: unknown }).fbq = fbq
   const cal = mockCal()
-  initResultadoPage({ navigate, fetchImpl: fetchMock as unknown as typeof fetch })
+  const configFetchImpl = vi.fn().mockResolvedValue({
+    ok: true,
+    status: 200,
+    json: async () => ({ country: 'ES', calendarUrlDefault: null, calendarUrlsByCountry: {} }),
+  }) as unknown as typeof fetch
+  initResultadoPage({ navigate, fetchImpl: fetchMock as unknown as typeof fetch, configFetchImpl })
   return { navigate, fetchMock, fbq, cal }
 }
 
@@ -105,9 +110,10 @@ describe('AC-035 Task 5 — página resultado.html', () => {
     expect(body).not.toContain('Las 4 áreas')
   })
 
-  it('AC-035-27 — el calendario va precargado con los datos del quiz', () => {
+  it('AC-035-27 — el calendario va precargado con los datos del quiz', async () => {
     seedFunnelResult()
     const { cal } = setupResultado()
+    await flushPromises()
     const inline = calInlineConfig(cal)
     expect(inline?.calLink).toBe('daniel-bueno-pacheco/30min')
     const config = inline?.config as Record<string, unknown>
@@ -136,9 +142,10 @@ describe('AC-035 Task 5 — página resultado.html', () => {
     }
   })
 
-  it('AC-035-29 — plan B si el calendario no carga', () => {
+  it('AC-035-29 — plan B si el calendario no carga', async () => {
     seedFunnelResult()
     const { cal, fbq } = setupResultado()
+    await flushPromises()
     expect(document.getElementById('plan-b')?.hidden).toBe(true)
     vi.advanceTimersByTime(11999)
     expect(document.getElementById('plan-b')?.hidden).toBe(true)
@@ -159,14 +166,16 @@ describe('AC-035 Task 5 — página resultado.html', () => {
     saveCookieConsent('accepted')
     seedFunnelResult()
     const second = setupResultado()
+    await flushPromises()
     second.cal.dispatch('linkFailed')
     expect(document.getElementById('plan-b')?.hidden).toBe(false)
     expect(fbqEvents(second.fbq).filter((call) => call[1] === 'AgendaPlanB')).toHaveLength(1)
   })
 
-  it('AC-035-30 — reserva hecha: diag_cita y salto a /gracias', () => {
+  it('AC-035-30 — reserva hecha: diag_cita y salto a /gracias', async () => {
     seedFunnelResult()
     const { cal, fbq, navigate } = setupResultado()
+    await flushPromises()
     cal.dispatch('bookingSuccessfulV2', { startTime: '2027-01-15T10:00:00Z' })
     expect(JSON.parse(localStorage.getItem('diag_cita') ?? '{}')).toEqual({
       inicio: '2027-01-15T10:00:00Z',

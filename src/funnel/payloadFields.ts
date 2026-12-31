@@ -22,12 +22,14 @@ export function contactFields(contact: {
   readonly empresa?: string
   readonly email: string
   readonly telefono: string
+  readonly country?: string
 }): Record<string, unknown> {
   return {
     nombre: contact.nombre,
     empresa: contact.empresa ?? '',
     email: contact.email,
     telefono: contact.telefono,
+    ...(contact.country ? { country: contact.country } : {}),
   }
 }
 

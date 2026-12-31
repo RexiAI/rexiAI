@@ -148,6 +148,7 @@ describe('AC-037 Task 5 — Modern Slate/Navy Design System, Clean Option Cards 
           empresa: 'Norte SA',
           email: 'marta@norte.es',
           telefono: '+34 600123456',
+          country: 'ES',
         },
         attribution: readAttribution(),
         metaCookies: { fbp: '', fbc: '' },

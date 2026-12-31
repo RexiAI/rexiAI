@@ -9,20 +9,9 @@ import { byId } from './dom'
 import { evento } from './events'
 import { browserNavigate, type NavigateFn } from './navigation'
 import { bootPixel } from './pixel'
-import {
-  createQuizState,
-  handleBack,
-  handleExitBack,
-  renderCurrent,
-  type QuizContext,
-} from './quizFlow'
-import {
-  fillPhonePrefixes,
-  hasVisibleFieldErrors,
-  readContactValues,
-  setSubmitDisabled,
-  showFieldErrors,
-} from './quizFormView'
+import { bindAndHydrateCountry, readSelectedCountry } from './quizCountry'
+import { createQuizState, handleBack, handleExitBack, renderCurrent, type QuizContext } from './quizFlow'
+import { fillPhonePrefixes, hasVisibleFieldErrors, readContactValues, setSubmitDisabled, showFieldErrors } from './quizFormView'
 import { applyQuizLocale, resolveQuizLocale } from './quizLocale'
 import { applyStaticQuizCopy } from './quizPageI18n'
 import { dispatchQuizPayload, prepareQuizSubmission } from './quizPageSubmit'
@@ -37,6 +26,7 @@ import './quizPage.css'
 export interface QuizPageOptions {
   readonly navigate?: NavigateFn
   readonly fetchImpl?: typeof fetch
+  readonly configFetchImpl?: typeof fetch
 }
 
 function collectValidContact(locale: Locale): { contact: QuizPayloadInput['contact'] } | null {
@@ -52,6 +42,7 @@ function collectValidContact(locale: Locale): { contact: QuizPayloadInput['conta
       empresa: values.empresa.trim(),
       email: values.email.trim(),
       telefono: formatInternationalPhone(values.phonePrefix, values.phoneNumber),
+      country: readSelectedCountry(),
     },
   }
 }
@@ -136,9 +127,11 @@ export function initQuizPage(options: QuizPageOptions = {}): void {
     state: createQuizState(locale),
     navigate: options.navigate ?? browserNavigate,
     fetchImpl: options.fetchImpl,
+    configFetchImpl: options.configFetchImpl,
   }
   applyStaticQuizCopy(locale)
   bindHandlers(ctx)
+  bindAndHydrateCountry(ctx)
   renderCurrent(ctx)
 }
 

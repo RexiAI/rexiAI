@@ -1,6 +1,7 @@
 import { buildPrefilledCalendarUrl } from '../domain/quizCalendarUrl'
 import type { StoredQuizResult } from '../domain/quizStorage'
 
+import { ensureCal } from './calLoader'
 import { CALENDAR_EMBED_URL } from './config'
 import type { FunnelStoredResult } from './storage'
 
@@ -22,17 +23,6 @@ export interface CalendarHandlers {
   readonly onBooking: (startTime: string) => void
 }
 
-interface CalCallable {
-  (...args: unknown[]): void
-  q?: unknown[][]
-  ns?: Record<string, CalCallable>
-  loaded?: boolean
-}
-
-interface CalWindow {
-  Cal?: CalCallable
-}
-
 export function calendarLinkFromUrl(url: string): string {
   try {
     return new URL(url).pathname.replace(/^\/+/, '')
@@ -51,15 +41,18 @@ function cleanText(value: string | undefined): string {
   return typeof value === 'string' ? value.trim() : ''
 }
 
-export function buildCalendarConfig(result: FunnelStoredResult): CalendarConfig {
+export function buildCalendarConfig(
+  result: FunnelStoredResult,
+  calendarEmbedUrl = CALENDAR_EMBED_URL
+): CalendarConfig {
   const prefill: CalendarPrefill = {
     name: cleanText(result.name),
     email: cleanText(result.email),
     attendeePhoneNumber: cleanText(result.phone).replace(/\s+/g, ''),
   }
   return {
-    calLink: calendarLinkFromUrl(CALENDAR_EMBED_URL),
-    link: buildPrefilledCalendarUrl(CALENDAR_EMBED_URL, calendarSource(result)),
+    calLink: calendarLinkFromUrl(calendarEmbedUrl),
+    link: buildPrefilledCalendarUrl(calendarEmbedUrl, calendarSource(result)),
     prefill,
   }
 }
@@ -83,51 +76,6 @@ function pickStartTime(records: Record<string, unknown>[]): string {
 export function extractStartTime(event: unknown): string {
   const rec = recordOf(event)
   return pickStartTime([rec, recordOf(rec.detail), recordOf(rec.data)])
-}
-
-function calWindow(): CalWindow {
-  return globalThis as unknown as CalWindow
-}
-
-function ensureCal(): CalCallable {
-  const host = calWindow()
-  if (typeof host.Cal === 'function') {
-    return host.Cal
-  }
-  const cal = ((...args: unknown[]) => {
-    if (!cal.loaded) {
-      cal.loaded = true
-      cal.ns = cal.ns ?? {}
-      ensureCalScript()
-    }
-    const [command, namespace] = args
-    if (command === 'init' && typeof namespace === 'string') {
-      const api = ((...apiArgs: unknown[]) => {
-        api.q?.push(apiArgs)
-      }) as CalCallable
-      api.q = []
-      cal.ns![namespace] = cal.ns![namespace] ?? api
-      cal.ns![namespace].q!.push(args)
-      cal.q!.push(['initNamespace', namespace])
-      return
-    }
-    cal.q!.push(args)
-  }) as CalCallable
-  cal.q = []
-  cal.ns = {}
-  cal.loaded = false
-  host.Cal = cal
-  return cal
-}
-
-function ensureCalScript(): void {
-  if (document.querySelector('script[src="https://app.cal.com/embed/embed.js"]')) {
-    return
-  }
-  const script = document.createElement('script')
-  script.async = true
-  script.src = 'https://app.cal.com/embed/embed.js'
-  document.head.appendChild(script)
 }
 
 export function mountCalendarEmbed(input: {
