@@ -342,11 +342,7 @@ async function verifyCountryFlow(
     document.getElementById('quiz-form')?.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }))
   })()`)
 
-  await page.waitFor(
-    `window.location.pathname.includes('/result')`,
-    `${spec.tag} /result`,
-    15000
-  )
+  await page.waitFor(`window.location.pathname.includes('/result')`, `${spec.tag} /result`, 15000)
   await page.waitFor(
     `(() => {
       const link = document.getElementById('plan-b-link')?.getAttribute('href') || ''

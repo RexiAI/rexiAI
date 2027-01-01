@@ -32,8 +32,8 @@ function answerAllQuizQuestions(): void {
     'En los próximos 2–3 meses',
   ]
   for (const label of labels) {
-    const btn = Array.from(document.querySelectorAll<HTMLButtonElement>('.quiz-option')).find(
-      (b) => (b.textContent ?? '').includes(label)
+    const btn = Array.from(document.querySelectorAll<HTMLButtonElement>('.quiz-option')).find((b) =>
+      (b.textContent ?? '').includes(label)
     )
     btn?.click()
     vi.advanceTimersByTime(300)

@@ -134,7 +134,12 @@ describe('AC-040 Task 2 — Renamed src/funnel/ modules and English exported sym
 
     resetFunnelGlobals()
     saveCookieConsent('accepted')
-    const disqualified = setupResult({ encaja: false, conFecha: false, score: 35, nivel: 'no_encaja' })
+    const disqualified = setupResult({
+      encaja: false,
+      conFecha: false,
+      score: 35,
+      nivel: 'no_encaja',
+    })
     expect(customEvents(disqualified.fbq)).toEqual(['VeAgenda', 'ResultadoNoEncaja'])
     expect(disqualified.cal.calls.some((call) => call[0] === 'inline')).toBe(false)
 
