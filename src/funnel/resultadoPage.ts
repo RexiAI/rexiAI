@@ -13,7 +13,7 @@ import { evento } from './events'
 import { isLocalMode } from './local'
 import { browserNavigate, type NavigateFn } from './navigation'
 import { bootPixel } from './pixel'
-import { RESULTADO_COPY } from './resultadoCopy'
+import { RESULTADO_CONTENT } from './resultadoContent'
 import { initNoEncajaForm, type NoEncajaOptions } from './resultadoNoEncaja'
 import {
   hideResultPage,
@@ -83,10 +83,10 @@ function setupQualifiedCalendar(config: CalendarConfig, options: ResultadoPageOp
 function showQualified(result: FunnelStoredResult, options: ResultadoPageOptions): void {
   showResultViews('qualified-screen')
   renderQualifiedContent(result)
-  evento('VeAgenda', RESULTADO_COPY.eventoAgenda)
+  evento('VeAgenda', RESULTADO_CONTENT.eventoAgenda)
   if (result.conFecha) {
     evento('VeCalendario', {
-      content_name: RESULTADO_COPY.eventoCalendarioContent,
+      content_name: RESULTADO_CONTENT.eventoCalendarioContent,
     })
   } else {
     evento('ResultadoSinFecha')
@@ -104,7 +104,7 @@ function showQualified(result: FunnelStoredResult, options: ResultadoPageOptions
 
 function showNoEncaja(result: FunnelStoredResult, options: ResultadoPageOptions): void {
   showResultViews('no-encaja-screen')
-  evento('VeAgenda', RESULTADO_COPY.eventoAgenda)
+  evento('VeAgenda', RESULTADO_CONTENT.eventoAgenda)
   evento('ResultadoNoEncaja')
   initNoEncajaForm(result, options)
 }

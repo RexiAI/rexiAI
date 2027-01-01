@@ -4,7 +4,7 @@ import { mountConsentBanner } from './consentBanner'
 import { byId, setHidden, setText } from './dom'
 import { evento } from './events'
 import { bootPixel } from './pixel'
-import { firstName } from './resultadoCopy'
+import { firstName } from './resultadoContent'
 import { readAppointment, readFunnelResult } from './storage'
 
 import './funnel.css'

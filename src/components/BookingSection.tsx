@@ -6,12 +6,12 @@ import { BookingIntro } from './BookingIntro'
 const CTA_COPY = {
   es: {
     title: 'Empieza con el diagnóstico de 2 minutos',
-    body: 'Responde 5 preguntas breves para evaluar tu exposición DLP en Microsoft 365 o Google Workspace y reservar tu sesión técnica de diagnóstico.',
+    body: 'Completa el diagnóstico gratuito de exposición de datos y DLP (Microsoft 365, Google Workspace e IA) para obtener tu índice de exposición, las claves de tu diagnóstico y reservar tu sesión en Cal.com.',
     primary: 'Hacer diagnóstico gratuito',
   },
   en: {
     title: 'Start with the 2-minute diagnostic',
-    body: 'Answer 5 quick questions to assess your DLP exposure in Microsoft 365 or Google Workspace and book your technical diagnostic session.',
+    body: 'Complete the free DLP and data-exposure diagnostic (Microsoft 365, Google Workspace & AI controls) to get your exposure score, key diagnostic points, and book your session on Cal.com.',
     primary: 'Start diagnostic quiz',
   },
 } as const

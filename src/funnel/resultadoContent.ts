@@ -6,7 +6,7 @@ export const PERSONA = {
   duracion: '30 min',
   formato: 'Videollamada',
   iniciales: 'DB',
-  foto: '',
+  foto: '/daniel-bueno.png',
 } as const
 
 const LEVEL_LABELS: Readonly<Record<FunnelLevel, string>> = {
@@ -29,7 +29,7 @@ export function levelLabel(nivel: FunnelLevel | undefined): string {
   return nivel ? LEVEL_LABELS[nivel] : LEVEL_LABELS.no_encaja
 }
 
-export const RESULTADO_COPY = {
+export const RESULTADO_CONTENT = {
   tituloDocumento: 'Resultado de tu diagnóstico · RexiAI',
   saludo: (nombre: string) => (nombre ? `Hola, ${nombre}` : 'Hola'),
   figuraExposicion: (score: number, nivel: FunnelLevel | undefined) =>

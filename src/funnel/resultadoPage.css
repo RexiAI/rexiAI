@@ -37,11 +37,21 @@
   justify-content: center;
   width: 82px;
   height: 82px;
+  overflow: hidden;
   border-radius: 9999px;
   background: #f0f5f9;
   color: var(--accent);
   font-size: 24px;
   font-weight: 700;
+}
+
+.funnel-persona__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .funnel-persona__body {
@@ -75,6 +85,32 @@
   color: var(--accent);
   font-size: 12px;
   font-weight: 600;
+}
+
+.funnel-insights[hidden] {
+  display: none;
+}
+
+.funnel-insights__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.funnel-insights__item {
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+  color: #334155;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.funnel-insights__label {
+  color: var(--text);
+  font-weight: 700;
 }
 
 .funnel-agenda {
