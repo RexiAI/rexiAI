@@ -1,5 +1,5 @@
 import { byId, setHidden, setText } from './dom'
-import { firstName, PERSONA, RESULTADO_COPY } from './resultadoCopy'
+import { firstName, PERSONA, RESULTADO_CONTENT } from './resultadoContent'
 import { buildDiagnosticPoints, type DiagnosticPoint } from './resultadoInsights'
 import type { FunnelStoredResult } from './storage'
 
@@ -30,7 +30,7 @@ function renderFigure(result: FunnelStoredResult): void {
     return
   }
   figure.replaceChildren()
-  appendStrong(figure, RESULTADO_COPY.figuraExposicion(result.score, result.nivel))
+  appendStrong(figure, RESULTADO_CONTENT.figuraExposicion(result.score, result.nivel))
 }
 
 function renderAvatarInitials(container: HTMLElement): void {
@@ -89,7 +89,7 @@ function renderDiagnosticPoints(result: FunnelStoredResult): void {
 }
 
 export function renderQualifiedContent(result: FunnelStoredResult): void {
-  setText(byId('resultado-saludo'), RESULTADO_COPY.saludo(firstName(result.name ?? '')))
+  setText(byId('resultado-saludo'), RESULTADO_CONTENT.saludo(firstName(result.name ?? '')))
   renderPersonaAvatar(byId('persona-avatar'))
   renderFigure(result)
   renderDiagnosticPoints(result)

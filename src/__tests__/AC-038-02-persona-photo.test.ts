@@ -5,7 +5,7 @@ import * as fc from 'fast-check'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { saveCookieConsent } from '../domain/cookieConsent'
-import { PERSONA } from '../funnel/resultadoCopy'
+import { PERSONA } from '../funnel/resultadoContent'
 import { initResultadoPage } from '../funnel/resultadoPage'
 import { renderPersonaAvatar } from '../funnel/resultadoPageView'
 

@@ -6,7 +6,7 @@ import { WEBHOOK_URL_NOENCAJA } from './config'
 import { byId, setHidden, setText } from './dom'
 import { isLocalMode, recordLocalPayload } from './local'
 import { buildNoEncajaPayload } from './quizPayload'
-import { RESULTADO_COPY } from './resultadoCopy'
+import { RESULTADO_CONTENT } from './resultadoContent'
 import type { FunnelStoredResult } from './storage'
 
 export interface NoEncajaOptions {
@@ -58,7 +58,7 @@ async function sendNoEncaja(ctx: NoEncajaContext, message: string): Promise<void
   })
   ctx.state.attempting = false
   if (!ok) {
-    setText(byId('noencaja-error'), RESULTADO_COPY.errorEnvio)
+    setText(byId('noencaja-error'), RESULTADO_CONTENT.errorEnvio)
     return
   }
   ctx.state.sent = true
