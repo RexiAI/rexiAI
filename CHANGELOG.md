@@ -1,3 +1,10 @@
+# [1.32.0](https://github.com/RexiAI/rexiAI/compare/v1.31.0...v1.32.0) (2026-12-31)
+
+
+### Features
+
+* **039-legal-routes-cal-geo-routing-copy:** implement 039-legal-routes-cal-geo-routing-copy ([#174](https://github.com/RexiAI/rexiAI/issues/174)) ([fbfe976](https://github.com/RexiAI/rexiAI/commit/fbfe9768fa67c3f459979bef240d781226fbddf0))
+
 # [1.31.0](https://github.com/RexiAI/rexiAI/compare/v1.30.0...v1.31.0) (2026-12-29)
 
 

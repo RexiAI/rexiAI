@@ -47,6 +47,8 @@ export interface QuizMessages {
     readonly phoneLabel: string
     readonly phonePrefixAria: string
     readonly phonePlaceholder: string
+    readonly countryLabel: string
+    readonly countries: Readonly<Record<string, string>>
     readonly companyLabel: string
     readonly backLabel: string
     readonly submitLabel: string

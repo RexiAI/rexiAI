@@ -6,7 +6,7 @@ import {
   type CalendarConfig,
   type CalendarHandlers,
 } from './calendarEmbed'
-import { ESPERA_CALENDARIO_MS } from './config'
+import { ESPERA_CALENDARIO_MS, resolveCalendarEmbedUrl } from './config'
 import { mountConsentBanner } from './consentBanner'
 import { byId } from './dom'
 import { evento } from './events'
@@ -21,6 +21,7 @@ import {
   showPlanBNotice,
   showResultViews,
 } from './resultadoPageView'
+import { fetchFunnelSiteConfig } from './siteConfigClient'
 import { readFunnelResult, saveAppointment, type FunnelStoredResult } from './storage'
 
 import './funnel.css'
@@ -29,6 +30,7 @@ import './resultadoPage.css'
 
 export interface ResultadoPageOptions extends NoEncajaOptions {
   readonly navigate?: NavigateFn
+  readonly configFetchImpl?: typeof fetch
 }
 
 const BOOKING_NAVIGATION_MS = 600
@@ -89,7 +91,15 @@ function showQualified(result: FunnelStoredResult, options: ResultadoPageOptions
   } else {
     evento('ResultadoSinFecha')
   }
-  setupQualifiedCalendar(buildCalendarConfig(result), options)
+  void fetchFunnelSiteConfig(options.configFetchImpl).then((siteConfig) => {
+    const effectiveCountry = result.country || siteConfig.country || 'ES'
+    const calendarUrl = resolveCalendarEmbedUrl({
+      country: effectiveCountry,
+      calendarUrlsByCountry: siteConfig.calendarUrlsByCountry,
+      defaultUrl: siteConfig.calendarUrlDefault,
+    })
+    setupQualifiedCalendar(buildCalendarConfig(result, calendarUrl), options)
+  })
 }
 
 function showNoEncaja(result: FunnelStoredResult, options: ResultadoPageOptions): void {

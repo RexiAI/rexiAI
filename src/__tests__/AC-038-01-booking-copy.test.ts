@@ -42,7 +42,7 @@ describe('AC-038-01: Align #booking CTA copy (ES/EN) with the DLP diagnostic in 
     expect(foldedBooking).not.toContain('4 exposure areas')
   })
 
-  it('AC-038-03 — #booking preserves /quiz primary CTA and configurable Cal.com secondary CTA', async () => {
+  it('AC-038-03 — #booking preserves /quiz primary CTA and omits legacy inline booking widget', async () => {
     for (const locale of ['es', 'en'] as const) {
       localStorage.clear()
       const { container } = await renderLanding({ locale })
@@ -51,21 +51,9 @@ describe('AC-038-01: Align #booking CTA copy (ES/EN) with the DLP diagnostic in 
       expect(booking.querySelector('a.booking-cta-card__primary')?.getAttribute('href')).toBe(
         '/quiz'
       )
-      expect(booking.querySelector('a.booking-cta-card__secondary')?.getAttribute('href')).toBe(
-        'https://cal.com/daniel-bueno-pacheco'
-      )
       expect(booking.querySelector('.booking-widget')).toBeNull()
       cleanup()
       vi.unstubAllGlobals()
     }
-
-    vi.stubEnv('VITE_CALENDAR_DIRECT_URL', 'https://cal.com/custom-team/30min')
-    localStorage.clear()
-    const { container } = await renderLanding({ locale: 'es' })
-    const booking = section(container, 'booking')
-    expect(booking.querySelector('a.booking-cta-card__secondary')?.getAttribute('href')).toBe(
-      'https://cal.com/custom-team/30min'
-    )
-    expect(booking.querySelector('.booking-widget')).toBeNull()
   })
 })

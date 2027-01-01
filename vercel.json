@@ -54,8 +54,24 @@
       "destination": "/api/admin?route=:path*"
     },
     {
+      "source": "/privacy",
+      "destination": "/"
+    },
+    {
+      "source": "/privacidad",
+      "destination": "/"
+    },
+    {
+      "source": "/legal",
+      "destination": "/"
+    },
+    {
+      "source": "/aviso-legal",
+      "destination": "/"
+    },
+    {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }

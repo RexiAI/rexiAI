@@ -78,7 +78,7 @@ describe('AC-035 Task 7 — rutas, build y retirada del embudo React', () => {
       source: '/api/admin/:path*',
       destination: '/api/admin?route=:path*',
     })
-    expect(cfg.rewrites).toContainEqual({ source: '/(.*)', destination: '/index.html' })
+    expect(cfg.rewrites).toContainEqual({ source: '/(.*)', destination: '/' })
   })
 
   it('AC-035-38 — el build emite las tres páginas', () => {
@@ -105,7 +105,10 @@ describe('AC-035 Task 7 — rutas, build y retirada del embudo React', () => {
     }
     expect(resolveFunnelRoute('/gracias')).toBe('/gracias.html')
     expect(resolveFunnelRoute('/gracias/')).toBe('/gracias.html')
-    for (const route of ['/', '/privacidad', '/legal', '/login', '/booking/success']) {
+    for (const route of ['/privacy', '/privacidad', '/legal', '/aviso-legal']) {
+      expect(resolveFunnelRoute(route)).toBe('/index.html')
+    }
+    for (const route of ['/', '/login', '/booking/success']) {
       expect(resolveFunnelRoute(route)).toBeNull()
     }
     expect(resolveFunnelRequestUrl('/quiz?utm_source=meta')).toBe('/quiz.html?utm_source=meta')

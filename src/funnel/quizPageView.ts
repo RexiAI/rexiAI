@@ -1,3 +1,4 @@
+import { resolveQuizOptionLabel } from '../domain/regionalCopy'
 import type { Locale } from '../i18n/dictionary'
 import { QUIZ_MESSAGES } from '../i18n/quizMessages'
 
@@ -73,6 +74,7 @@ interface RenderQuestionInput {
   readonly total: number
   readonly selected: string
   readonly locale: Locale
+  readonly country?: string
   readonly onSelect: (option: QuizOption) => void
 }
 
@@ -83,7 +85,13 @@ export function renderQuestion(input: RenderQuestionInput): void {
   if (options) {
     options.replaceChildren(
       ...input.question.options.map((option) => {
-        const label = copy.options[option.value] ?? option.label
+        const label = resolveQuizOptionLabel({
+          locale: input.locale,
+          questionId: input.question.id,
+          optionValue: option.value,
+          country: input.country,
+          defaultLabel: copy.options[option.value] ?? option.label,
+        })
         return buildOption(label, input.selected === option.value, () => input.onSelect(option))
       })
     )
