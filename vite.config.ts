@@ -49,8 +49,8 @@ export default defineConfig({
       input: {
         index: 'index.html',
         quiz: 'quiz.html',
-        resultado: 'resultado.html',
-        gracias: 'gracias.html',
+        result: 'result.html',
+        thankYou: 'thank-you.html',
       },
     },
   },

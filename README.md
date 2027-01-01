@@ -22,10 +22,10 @@ React 19 + Vite + TypeScript SPA on Vercel with serverless APIs.
 ## Routes
 
 - `/` — landing page (diagnostic CTA → `/quiz`, direct link to Cal.com).
-- `/quiz` — static entry `quiz.html`: 5-question cybersecurity/DLP funnel (Microsoft 365 and Google Workspace) → contact form → `/resultado`.
-- `/resultado` — static entry `resultado.html` (legacy `/result` redirects here):
+- `/quiz` — static entry `quiz.html`: 5-question cybersecurity/DLP funnel (Microsoft 365 and Google Workspace) → contact form → `/result`.
+- `/result` — static entry `result.html` (legacy `/resultado` 301-redirects here):
   qualified results show the exposure score and embed Cal.com; non-qualified results show the follow-up form.
-- `/gracias` — static entry `gracias.html`: WhatsApp confirmation page after booking.
+- `/thank-you` — static entry `thank-you.html` (legacy `/gracias` 301-redirects here): WhatsApp confirmation page after booking.
 - `/privacy`, `/legal` — legal pages.
 - `/login` — private admin panel (Calendario, Reservar, Anuncios Meta, Resumen).
 
@@ -80,9 +80,9 @@ npm run dev                               # terminal B — :5173
 ### Local walkthrough of the funnel pages
 
 `npm run dev` serves the three static funnel pages at
-`http://localhost:5173/quiz`, `http://localhost:5173/resultado` and
-`http://localhost:5173/gracias` (the dev and preview servers rewrite `/quiz`,
-`/resultado`, `/result`, `/gracias` to the matching HTML entry, like production).
+`http://localhost:5173/quiz`, `http://localhost:5173/result` and
+`http://localhost:5173/thank-you` (the dev and preview servers rewrite `/quiz`,
+`/result`, `/resultado`, `/thank-you`, `/gracias` to the matching HTML entry, like production).
 
 In local mode (`localhost` / `127.0.0.1`) the webhook and the Meta Pixel are
 simulated: no request leaves the browser, the quiz prints and stores the payload in

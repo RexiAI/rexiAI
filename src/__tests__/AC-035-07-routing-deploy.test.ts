@@ -57,9 +57,14 @@ describe('AC-035 Task 7 — rutas, build y retirada del embudo React', () => {
     expect(cfg.trailingSlash).toBe(false)
     expect(cfg.crons).toBeUndefined()
     expect(cfg.redirects).toContainEqual({
-      source: '/result',
-      destination: '/resultado',
-      permanent: false,
+      source: '/resultado',
+      destination: '/result',
+      permanent: true,
+    })
+    expect(cfg.redirects).toContainEqual({
+      source: '/gracias',
+      destination: '/thank-you',
+      permanent: true,
     })
     const allHeaders = cfg.headers.find((rule) => rule.source === '/(.*)')
     const header = (key: string): string | undefined =>
@@ -84,12 +89,14 @@ describe('AC-035 Task 7 — rutas, build y retirada del embudo React', () => {
   it('AC-035-38 — el build emite las tres páginas', () => {
     const viteConfig = readFileSync(path.resolve(ROOT, 'vite.config.ts'), 'utf8')
     expect(viteConfig).toContain("quiz: 'quiz.html'")
-    expect(viteConfig).toContain("resultado: 'resultado.html'")
-    expect(viteConfig).toContain("gracias: 'gracias.html'")
+    expect(viteConfig).toContain("result: 'result.html'")
+    expect(viteConfig).toContain("thankYou: 'thank-you.html'")
     runBuild()
-    for (const file of ['index.html', 'quiz.html', 'resultado.html', 'gracias.html']) {
+    for (const file of ['index.html', 'quiz.html', 'result.html', 'thank-you.html']) {
       expect(existsSync(path.resolve(ROOT, 'dist', file)), file).toBe(true)
     }
+    expect(existsSync(path.resolve(ROOT, 'dist/resultado.html'))).toBe(false)
+    expect(existsSync(path.resolve(ROOT, 'dist/gracias.html'))).toBe(false)
     const quizHtml = readFileSync(path.resolve(ROOT, 'dist/quiz.html'), 'utf8')
       .replace(/\s+/g, ' ')
       .trim()
@@ -101,10 +108,11 @@ describe('AC-035 Task 7 — rutas, build y retirada del embudo React', () => {
     expect(resolveFunnelRoute('/quiz')).toBe('/quiz.html')
     expect(resolveFunnelRoute('/quiz/')).toBe('/quiz.html')
     for (const route of ['/resultado', '/resultado/', '/result', '/result/']) {
-      expect(resolveFunnelRoute(route)).toBe('/resultado.html')
+      expect(resolveFunnelRoute(route)).toBe('/result.html')
     }
-    expect(resolveFunnelRoute('/gracias')).toBe('/gracias.html')
-    expect(resolveFunnelRoute('/gracias/')).toBe('/gracias.html')
+    for (const route of ['/thank-you', '/thank-you/', '/gracias', '/gracias/']) {
+      expect(resolveFunnelRoute(route)).toBe('/thank-you.html')
+    }
     for (const route of ['/privacy', '/privacidad', '/legal', '/aviso-legal']) {
       expect(resolveFunnelRoute(route)).toBe('/index.html')
     }
@@ -112,7 +120,8 @@ describe('AC-035 Task 7 — rutas, build y retirada del embudo React', () => {
       expect(resolveFunnelRoute(route)).toBeNull()
     }
     expect(resolveFunnelRequestUrl('/quiz?utm_source=meta')).toBe('/quiz.html?utm_source=meta')
-    expect(resolveFunnelRequestUrl('/result/')).toBe('/resultado.html')
+    expect(resolveFunnelRequestUrl('/result/')).toBe('/result.html')
+    expect(resolveFunnelRequestUrl('/thank-you/')).toBe('/thank-you.html')
     expect(resolveFunnelRequestUrl('/')).toBeNull()
 
     const viteConfig = readFileSync(path.resolve(ROOT, 'vite.config.ts'), 'utf8')
@@ -164,8 +173,8 @@ describe('AC-035 Task 7 — rutas, build y retirada del embudo React', () => {
   it('AC-035-41 — README y llamadas a la acción', () => {
     const readme = readFileSync(path.resolve(ROOT, 'README.md'), 'utf8')
     expect(readme).toContain('/quiz')
-    expect(readme).toContain('/resultado')
-    expect(readme).toContain('/gracias')
+    expect(readme).toContain('/result')
+    expect(readme).toContain('/thank-you')
     expect(readme).toContain('anteriores/')
     expect(readme).toMatch(/no se publica|not published/i)
     expect(readme).toContain('npm run dev')

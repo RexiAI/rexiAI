@@ -343,8 +343,8 @@ async function verifyCountryFlow(
   })()`)
 
   await page.waitFor(
-    `window.location.pathname.includes('/resultado')`,
-    `${spec.tag} /resultado`,
+    `window.location.pathname.includes('/result')`,
+    `${spec.tag} /result`,
     15000
   )
   await page.waitFor(
@@ -368,7 +368,7 @@ async function verifyCountryFlow(
   const matches = resolved.href.startsWith(spec.expectedCalUrl) || resolved.calLink === expectedPath
   assert(
     matches,
-    `${spec.tag}: /resultado resolves ${spec.expectedCalUrl} (got ${JSON.stringify(resolved)})`
+    `${spec.tag}: /result resolves ${spec.expectedCalUrl} (got ${JSON.stringify(resolved)})`
   )
 }
 

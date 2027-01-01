@@ -9,7 +9,7 @@ propietaria lo autorice.
 - Configura la duración del evento igual a `PERSONA.duracion` (`30 min`).
 - Deja como campos obligatorios solo nombre y email.
 - Desactiva «requires confirmation» en el evento.
-- Configura la redirección posterior a la reserva a `https://www.rexi-ai.com/gracias`.
+- Configura la redirección posterior a la reserva a `https://www.rexi-ai.com/thank-you`.
 - Configura el webhook de reserva creada apuntando a `/api/cal-webhook` con el secreto
   `CAL_WEBHOOK_SECRET`.
 - Comprueba que el enlace del evento sigue siendo

@@ -1,8 +1,9 @@
 const FUNNEL_ROUTES: Record<string, string> = {
   '/quiz': '/quiz.html',
-  '/resultado': '/resultado.html',
-  '/result': '/resultado.html',
-  '/gracias': '/gracias.html',
+  '/result': '/result.html',
+  '/resultado': '/result.html',
+  '/thank-you': '/thank-you.html',
+  '/gracias': '/thank-you.html',
   '/privacy': '/index.html',
   '/privacidad': '/index.html',
   '/legal': '/index.html',

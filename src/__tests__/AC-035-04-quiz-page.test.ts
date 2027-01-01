@@ -262,7 +262,7 @@ describe('AC-035 Task 4 — página quiz.html', () => {
     submitForm()
     await vi.advanceTimersByTimeAsync(4500)
     await flushPromises()
-    expect(navigate).toHaveBeenCalledWith('/resultado')
+    expect(navigate).toHaveBeenCalledWith('/result')
     expect(document.body.textContent).not.toContain('offline')
   })
 
@@ -277,7 +277,7 @@ describe('AC-035 Task 4 — página quiz.html', () => {
     vi.advanceTimersByTime(4499)
     expect(navigate).not.toHaveBeenCalled()
     vi.advanceTimersByTime(1)
-    expect(navigate).toHaveBeenCalledWith('/resultado')
+    expect(navigate).toHaveBeenCalledWith('/result')
   })
 
   it('AC-035-23 — eventos del quiz', async () => {

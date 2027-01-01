@@ -13,29 +13,29 @@ import { evento } from './events'
 import { isLocalMode } from './local'
 import { browserNavigate, type NavigateFn } from './navigation'
 import { bootPixel } from './pixel'
-import { RESULTADO_CONTENT } from './resultadoContent'
-import { initNoEncajaForm, type NoEncajaOptions } from './resultadoNoEncaja'
+import { RESULT_CONTENT } from './resultContent'
+import { initDisqualifiedForm, type DisqualifiedOptions } from './resultDisqualified'
 import {
   hideResultPage,
   renderQualifiedContent,
   showPlanBNotice,
   showResultViews,
-} from './resultadoPageView'
+} from './resultPageView'
 import { fetchFunnelSiteConfig } from './siteConfigClient'
 import { readFunnelResult, saveAppointment, type FunnelStoredResult } from './storage'
 
 import './funnel.css'
 import './funnelForms.css'
-import './resultadoPage.css'
+import './resultPage.css'
 
-export interface ResultadoPageOptions extends NoEncajaOptions {
+export interface ResultPageOptions extends DisqualifiedOptions {
   readonly navigate?: NavigateFn
   readonly configFetchImpl?: typeof fetch
 }
 
 const BOOKING_NAVIGATION_MS = 600
 
-function redirectToQuiz(options: ResultadoPageOptions): void {
+function redirectToQuiz(options: ResultPageOptions): void {
   hideResultPage()
   const navigate = options.navigate ?? browserNavigate
   navigate('/quiz')
@@ -65,14 +65,14 @@ function createHandlers(
     onBooking: (startTime) => {
       saveAppointment({ inicio: startTime })
       evento('AgendaReservada')
-      setTimeout(() => navigate('/gracias'), BOOKING_NAVIGATION_MS)
+      setTimeout(() => navigate('/thank-you'), BOOKING_NAVIGATION_MS)
     },
   }
   timer = setTimeout(showPlanB, ESPERA_CALENDARIO_MS)
   return { handlers, showPlanB }
 }
 
-function setupQualifiedCalendar(config: CalendarConfig, options: ResultadoPageOptions): void {
+function setupQualifiedCalendar(config: CalendarConfig, options: ResultPageOptions): void {
   const navigate = options.navigate ?? browserNavigate
   const { handlers } = createHandlers(config, navigate)
   if (!isLocalMode()) {
@@ -80,13 +80,13 @@ function setupQualifiedCalendar(config: CalendarConfig, options: ResultadoPageOp
   }
 }
 
-function showQualified(result: FunnelStoredResult, options: ResultadoPageOptions): void {
+function showQualified(result: FunnelStoredResult, options: ResultPageOptions): void {
   showResultViews('qualified-screen')
   renderQualifiedContent(result)
-  evento('VeAgenda', RESULTADO_CONTENT.eventoAgenda)
+  evento('VeAgenda', RESULT_CONTENT.eventoAgenda)
   if (result.conFecha) {
     evento('VeCalendario', {
-      content_name: RESULTADO_CONTENT.eventoCalendarioContent,
+      content_name: RESULT_CONTENT.eventoCalendarioContent,
     })
   } else {
     evento('ResultadoSinFecha')
@@ -102,14 +102,14 @@ function showQualified(result: FunnelStoredResult, options: ResultadoPageOptions
   })
 }
 
-function showNoEncaja(result: FunnelStoredResult, options: ResultadoPageOptions): void {
+function showDisqualified(result: FunnelStoredResult, options: ResultPageOptions): void {
   showResultViews('no-encaja-screen')
-  evento('VeAgenda', RESULTADO_CONTENT.eventoAgenda)
+  evento('VeAgenda', RESULT_CONTENT.eventoAgenda)
   evento('ResultadoNoEncaja')
-  initNoEncajaForm(result, options)
+  initDisqualifiedForm(result, options)
 }
 
-export function initResultadoPage(options: ResultadoPageOptions = {}): void {
+export function initResultPage(options: ResultPageOptions = {}): void {
   if (!byId('resultado-app')) {
     return
   }
@@ -125,9 +125,9 @@ export function initResultadoPage(options: ResultadoPageOptions = {}): void {
     showQualified(result, options)
     return
   }
-  showNoEncaja(result, options)
+  showDisqualified(result, options)
 }
 
 if (typeof document !== 'undefined' && byId('resultado-app')) {
-  initResultadoPage()
+  initResultPage()
 }

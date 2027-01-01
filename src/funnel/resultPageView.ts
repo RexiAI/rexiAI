@@ -1,11 +1,11 @@
 import { byId, setHidden, setText } from './dom'
-import { firstName, PERSONA, RESULTADO_CONTENT } from './resultadoContent'
-import { buildDiagnosticPoints, type DiagnosticPoint } from './resultadoInsights'
+import { firstName, PERSONA, RESULT_CONTENT } from './resultContent'
+import { buildDiagnosticPoints, type DiagnosticPoint } from './resultInsights'
 import type { FunnelStoredResult } from './storage'
 
-export type ResultadoView = 'qualified-screen' | 'no-encaja-screen'
+export type ResultView = 'qualified-screen' | 'no-encaja-screen'
 
-export function showResultViews(visible: ResultadoView): void {
+export function showResultViews(visible: ResultView): void {
   setHidden(byId('qualified-screen'), visible !== 'qualified-screen')
   setHidden(byId('no-encaja-screen'), visible !== 'no-encaja-screen')
 }
@@ -30,7 +30,7 @@ function renderFigure(result: FunnelStoredResult): void {
     return
   }
   figure.replaceChildren()
-  appendStrong(figure, RESULTADO_CONTENT.figuraExposicion(result.score, result.nivel))
+  appendStrong(figure, RESULT_CONTENT.figuraExposicion(result.score, result.nivel))
 }
 
 function renderAvatarInitials(container: HTMLElement): void {
@@ -89,7 +89,7 @@ function renderDiagnosticPoints(result: FunnelStoredResult): void {
 }
 
 export function renderQualifiedContent(result: FunnelStoredResult): void {
-  setText(byId('resultado-saludo'), RESULTADO_CONTENT.saludo(firstName(result.name ?? '')))
+  setText(byId('resultado-saludo'), RESULT_CONTENT.saludo(firstName(result.name ?? '')))
   renderPersonaAvatar(byId('persona-avatar'))
   renderFigure(result)
   renderDiagnosticPoints(result)

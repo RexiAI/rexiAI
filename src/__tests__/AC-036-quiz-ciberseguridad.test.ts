@@ -10,7 +10,7 @@ import { saveCookieConsent } from '../domain/cookieConsent'
 import { buildQuizPayload } from '../funnel/quizPayload'
 import { PESOS, QUIZ_QUESTIONS, type FunnelAnswers } from '../funnel/quizQuestions'
 import { applyScoreCaps, calcular, isQualified } from '../funnel/quizScoring'
-import { initResultadoPage } from '../funnel/resultadoPage'
+import { initResultPage } from '../funnel/resultPage'
 
 import {
   bodyText,
@@ -151,7 +151,7 @@ describe('AC-036 — quiz de ciberseguridad de RexiAI', () => {
 
   it('AC-036-04 — copy nuevo, resultado de exposición y sin rol', async () => {
     const quizHtml = readFileSync(path.resolve(process.cwd(), 'quiz.html'), 'utf8')
-    const resultHtml = readFileSync(path.resolve(process.cwd(), 'resultado.html'), 'utf8')
+    const resultHtml = readFileSync(path.resolve(process.cwd(), 'result.html'), 'utf8')
     expect(quizHtml).toContain('Descubre qué exposición tienen tus datos')
     expect(quizHtml).toContain('Microsoft 365 o Google Workspace')
     expect(quizHtml).toContain('Calculamos tu nivel de exposición')
@@ -165,8 +165,8 @@ describe('AC-036 — quiz de ciberseguridad de RexiAI', () => {
     expect(resultHtml).toContain('Tu situación actual no encaja en este diagnóstico automático')
     expect(resultHtml).not.toContain('costeTotal')
 
-    setWindowLocation('https://www.rexi-ai.com/resultado')
-    loadHtmlBody('resultado.html')
+    setWindowLocation('https://www.rexi-ai.com/result')
+    loadHtmlBody('result.html')
     vi.stubGlobal('fbq', vi.fn())
     const cal = mockCal()
     seedFunnelResult()
@@ -175,7 +175,7 @@ describe('AC-036 — quiz de ciberseguridad de RexiAI', () => {
       status: 200,
       json: async () => ({ country: 'ES', calendarUrlDefault: null, calendarUrlsByCountry: {} }),
     }) as unknown as typeof fetch
-    initResultadoPage({
+    initResultPage({
       navigate: vi.fn(),
       fetchImpl: vi.fn() as unknown as typeof fetch,
       configFetchImpl,
@@ -213,8 +213,8 @@ describe('AC-036 — quiz de ciberseguridad de RexiAI', () => {
   it('AC-036-06 — estructura de build y despliegue conservada', () => {
     const vite = readFileSync(path.resolve(process.cwd(), 'vite.config.ts'), 'utf8')
     expect(vite).toContain("quiz: 'quiz.html'")
-    expect(vite).toContain("resultado: 'resultado.html'")
-    expect(vite).toContain("gracias: 'gracias.html'")
+    expect(vite).toContain("result: 'result.html'")
+    expect(vite).toContain("thankYou: 'thank-you.html'")
     const vercel = JSON.parse(readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf8'))
     expect(vercel.cleanUrls).toBe(true)
     expect(

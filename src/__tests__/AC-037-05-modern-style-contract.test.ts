@@ -182,7 +182,7 @@ describe('AC-037 Task 5 — Modern Slate/Navy Design System, Clean Option Cards 
     vi.advanceTimersByTime(4499)
     expect(navigate).not.toHaveBeenCalled()
     vi.advanceTimersByTime(1)
-    expect(navigate).toHaveBeenCalledWith('/resultado')
+    expect(navigate).toHaveBeenCalledWith('/result')
   })
 
   it('AC-037-20 — Single-viewport layout structure without legacy header bloat', () => {
@@ -198,7 +198,7 @@ describe('AC-037 Task 5 — Modern Slate/Navy Design System, Clean Option Cards 
     expect(css).toContain('57px')
     expect(css).toContain('height: 8px')
     expect(viteConfig).toContain("quiz: 'quiz.html'")
-    expect(viteConfig).toContain("resultado: 'resultado.html'")
-    expect(viteConfig).toContain("gracias: 'gracias.html'")
+    expect(viteConfig).toContain("result: 'result.html'")
+    expect(viteConfig).toContain("thankYou: 'thank-you.html'")
   })
 })

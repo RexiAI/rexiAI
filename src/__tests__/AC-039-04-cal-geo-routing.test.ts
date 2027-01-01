@@ -7,10 +7,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { buildCalendarConfig } from '../funnel/calendarEmbed'
 import { CALENDAR_EMBED_URL, resolveCalendarEmbedUrl } from '../funnel/config'
-import { initResultadoPage } from '../funnel/resultadoPage'
+import { initResultPage } from '../funnel/resultPage'
 import { saveFunnelResult, type FunnelStoredResult } from '../funnel/storage'
 
-const RESULTADO_HTML = readFileSync(resolve(process.cwd(), 'resultado.html'), 'utf8')
+const RESULT_HTML = readFileSync(resolve(process.cwd(), 'result.html'), 'utf8')
 
 function makeQualifiedResult(overrides: Partial<FunnelStoredResult> = {}): FunnelStoredResult {
   return {
@@ -40,8 +40,8 @@ function makeQualifiedResult(overrides: Partial<FunnelStoredResult> = {}): Funne
 }
 
 function mountResultadoDom(): void {
-  const match = RESULTADO_HTML.match(/<body[^>]*>([\s\S]*)<\/body>/i)
-  document.body.innerHTML = match ? match[1]! : RESULTADO_HTML
+  const match = RESULT_HTML.match(/<body[^>]*>([\s\S]*)<\/body>/i)
+  document.body.innerHTML = match ? match[1]! : RESULT_HTML
 }
 
 async function flushMicrotasks(): Promise<void> {
@@ -54,7 +54,7 @@ beforeEach(() => {
   mountResultadoDom()
   Object.defineProperty(window, 'location', {
     configurable: true,
-    value: new URL('https://www.rexi-ai.com/resultado'),
+    value: new URL('https://www.rexi-ai.com/result'),
   })
 })
 
@@ -124,7 +124,7 @@ describe('AC-039-04: Dynamic Cal.com URL geo-routing on /resultado', () => {
     expect(params.get('attendeePhoneNumber')).toBe('+525512345678')
   })
 
-  it('AC-039-19 — initResultadoPage prefers user-confirmed result.country over IP-detected /api/config country', async () => {
+  it('AC-039-19 — initResultPage prefers user-confirmed result.country over IP-detected /api/config country', async () => {
     const calCalls: unknown[][] = []
     const calMock = vi.fn((...args: unknown[]) => {
       calCalls.push(args)
@@ -145,7 +145,7 @@ describe('AC-039-04: Dynamic Cal.com URL geo-routing on /resultado', () => {
       }),
     }) as unknown as typeof fetch
 
-    initResultadoPage({ navigate: vi.fn(), configFetchImpl })
+    initResultPage({ navigate: vi.fn(), configFetchImpl })
     await flushMicrotasks()
 
     const inlineCall = calCalls.find((c) => c[0] === 'inline')
@@ -158,7 +158,7 @@ describe('AC-039-04: Dynamic Cal.com URL geo-routing on /resultado', () => {
     delete (noCountry as { country?: string }).country
     saveFunnelResult(noCountry)
 
-    initResultadoPage({ navigate: vi.fn(), configFetchImpl })
+    initResultPage({ navigate: vi.fn(), configFetchImpl })
     await flushMicrotasks()
 
     const fallbackInline = calCalls.find((c) => c[0] === 'inline')

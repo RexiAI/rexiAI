@@ -6,22 +6,22 @@ import { WEBHOOK_URL_NOENCAJA } from './config'
 import { byId, setHidden, setText } from './dom'
 import { isLocalMode, recordLocalPayload } from './local'
 import { buildNoEncajaPayload } from './quizPayload'
-import { RESULTADO_CONTENT } from './resultadoContent'
+import { RESULT_CONTENT } from './resultContent'
 import type { FunnelStoredResult } from './storage'
 
-export interface NoEncajaOptions {
+export interface DisqualifiedOptions {
   readonly fetchImpl?: typeof fetch
 }
 
-interface NoEncajaState {
+interface DisqualifiedState {
   attempting: boolean
   sent: boolean
 }
 
-interface NoEncajaContext {
+interface DisqualifiedContext {
   readonly result: FunnelStoredResult
-  readonly options: NoEncajaOptions
-  readonly state: NoEncajaState
+  readonly options: DisqualifiedOptions
+  readonly state: DisqualifiedState
 }
 
 function showConfirmation(): void {
@@ -43,7 +43,7 @@ function noEncajaPayload(result: FunnelStoredResult, message: string): Record<st
   })
 }
 
-async function sendNoEncaja(ctx: NoEncajaContext, message: string): Promise<void> {
+async function sendDisqualified(ctx: DisqualifiedContext, message: string): Promise<void> {
   const payload = noEncajaPayload(ctx.result, message)
   if (isLocalMode()) {
     recordLocalPayload(payload)
@@ -58,14 +58,14 @@ async function sendNoEncaja(ctx: NoEncajaContext, message: string): Promise<void
   })
   ctx.state.attempting = false
   if (!ok) {
-    setText(byId('noencaja-error'), RESULTADO_CONTENT.errorEnvio)
+    setText(byId('noencaja-error'), RESULT_CONTENT.errorEnvio)
     return
   }
   ctx.state.sent = true
   showConfirmation()
 }
 
-function handleNoEncajaClick(ctx: NoEncajaContext): void {
+function handleDisqualifiedClick(ctx: DisqualifiedContext): void {
   if (ctx.state.attempting || ctx.state.sent) {
     return
   }
@@ -74,10 +74,13 @@ function handleNoEncajaClick(ctx: NoEncajaContext): void {
     return
   }
   ctx.state.attempting = true
-  void sendNoEncaja(ctx, message)
+  void sendDisqualified(ctx, message)
 }
 
-export function initNoEncajaForm(result: FunnelStoredResult, options: NoEncajaOptions = {}): void {
-  const ctx: NoEncajaContext = { result, options, state: { attempting: false, sent: false } }
-  byId('noencaja-submit')?.addEventListener('click', () => handleNoEncajaClick(ctx))
+export function initDisqualifiedForm(
+  result: FunnelStoredResult,
+  options: DisqualifiedOptions = {}
+): void {
+  const ctx: DisqualifiedContext = { result, options, state: { attempting: false, sent: false } }
+  byId('noencaja-submit')?.addEventListener('click', () => handleDisqualifiedClick(ctx))
 }
