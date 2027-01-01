@@ -98,7 +98,9 @@ describe('AC-035 Task 5 — página resultado.html', () => {
     expect(body).toContain('Fundador e Ingeniero de Software · RexiAI')
     expect(body).toContain('30 min')
     expect(body).toContain('Videollamada')
-    expect(textById('persona-avatar')).toBe('DB')
+    const avatarImg = document.querySelector('#persona-avatar img') as HTMLImageElement | null
+    expect(avatarImg?.getAttribute('src')).toBe('/daniel-bueno.png')
+    expect(avatarImg?.alt).toBe('Daniel Bueno')
     expect(document.querySelector('video')).toBeNull()
     expect(document.querySelector('table')).toBeNull()
     expect(body).not.toMatch(/precio/i)

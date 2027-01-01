@@ -13,13 +13,13 @@ function resolveCalDirectUrl(): string {
 const CTA_COPY = {
   es: {
     title: 'Empieza con el diagnóstico de 2 minutos',
-    body: 'Hemos sustituido el formulario anterior por el diagnóstico gratuito para calcular tus horas manuales perdidas al año, detectar tus 4 áreas de exposición y reservar tu sesión.',
+    body: 'Completa el diagnóstico gratuito de exposición de datos y DLP (Microsoft 365, Google Workspace e IA) para obtener tu índice de exposición, las claves de tu diagnóstico y reservar tu sesión en Cal.com.',
     primary: 'Hacer diagnóstico gratuito',
     secondary: 'Agendar directamente en Cal.com',
   },
   en: {
     title: 'Start with the 2-minute diagnostic',
-    body: 'We retired the legacy booking form. Complete the free DLP diagnostic to estimate annual manual hours lost, review your 4 exposure areas, and book on Cal.com.',
+    body: 'Complete the free DLP and data-exposure diagnostic (Microsoft 365, Google Workspace & AI controls) to get your exposure score, key diagnostic points, and book your session on Cal.com.',
     primary: 'Start diagnostic quiz',
     secondary: 'Book directly on Cal.com',
   },
