@@ -1,3 +1,128 @@
+# 040-english-funnel-urls
+
+> Spec pipeline archive. Original source: `specs/040-english-funnel-urls/` (deleted by this script).
+> Archived: 2027-01-02
+
+## Original ask
+
+# 040 — English funnel URLs and filenames (`/result`, `/thank-you`)
+
+Rename all remaining Spanish funnel routes and filenames to clean, consistent English names while keeping backward-compatible 301 redirects so existing bookmarks, Meta Ads links, and Cal.com redirects never break:
+
+1. **HTML entrypoints & public URLs**:
+   - Rename `resultado.html` → `result.html` (served at `/result`).
+   - Rename `gracias.html` → `thank-you.html` (served at `/thank-you`).
+   - Update `vite.config.ts` (`rollupOptions.input`) and `src/funnel/routes.ts` to map `/result` → `/result.html` and `/thank-you` → `/thank-you.html` (keep dev middleware compatibility for `/resultado` and `/gracias` if needed).
+   - Update `vercel.json` redirects: permanent 301 redirects from `/resultado` → `/result` and `/gracias` → `/thank-you` (removing the old `/result` → `/resultado` redirect).
+   - Update internal redirects/links in the funnel (`src/funnel/quizPageSubmit.ts`, `src/funnel/quizFlow.ts`, `src/funnel/resultPage.ts`, `src/funnel/thankYouPage.ts`, etc.) to navigate to `/result` and `/thank-you`.
+2. **Funnel source filenames & exported symbols (`src/funnel/`)**:
+   - `resultadoContent.ts` (or `resultadoCopy.ts`) → `resultContent.ts` (`RESULT_CONTENT`, `PERSONA`, `firstName`, `levelLabel`)
+   - `resultadoInsights.ts` → `resultInsights.ts`
+   - `resultadoNoEncaja.ts` → `resultDisqualified.ts`
+   - `resultadoPage.ts` → `resultPage.ts`
+   - `resultadoPage.css` → `resultPage.css`
+   - `resultadoPageView.ts` → `resultPageView.ts`
+   - `graciasPage.ts` → `thankYouPage.ts`
+   - `graciasPage.css` → `thankYouPage.css`
+3. **Preserve behavior & tracking**:
+   - Keep all Meta Pixel events (`VeAgenda`, `VeCalendario`, `ResultadoSinFecha`, `ResultadoNoEncaja`, `PageView`) and Cal.com embed behavior unchanged.
+   - Update all affected unit/acceptance/E2E tests so the full test suite, lint, build, and design-principles checks pass cleanly.
+
+## Tasks
+
+# 040 — English funnel URLs and filenames (`/result`, `/thank-you`)
+
+Design: skipped (no UI surface)
+
+## Tasks
+
+### 1. Rename HTML entrypoints, Vite build inputs, dev/preview routes, and Vercel 301 redirects
+Rename the static funnel HTML entrypoints to English, update Vite multi-page inputs and dev/preview routing, and configure permanent 301 redirects from the legacy Spanish URLs in Vercel.
+
+**Acceptance criteria:**
+- `result.html` exists at the repository root and loads `<script type="module" src="/src/funnel/resultPage.ts"></script>`; `resultado.html` is removed.
+- `thank-you.html` exists at the repository root and loads `<script type="module" src="/src/funnel/thankYouPage.ts"></script>`; `gracias.html` is removed.
+- Both HTML entrypoints preserve existing `<html lang="es">`, `<meta name="robots" content="noindex" />`, DOM element IDs, CSS classes, and Spanish user-facing copy unchanged.
+- `vite.config.ts` `build.rollupOptions.input` declares `result: 'result.html'` and `thankYou: 'thank-you.html'` (removing `resultado` and `gracias` keys), and `vite build` emits `dist/index.html`, `dist/quiz.html`, `dist/result.html`, and `dist/thank-you.html` (and does not emit `dist/resultado.html` or `dist/gracias.html`).
+- `src/funnel/routes.ts` maps `/result` → `/result.html`, `/thank-you` → `/thank-you.html`, `/resultado` → `/result.html`, and `/gracias` → `/thank-you.html` in `resolveFunnelRoute` and `resolveFunnelRequestUrl`, preserving trailing-slash stripping, query-string forwarding, and existing `/quiz`, `/privacy`, `/privacidad`, `/legal`, `/aviso-legal` mappings.
+- `vercel.json` `redirects` contains `{ "source": "/resultado", "destination": "/result", "permanent": true }` and `{ "source": "/gracias", "destination": "/thank-you", "permanent": true }`, and removes the old `/result` → `/resultado` redirect while keeping `cleanUrls: true`, `trailingSlash: false`, all `headers`, and all `rewrites` unchanged.
+
+**Acceptance scenarios:** `specs/040-english-funnel-urls/20-acceptance/AC-040-01-entrypoints-routing-redirects.md`
+
+---
+
+### 2. Rename `src/funnel/` source modules, stylesheets, and exported symbols to English
+Rename the remaining Spanish-named TypeScript and CSS files under `src/funnel/` and align their exported symbols to consistent English names while keeping all runtime behavior identical.
+
+**Acceptance criteria:**
+- The following 8 files are renamed and the old Spanish-named files are removed:
+  - `src/funnel/resultadoContent.ts` → `src/funnel/resultContent.ts`
+  - `src/funnel/resultadoInsights.ts` → `src/funnel/resultInsights.ts`
+  - `src/funnel/resultadoNoEncaja.ts` → `src/funnel/resultDisqualified.ts`
+  - `src/funnel/resultadoPage.ts` → `src/funnel/resultPage.ts`
+  - `src/funnel/resultadoPage.css` → `src/funnel/resultPage.css`
+  - `src/funnel/resultadoPageView.ts` → `src/funnel/resultPageView.ts`
+  - `src/funnel/graciasPage.ts` → `src/funnel/thankYouPage.ts`
+  - `src/funnel/graciasPage.css` → `src/funnel/thankYouPage.css`
+- Exported symbols match English naming:
+  - `src/funnel/resultContent.ts` exports `RESULT_CONTENT`, `PERSONA`, `firstName`, and `levelLabel`.
+  - `src/funnel/resultInsights.ts` exports `DiagnosticPointId`, `DiagnosticPoint`, and `buildDiagnosticPoints`.
+  - `src/funnel/resultDisqualified.ts` exports `DisqualifiedOptions` and `initDisqualifiedForm`.
+  - `src/funnel/resultPage.ts` exports `ResultPageOptions` and `initResultPage`.
+  - `src/funnel/resultPageView.ts` exports `ResultView`, `showResultViews`, `hideResultPage`, `renderPersonaAvatar`, `renderQualifiedContent`, `showPlanBNotice`, and `hidePlanBNotice`.
+  - `src/funnel/thankYouPage.ts` exports `initThankYouPage`.
+- All intra-funnel imports (`src/funnel/*.ts`) resolve exclusively to the renamed English module and stylesheet paths, and `tsc -b` succeeds with zero errors.
+- All Meta Pixel events (`VeAgenda`, `VeCalendario`, `ResultadoSinFecha`, `ResultadoNoEncaja`, `VeGracias`, `AgendaPlanB`, `AgendaReservada`, `PageView`), Cal.com embed & geo-routing, Plan B fallback, disqualified webhook submission, and WhatsApp thank-you appointment rendering remain functionally unchanged.
+
+**Acceptance scenarios:** `specs/040-english-funnel-urls/20-acceptance/AC-040-02-funnel-modules-symbols.md`
+
+---
+
+### 3. Update internal funnel navigation targets to `/result` and `/thank-you`
+Switch all internal funnel redirects from the legacy Spanish URLs to the canonical English URLs.
+
+**Acceptance criteria:**
+- `src/funnel/quizPage.ts` invokes `ctx.navigate('/result')` (instead of `'/resultado'`) after `ESPERA_INFORME_MS` on valid quiz submission.
+- `src/funnel/resultPage.ts` invokes `navigate('/thank-you')` (instead of `'/gracias'`) after `BOOKING_NAVIGATION_MS` when `onBooking` fires.
+- `src/funnel/resultPage.ts` still invokes `navigate('/quiz')` when `readFunnelResult()` returns `null`.
+- No file under `src/funnel/` calls `navigate('/resultado')` or `navigate('/gracias')`.
+
+**Acceptance scenarios:** `specs/040-english-funnel-urls/20-acceptance/AC-040-03-internal-navigation.md`
+
+---
+
+### 4. Update unit, acceptance, E2E tests, and funnel documentation
+Update all affected test suites, E2E journeys, and funnel URL references so the entire verification suite passes cleanly with the new English URLs and filenames.
+
+**Acceptance criteria:**
+- All affected Vitest test files under `src/__tests__/` import from the renamed `src/funnel/` modules/symbols, load `result.html` / `thank-you.html`, and assert `/result`, `/thank-you`, `vercel.json` 301 redirects, `vite.config.ts` inputs, and `src/funnel/routes.ts` mappings cleanly.
+- `tests/e2e/geo-routing-and-legal.e2e.ts` waits for and asserts `/result` navigation (instead of `/resultado`).
+- Funnel URL documentation checked by existing tests (`README.md`, `docs/migracion-quiz/02-cal-com-y-make.md`) reflects `/result` and `/thank-you` as canonical URLs.
+- New acceptance tests trace every `AC-040-01`…`AC-040-15` scenario ID.
+- `npm test -- --run`, `npm run lint`, `npm run build`, and `.standards/scripts/check-code-principles.sh` all pass with zero errors.
+
+**Acceptance scenarios:** `specs/040-english-funnel-urls/20-acceptance/AC-040-04-tests-e2e-tracking.md`
+
+## Acceptance scenarios
+
+## AC-040-01 — English HTML entrypoints exist and load English funnel scripts
+## AC-040-02 — Vite build emits English funnel HTML files
+## AC-040-03 — Dev/preview route resolver maps canonical English and legacy Spanish funnel URLs
+## AC-040-04 — Vercel config defines permanent 301 redirects from legacy Spanish routes to English routes
+## AC-040-05 — Vercel cleanUrls, security headers, and rewrites remain intact
+## AC-040-06 — All 8 renamed English funnel files exist and legacy Spanish files are removed
+## AC-040-07 — `resultContent.ts` exports `RESULT_CONTENT`, `PERSONA`, `firstName`, and `levelLabel`
+## AC-040-08 — `resultPage.ts`, `resultPageView.ts`, `resultDisqualified.ts`, and `thankYouPage.ts` export English APIs
+## AC-040-09 — Meta Pixel events and Cal.com embed behavior remain unchanged after rename
+## AC-040-10 — Quiz submission navigates to `/result`
+## AC-040-11 — Cal.com booking completion navigates to `/thank-you`
+## AC-040-12 — Missing stored result on `/result` still redirects to `/quiz` and no legacy navigate calls remain
+## AC-040-13 — E2E geo-routing script verifies `/result` navigation
+## AC-040-14 — Funnel documentation reflects canonical English URLs
+## AC-040-15 — Full test suite, lint, build, and design-principles checks pass
+
+## Verification
+
 # Verification — 040-english-funnel-urls
 
 Verdict: PASS
@@ -506,4 +631,100 @@ stderr | src/__tests__/AC-034-08-resend-consumer.test.ts > AC-034 Task 8 — Res
 Environment  jsdom was created 130 times · 120.74s total, 56% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+## Quality gates
+
+# Build Report — 040-english-funnel-urls
+
+Autopilot: true
+Autopilot decisions: 2
+
+## Summary
+Completed all 4 tasks in `specs/040-english-funnel-urls/10-tasks.md`:
+1. Renamed static funnel HTML entrypoints to `result.html` and `thank-you.html`, updated `vite.config.ts` build inputs (`result`, `thankYou`), updated `src/funnel/routes.ts` to map `/result`, `/resultado`, `/thank-you`, and `/gracias`, and configured permanent 301 redirects in `vercel.json` (`/resultado` → `/result`, `/gracias` → `/thank-you`).
+2. Renamed all 8 Spanish-named files under `src/funnel/` (`resultContent.ts`, `resultInsights.ts`, `resultDisqualified.ts`, `resultPage.ts`, `resultPage.css`, `resultPageView.ts`, `thankYouPage.ts`, `thankYouPage.css`) and their exported TypeScript symbols (`RESULT_CONTENT`, `DisqualifiedOptions`, `initDisqualifiedForm`, `ResultPageOptions`, `initResultPage`, `ResultView`, `initThankYouPage`) while preserving DOM IDs, CSS classes, Meta Pixel events, and runtime behavior.
+3. Updated internal funnel navigation calls from `'/resultado'` to `'/result'` (`src/funnel/quizPage.ts`) and from `'/gracias'` to `'/thank-you'` (`src/funnel/resultPage.ts`).
+4. Updated all affected Vitest suites, `tests/e2e/geo-routing-and-legal.e2e.ts`, `README.md`, `docs/migracion-quiz/02-cal-com-y-make.md`, `.env.example`, and added acceptance + property tests tracing `AC-040-01`…`AC-040-15`.
+
+## Complexity summary
+- ESLint (`npm run lint`) with `complexity <= 6`: **0 errors** (15 pre-existing warnings, none introduced by this spec).
+- `.standards/scripts/principles-budget.sh --strict`: **PASS (exit 0)** — `src/funnel/quizPage.ts` stayed at `152/150` (`+0 lines, +0 methods`); all renamed/added modules are well within budget (`resultContent.ts` 52/150, `resultDisqualified.ts` 86/150, `resultInsights.ts` 95/150, `resultPage.ts` 133/150, `resultPageView.ts` 110/150, `thankYouPage.ts` 58/150, `routes.ts` 25/150).
+- `.standards/scripts/check-code-principles.sh -BaseRef origin/main`: **0 FAIL(s), 3 WARN(s)** (1 pre-existing SRP non-growth hint on `src/funnel/quizPage.ts`, 2 pre-existing null-discipline hints on `quizPage.ts:49` and `routes.ts:22`).
+
+## Gate results
+- `traceability` (`.standards/scripts/check-scenario-traceability.sh`): **PASS** (`exit: 0`, `at: 2027-01-01T23:28:08Z`, 203 live scenarios including `AC-040-01`…`AC-040-15`)
+- `complexity-and-principles` (`.standards/scripts/check-code-principles.sh -BaseRef origin/main`): **PASS** (`exit: 0`, `at: 2027-01-01T23:28:29Z`, 0 FAIL, 3 WARN)
+- `secrets` (`.standards/scripts/check-no-hardcoded-secrets.sh`): **PASS** (`exit: 0`, `at: 2027-01-01T23:28:20Z`)
+- `lint` (`npm run lint`): **PASS** (`exit: 0`, `at: 2027-01-01T23:29:23Z`, 0 errors)
+- `build` (`npm run build`): **PASS** (`exit: 0`, `at: 2027-01-01T23:28:40Z`, emitted `dist/index.html`, `dist/quiz.html`, `dist/result.html`, `dist/thank-you.html`)
+- `audit-trail` (`.standards/scripts/check-audit-trail.sh 040-english-funnel-urls`): **PASS** (`exit: 0`, `at: 2027-01-01T23:29:50Z`)
+
+## Final test status
+command: npm test -- --run
+exit: 0
+at: 2027-01-01T23:29:14Z
+SUMMARY: mode=run exit=0 signal=1 log_lines=387 log=/tmp/pipeline/040-english-funnel-urls-builder-full-test-suite.log
+
+## Final audit resolution (`32-final-audit.md`)
+- `src/funnel/quizPage.ts` principles budget: confirmed `+0 lines, +0 methods` via `principles-budget.sh --strict` (exit 0).
+- `README.md`, `docs/migracion-quiz/02-cal-com-y-make.md`, and `AC-035-07` / `AC-035-08` tests: updated in lockstep and green in the full suite.
+- Historical `specs/035-migracion-template-ia-founders/30-report.md`: untouched, `AC-035-43` and `AC-035-44` remain green.
+- Live Vercel 301 redirect check and live E2E browser run: justified as post-PR deploy verification (stage 5c); structurally verified locally via `vercel.json`, `vite build`, and Vitest suites.
+
+## Remediation record
+none
+
+## Mutation testing
+
+command: .standards/scripts/run-mutation.sh --tier mvp --risk standard --evidence specs/040-english-funnel-urls/30-report.md
+exit: 0
+at: 2027-01-01T23:32:47Z
+score_covered: n/a
+score_including_no_coverage: n/a
+threshold: 80
+verdict: SKIP
+reason: skipped (tier: mvp)
+
+## 32-final-audit.md
+
+# Final Audit — 040-english-funnel-urls
+
+## Incomplete
+- None yet (pre-implementation audit; all 4 tasks in `10-tasks.md` will be implemented and verified against `AC-040-01`…`AC-040-15`).
+
+## Assumed without checking
+- `src/funnel/quizPage.ts` is currently `OVER` the 150-line principles budget (`152/150` lines); changing `'/resultado'` to `'/result'` must not grow its line count.
+- `README.md` and `docs/migracion-quiz/02-cal-com-y-make.md` are asserted by existing tests (`AC-035-41`, `AC-035-42`, `AC-035-45`) and will be updated together with those tests.
+- `src/__tests__/AC-035-08-walkthrough-handoff.test.ts` reads `specs/035-migracion-template-ia-founders/30-report.md` (historical artifact); that historical report will not be edited.
+
+## Not exercised
+- Live Vercel production 301 redirect responses (`curl -I https://www.rexi-ai.com/resultado` and `/gracias`) cannot be exercised locally before deployment; verified structurally via `vercel.json` parsing and tests, and will be verified on deploy by stage 5c.
+- Live headless-browser execution of `tests/e2e/geo-routing-and-legal.e2e.ts` against a deployed preview URL is deferred to post-PR deploy verification (stage 5c).
+
+## 40-deploy.md
+
+# Deploy evidence
+
+Deploy URL: https://rexi-ai-git-spec-040-englis-683e09-danielbueno76-4270s-projects.vercel.app
+Build status: pass
+Health check: pass (HTTP 200)
+E2E: pass
+Verdict: PASS
+Checked at: 2027-01-01T23:38:44Z
+
+## 45-decisions.md
+
+Condition: Dev/preview middleware compatibility for /resultado and /gracias in src/funnel/routes.ts is phrased as optional ('if needed')
+Options: Keep /resultado -> /result.html and /gracias -> /thank-you.html aliases in routes.ts vs remove them and rely solely on vercel.json 301 redirects
+Chosen: Keep /resultado -> /result.html and /gracias -> /thank-you.html aliases in src/funnel/routes.ts alongside canonical /result -> /result.html and /thank-you -> /thank-you.html
+Why: Most conservative reversible choice: preserves local dev/preview compatibility for legacy Spanish URLs while vercel.json enforces production 301 redirects
+Reversibility: Reversible by removing two map entries in src/funnel/routes.ts
+At: 2027-01-01T23:23:06Z
+
+Condition: Exported TypeScript symbol names for renamed funnel modules (beyond resultContent.ts) and HTML DOM IDs/CSS classes are not individually enumerated
+Options: Rename exported TS symbols to English while preserving HTML DOM IDs and CSS classes vs keep Spanish TS exports vs also rename DOM IDs and CSS classes
+Chosen: Rename exported TS symbols (initResultPage, ResultPageOptions, ResultView, initDisqualifiedForm, DisqualifiedOptions, initThankYouPage) while preserving existing DOM IDs and CSS class names
+Why: Fulfills English exported symbols in src/funnel/ while avoiding unnecessary DOM/CSS churn and visual regression risk
+Reversibility: Fully reversible via symbol or selector rename
+At: 2027-01-01T23:23:06Z
 
