@@ -1,3 +1,10 @@
+# [1.33.0](https://github.com/RexiAI/rexiAI/compare/v1.32.0...v1.33.0) (2027-01-01)
+
+
+### Features
+
+* **038-pre-ads-booking-resultado-polish:** implement 038-pre-ads-booking-resultado-polish ([#176](https://github.com/RexiAI/rexiAI/issues/176)) ([17927cc](https://github.com/RexiAI/rexiAI/commit/17927ccc1283f99cee49a9dba765ee124e23772a))
+
 # [1.32.0](https://github.com/RexiAI/rexiAI/compare/v1.31.0...v1.32.0) (2026-12-31)
 
 
