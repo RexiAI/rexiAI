@@ -1,3 +1,10 @@
+# [1.34.0](https://github.com/RexiAI/rexiAI/compare/v1.33.0...v1.34.0) (2027-01-02)
+
+
+### Features
+
+* **040-english-funnel-urls:** implement 040-english-funnel-urls ([#177](https://github.com/RexiAI/rexiAI/issues/177)) ([386a50b](https://github.com/RexiAI/rexiAI/commit/386a50b83ff68c81c021e267623f5c21d53a8d55))
+
 # [1.33.0](https://github.com/RexiAI/rexiAI/compare/v1.32.0...v1.33.0) (2027-01-01)
 
 
