@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { saveCookieConsent } from '../domain/cookieConsent'
 import type { FunnelAnswers } from '../funnel/quizQuestions'
-import { buildDiagnosticPoints } from '../funnel/resultadoInsights'
-import { initResultadoPage } from '../funnel/resultadoPage'
+import { buildDiagnosticPoints } from '../funnel/resultInsights'
+import { initResultPage } from '../funnel/resultPage'
 
 import {
   bodyText,
@@ -41,12 +41,12 @@ function assertCleanPoint(point: { label: string; detail: string }): void {
 }
 
 function setupResultado() {
-  setWindowLocation('https://www.rexi-ai.com/resultado')
-  loadHtmlBody('resultado.html')
+  setWindowLocation('https://www.rexi-ai.com/result')
+  loadHtmlBody('result.html')
   const fbq = vi.fn()
   ;(window as unknown as { fbq?: unknown }).fbq = fbq
   mockCal()
-  initResultadoPage({
+  initResultPage({
     navigate: vi.fn(),
     fetchImpl: vi.fn().mockResolvedValue({ ok: true, status: 202 }) as unknown as typeof fetch,
   })

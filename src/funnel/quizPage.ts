@@ -74,7 +74,7 @@ function submitValidated(ctx: QuizContext, contact: QuizPayloadInput['contact'])
     fetchImpl: ctx.fetchImpl,
     idempotencyKey: createIdempotencyKey(),
   })
-  setTimeout(() => ctx.navigate('/resultado'), ESPERA_INFORME_MS)
+  setTimeout(() => ctx.navigate('/result'), ESPERA_INFORME_MS)
 }
 
 function handleSubmit(event: Event, ctx: QuizContext): void {

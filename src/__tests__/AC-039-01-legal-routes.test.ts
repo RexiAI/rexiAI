@@ -61,9 +61,10 @@ describe('AC-039-01: Legal routes HTTP 200 in production and local preview', () 
     expect(resolveFunnelRequestUrl('/legal?lang=en')).toBe('/index.html?lang=en')
 
     expect(resolveFunnelRequestUrl('/quiz')).toBe('/quiz.html')
-    expect(resolveFunnelRequestUrl('/resultado')).toBe('/resultado.html')
-    expect(resolveFunnelRequestUrl('/result')).toBe('/resultado.html')
-    expect(resolveFunnelRequestUrl('/gracias')).toBe('/gracias.html')
+    expect(resolveFunnelRequestUrl('/result')).toBe('/result.html')
+    expect(resolveFunnelRequestUrl('/resultado')).toBe('/result.html')
+    expect(resolveFunnelRequestUrl('/thank-you')).toBe('/thank-you.html')
+    expect(resolveFunnelRequestUrl('/gracias')).toBe('/thank-you.html')
     expect(resolveFunnelRoute('/unknown')).toBeNull()
   })
 

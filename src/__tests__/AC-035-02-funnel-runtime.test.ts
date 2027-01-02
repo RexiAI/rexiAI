@@ -83,7 +83,7 @@ describe('AC-035 Task 2 — runtime compartido del embudo', () => {
     expect(stored.query_params).toBe('?utm_source=meta&utm_campaign=enero&fbclid=abc')
     expect(stored.landing_url).toContain('/quiz?utm_source=meta')
 
-    setWindowLocation('https://www.rexi-ai.com/resultado')
+    setWindowLocation('https://www.rexi-ai.com/result')
     captureAttribution()
     const preserved = JSON.parse(localStorage.getItem('diag_attrib') ?? '{}')
     expect(preserved.landing_url).toBe(stored.landing_url)
@@ -171,13 +171,13 @@ describe('AC-035 Task 2 — runtime compartido del embudo', () => {
     const sources = [
       ...funnelFiles().map((rel) => readFileSync(path.resolve(process.cwd(), rel), 'utf8')),
       readFileSync('quiz.html', 'utf8'),
-      readFileSync('resultado.html', 'utf8'),
-      readFileSync('gracias.html', 'utf8'),
+      readFileSync('result.html', 'utf8'),
+      readFileSync('thank-you.html', 'utf8'),
     ]
     for (const source of sources) {
       expect(source).not.toMatch(/CompleteRegistration|\bLead\b|\bSchedule\b/)
     }
-    for (const file of ['quiz.html', 'resultado.html', 'gracias.html']) {
+    for (const file of ['quiz.html', 'result.html', 'thank-you.html']) {
       const html = readFileSync(file, 'utf8')
       expect(html, file).not.toContain('fonts.googleapis')
       expect(html, file).not.toContain('intl-tel-input')

@@ -108,8 +108,8 @@ describe('AC-035 Task 1 — inventario y copia en anteriores/', () => {
       ...walk('src').filter((file) => !file.includes('__tests__')),
       ...walk('api'),
       'quiz.html',
-      'resultado.html',
-      'gracias.html',
+      'result.html',
+      'thank-you.html',
       'vite.config.ts',
     ]
     for (const rel of scanned) {

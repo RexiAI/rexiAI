@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { saveCookieConsent } from '../domain/cookieConsent'
-import { initGraciasPage } from '../funnel/graciasPage'
+import { initThankYouPage } from '../funnel/thankYouPage'
 
 import {
   fbqEvents,
@@ -13,12 +13,12 @@ import {
 } from './funnelTestKit'
 
 function setupGracias(local = false): void {
-  setWindowLocation(local ? 'http://localhost:5173/gracias' : 'https://www.rexi-ai.com/gracias')
-  loadHtmlBody('gracias.html')
-  initGraciasPage()
+  setWindowLocation(local ? 'http://localhost:5173/thank-you' : 'https://www.rexi-ai.com/thank-you')
+  loadHtmlBody('thank-you.html')
+  initThankYouPage()
 }
 
-describe('AC-035 Task 6 — página gracias.html', () => {
+describe('AC-035 Task 6 — página thank-you.html', () => {
   beforeEach(() => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-12-28T10:00:00Z'))

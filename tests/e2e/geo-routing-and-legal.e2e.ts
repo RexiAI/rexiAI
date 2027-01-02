@@ -342,11 +342,7 @@ async function verifyCountryFlow(
     document.getElementById('quiz-form')?.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }))
   })()`)
 
-  await page.waitFor(
-    `window.location.pathname.includes('/resultado')`,
-    `${spec.tag} /resultado`,
-    15000
-  )
+  await page.waitFor(`window.location.pathname.includes('/result')`, `${spec.tag} /result`, 15000)
   await page.waitFor(
     `(() => {
       const link = document.getElementById('plan-b-link')?.getAttribute('href') || ''
@@ -368,7 +364,7 @@ async function verifyCountryFlow(
   const matches = resolved.href.startsWith(spec.expectedCalUrl) || resolved.calLink === expectedPath
   assert(
     matches,
-    `${spec.tag}: /resultado resolves ${spec.expectedCalUrl} (got ${JSON.stringify(resolved)})`
+    `${spec.tag}: /result resolves ${spec.expectedCalUrl} (got ${JSON.stringify(resolved)})`
   )
 }
 

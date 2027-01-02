@@ -4,12 +4,12 @@ import { mountConsentBanner } from './consentBanner'
 import { byId, setHidden, setText } from './dom'
 import { evento } from './events'
 import { bootPixel } from './pixel'
-import { firstName } from './resultadoContent'
+import { firstName } from './resultContent'
 import { readAppointment, readFunnelResult } from './storage'
 
 import './funnel.css'
 import './funnelForms.css'
-import './graciasPage.css'
+import './thankYouPage.css'
 
 const DATE_FORMAT = new Intl.DateTimeFormat('es-ES', {
   weekday: 'long',
@@ -41,7 +41,7 @@ function showAppointment(): void {
   setHidden(byId('gracias-cita'), false)
 }
 
-export function initGraciasPage(): void {
+export function initThankYouPage(): void {
   if (!byId('gracias-app')) {
     return
   }
@@ -54,5 +54,5 @@ export function initGraciasPage(): void {
 }
 
 if (typeof document !== 'undefined' && byId('gracias-app')) {
-  initGraciasPage()
+  initThankYouPage()
 }

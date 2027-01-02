@@ -4,7 +4,7 @@ import { parseNoEncajaSubmit } from '../../api/_lib/quiz/parseQuizSubmit'
 import { saveCookieConsent } from '../domain/cookieConsent'
 import { readAttribution } from '../domain/quizTracking'
 import { buildNoEncajaPayload } from '../funnel/quizPayload'
-import { initResultadoPage } from '../funnel/resultadoPage'
+import { initResultPage } from '../funnel/resultPage'
 
 import {
   bodyText,
@@ -30,8 +30,8 @@ interface ResultadoHarness {
 }
 
 function setupResultado(local = false): ResultadoHarness {
-  setWindowLocation(local ? 'http://localhost:5173/resultado' : 'https://www.rexi-ai.com/resultado')
-  loadHtmlBody('resultado.html')
+  setWindowLocation(local ? 'http://localhost:5173/result' : 'https://www.rexi-ai.com/result')
+  loadHtmlBody('result.html')
   const navigate = vi.fn()
   const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 202 })
   const fbq = vi.fn()
@@ -42,7 +42,7 @@ function setupResultado(local = false): ResultadoHarness {
     status: 200,
     json: async () => ({ country: 'ES', calendarUrlDefault: null, calendarUrlsByCountry: {} }),
   }) as unknown as typeof fetch
-  initResultadoPage({ navigate, fetchImpl: fetchMock as unknown as typeof fetch, configFetchImpl })
+  initResultPage({ navigate, fetchImpl: fetchMock as unknown as typeof fetch, configFetchImpl })
   return { navigate, fetchMock, fbq, cal }
 }
 
@@ -57,7 +57,7 @@ function calInlineConfig(cal: CalMock): Record<string, unknown> | undefined {
   return inline?.[1] as Record<string, unknown> | undefined
 }
 
-describe('AC-035 Task 5 — página resultado.html', () => {
+describe('AC-035 Task 5 — página result.html', () => {
   beforeEach(() => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-12-28T10:00:00Z'))
@@ -174,7 +174,7 @@ describe('AC-035 Task 5 — página resultado.html', () => {
     expect(fbqEvents(second.fbq).filter((call) => call[1] === 'AgendaPlanB')).toHaveLength(1)
   })
 
-  it('AC-035-30 — reserva hecha: diag_cita y salto a /gracias', async () => {
+  it('AC-035-30 — reserva hecha: diag_cita y salto a /thank-you', async () => {
     seedFunnelResult()
     const { cal, fbq, navigate } = setupResultado()
     await flushPromises()
@@ -186,7 +186,7 @@ describe('AC-035 Task 5 — página resultado.html', () => {
     vi.advanceTimersByTime(599)
     expect(navigate).not.toHaveBeenCalled()
     vi.advanceTimersByTime(1)
-    expect(navigate).toHaveBeenCalledWith('/gracias')
+    expect(navigate).toHaveBeenCalledWith('/thank-you')
   })
 
   it('AC-035-31 — no encaja: pantalla sin agenda y formulario al webhook actual', async () => {

@@ -3,9 +3,14 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/result",
-      "destination": "/resultado",
-      "permanent": false
+      "source": "/resultado",
+      "destination": "/result",
+      "permanent": true
+    },
+    {
+      "source": "/gracias",
+      "destination": "/thank-you",
+      "permanent": true
     }
   ],
   "headers": [

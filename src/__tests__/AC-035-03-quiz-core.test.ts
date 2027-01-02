@@ -259,7 +259,7 @@ describe('AC-035 Task 3 — preguntas, puntuación y payload (spec 036)', () => 
         entorno: 'otro',
       },
       attribution: ATTRIBUTION,
-      eventSourceUrl: 'https://www.rexi-ai.com/resultado',
+      eventSourceUrl: 'https://www.rexi-ai.com/result',
     })
     expect(parseNoEncajaSubmit(noEncaja)).toMatchObject({
       nombre: 'Marta Ruiz',
@@ -268,7 +268,7 @@ describe('AC-035 Task 3 — preguntas, puntuación y payload (spec 036)', () => 
       disqualifyReason: 'entorno_no_soportado',
       utmSource: 'meta',
       utmCampaign: 'enero',
-      eventSourceUrl: 'https://www.rexi-ai.com/resultado',
+      eventSourceUrl: 'https://www.rexi-ai.com/result',
     })
     expect(
       parseNoEncajaSubmit(

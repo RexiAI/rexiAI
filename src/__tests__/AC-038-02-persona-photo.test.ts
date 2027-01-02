@@ -5,9 +5,9 @@ import * as fc from 'fast-check'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { saveCookieConsent } from '../domain/cookieConsent'
-import { PERSONA } from '../funnel/resultadoContent'
-import { initResultadoPage } from '../funnel/resultadoPage'
-import { renderPersonaAvatar } from '../funnel/resultadoPageView'
+import { PERSONA } from '../funnel/resultContent'
+import { initResultPage } from '../funnel/resultPage'
+import { renderPersonaAvatar } from '../funnel/resultPageView'
 
 import {
   loadHtmlBody,
@@ -18,11 +18,11 @@ import {
 } from './funnelTestKit'
 
 function initQualifiedResultado(): void {
-  setWindowLocation('https://www.rexi-ai.com/resultado')
-  loadHtmlBody('resultado.html')
+  setWindowLocation('https://www.rexi-ai.com/result')
+  loadHtmlBody('result.html')
   ;(window as unknown as { fbq?: unknown }).fbq = vi.fn()
   mockCal()
-  initResultadoPage({
+  initResultPage({
     navigate: vi.fn(),
     fetchImpl: vi.fn().mockResolvedValue({ ok: true, status: 202 }) as unknown as typeof fetch,
   })
@@ -68,7 +68,7 @@ describe('AC-038-02: Install Daniel Bueno photo and render avatar with initials 
   })
 
   it('AC-038-06 — Empty or whitespace-only photo falls back to initials', () => {
-    loadHtmlBody('resultado.html')
+    loadHtmlBody('result.html')
     const container = document.getElementById('persona-avatar')
 
     for (const emptyFoto of ['', '   ', '\t\n']) {
